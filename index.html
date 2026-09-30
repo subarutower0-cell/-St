@@ -497,6 +497,8 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
 /* 当番 */
 .dutyrow{margin:0 0 9px; font-size:calc(15px * var(--fs)); line-height:1.5; display:flex; gap:12px}
 .dutyrow:last-child{margin-bottom:0}
+#sheet p.lab{margin-top:18px}
+#sheet .rost li span small{color:var(--orange); font-size:.8em}
 .dutyrow b{flex:0 0 auto; min-width:5em; font-weight:700; color:var(--label2);
   font-size:calc(13.5px * var(--fs)); padding-top:.15em}
 .dutyrow span{flex:1 1 auto; min-width:0}
@@ -1511,10 +1513,12 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
         <button class="btn sm bare" id="evDel" style="margin-top:10px">取り込んだ行事を消す</button>
 
         <p class="lab" style="margin-top:20px">通知</p>
-        <p class="note" style="margin:0 0 10px">ファイルを作ってスマホのカレンダーに取り込むと、前日20時に通知が来ます。アプリを閉じていても鳴ります。何を入れるか選べます。</p>
+        <p class="note" style="margin:0 0 10px">ファイルを作ってスマホのカレンダーに取り込むと、アプリを閉じていても決めた時刻に通知が来ます。何を入れるか選べます。</p>
         <div class="chips" id="icsPick" style="margin:0 0 14px"></div>
+        <p class="lab">鳴る時刻</p>
+        <div class="chips" id="icsAt" style="margin:0 0 14px"></div>
         <button class="btn sm" id="evIcs">カレンダー用ファイルを作る</button>
-        <p class="note" style="margin-top:10px">持ち物や課題を書き足したら、また作り直して取り込んでください。同じ日のものは上書きされるので、二重にはなりません。</p>
+        <p class="note" style="margin-top:10px">持ち物・課題・当番を変えたら、また作り直して取り込んでください。同じ日のものは上書きされるので、二重にはなりません。</p>
         <p class="note" id="evMsg" style="margin-top:14px"></p>
 
         <p class="lab" style="margin-top:22px">月ごとの主な行事</p>
@@ -1627,13 +1631,44 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       <summary>通知</summary>
       <div class="in">
         <div class="frow"><span>夜のお知らせ</span><input type="time" id="setNight"></div>
-        <div class="frow" style="margin-bottom:14px"><span>朝のお知らせ</span><input type="time" id="setMorn"></div>
-        <button class="btn" id="notifAsk">通知を許可する</button>
+        <div class="frow"><span>朝のお知らせ</span><input type="time" id="setMorn"></div>
+        <div class="frow"><span>自分の出席番号</span><select id="setMe"></select></div>
+        <div class="frow" style="margin-bottom:14px"><span>自分の当番も知らせる</span><button class="btn sm" id="setDutyN" type="button"></button></div>
+        <div class="acts">
+          <button class="btn" id="notifAsk">通知を許可する</button>
+          <button class="btn sm bare" id="notifTest">ためしに鳴らす</button>
+        </div>
         <p class="note" id="notifS" style="margin-top:10px"></p>
         <div class="callout" style="margin-top:16px">
-          <b>ここは正直に</b>
-          ウェブアプリは、閉じているあいだに決まった時刻で通知を出せません（とくにiPhone）。この通知はアプリを開いているときだけ出ます。確実に気づきたい日は「今日・明日」画面の<b>カレンダーへ送る</b>を使い、スマホのカレンダーの通知に乗せてください。
+          <b>しっかり届けるには</b>
+          このアプリの通知は、アプリ（またはそのタブ）が開いているあいだに出ます。時刻をすぎてから開いたときも、3時間以内なら出しそびれた分をすぐに出します。<br><br>
+          アプリを閉じていても<b>必ず届けたい</b>ときは、すぐ下の<b>スマホに通知（通知サーバー）</b>をつないでください。つなぐと、ここの時刻・当番の設定のまま、サーバーから届くようになります。
         </div>
+      </div>
+    </details>
+<details class="acc">
+      <summary>スマホに通知（通知サーバー）</summary>
+      <div class="in">
+        <p class="note" style="margin:0 0 14px">通知専用のSupabaseに「いつ・何を知らせるか」をあずけます。時刻が来るとSupabaseがスマホに送るので、<b>このアプリを閉じていても届きます</b>。受け取りはスマホアプリの「ntfy」（またはDiscord）です。</p>
+        <p class="note" id="pushMsg" style="margin:0 0 14px; white-space:pre-line"></p>
+        <p class="lab">① 受け取り先</p>
+        <p class="note" style="margin:0 0 8px">ふつうはこのままでOK。Discordで受け取りたいときは、DiscordのWebhook URLに書きかえます。</p>
+        <input type="url" id="pushTo" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+        <p class="note" id="pushTopic" style="margin:8px 0 0"></p>
+        <button class="btn sm bare" id="pushCopyTopic" type="button">トピック名をコピー</button>
+        <p class="lab" style="margin-top:18px">② SupabaseのURL</p>
+        <input type="url" id="pushUrl" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="https://〜.supabase.co">
+        <p class="lab" style="margin-top:16px">③ Supabaseの公開キー</p>
+        <input type="text" id="pushKey" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="sb_publishable_〜 または anon の鍵">
+        <p class="note" style="margin-top:6px">secret や service_role のほうは入れないでください。</p>
+        <p class="lab" style="margin-top:16px">④ サーバーの準備</p>
+        <p class="note" style="margin:0 0 10px">ボタンでSQLをコピーして、Supabaseの SQL Editor に貼って Run をおします。受け取り先を変えたときも、もう一度やってください。</p>
+        <div class="acts">
+          <button class="btn sm" id="pushSql" type="button">サーバー用SQLをコピー</button>
+          <button class="btn sm" id="pushTest" type="button">ためしに送る</button>
+          <button class="btn sm bare" id="pushNow" type="button">予定を送り直す</button>
+        </div>
+        <textarea id="pushSqlBox" rows="6" readonly hidden style="margin-top:12px; font-family:ui-monospace,monospace; font-size:11px"></textarea>
       </div>
     </details>
 <details class="acc">
@@ -2161,6 +2196,7 @@ function save(){
   writeLocal();
   clearTimeout(pushT);
   pushT = setTimeout(pushState, 700);
+  if(typeof pushSoon2 === "function") pushSoon2();
 }
 function mark(txt){
   var m = $("#savedM"); if(!m) return;
@@ -3431,8 +3467,9 @@ var rateSpan = "month";
 function openRate(){ seatOpen("rate"); }
 
 /* ============ 当番・日直 ============ */
-/* 出席番号の順にぐるぐる回す。
-   「毎日」は学校のある日を1つずつ、「毎週」は月曜から日曜をひとまとまりで数える。
+/* 回す人の順番（ふだんは出席番号順）にぐるぐる回す。
+   当番ごとに、はじまりの日・はじまりの人・曜日・何回ごとに交代・役割・メモを持てる。
+   「この日だけ変える」は ov に日付ごとに書く（週ごとの当番は、その週の月曜の日付）。
    その日の当番が休んでいたら、その日だけ次の出ている人にかわってもらう。
    順番そのものはずらさないので、次の日からは元どおりになる。 */
 function DUTY_DEF(){
@@ -3453,12 +3490,29 @@ function mondayOf(dt){
   var w = (d.getDay() + 6) % 7;                 /* 月曜を0にする */
   return addDays(d, -w);
 }
-/* 起点から k までに、学校のある日が何日あったか */
-function schoolDaysBetween(from, to){
+var DOW_PICK = [[1,"月"],[2,"火"],[3,"水"],[4,"木"],[5,"金"],[6,"土"]];
+function dutyStartOf(it){ return it.start || duty().start; }
+function dutyEvery(it){ return Math.max(1, +it.ev || 1); }
+/* 回す人。members があればその順番、なければ出席番号順の全員 */
+function dutyMembers(it){
+  var rs = cls().roster.slice().sort(function(a,b){ return a.no - b.no; });
+  if(!it.members || !it.members.length) return rs;
+  var by = {}; rs.forEach(function(p){ by[p.no] = p; });
+  return it.members.map(function(no){ return by[no]; }).filter(Boolean);
+}
+/* 毎日の当番が、その日にあるか（学校のある日で、えらんだ曜日） */
+function dutyDayOk(it, k){
+  if(!schoolDay(k)) return false;
+  if(it.dows && it.dows.length) return it.dows.indexOf(parseKey(k).getDay()) >= 0;
+  return true;
+}
+/* 起点から k までに、当番のある日が何日あったか */
+function schoolDaysBetween(from, to, ok){
   if(!from || to < from) return -1;
-  var n = 0, cur = parseKey(from), end = parseKey(to), guard = 0;
-  while(keyOf(cur) < to && guard++ < 800){
-    if(schoolDay(keyOf(cur))) n++;
+  var n = 0, cur = parseKey(from), guard = 0;
+  ok = ok || schoolDay;
+  while(keyOf(cur) < to && guard++ < 1200){
+    if(ok(keyOf(cur))) n++;
     cur = addDays(cur, 1);
   }
   return n;
@@ -3468,21 +3522,42 @@ function weeksBetween(from, to){
   var a = mondayOf(parseKey(from)), b = mondayOf(parseKey(to));
   return Math.round((b - a) / 604800000);
 }
-function dutyTurn(it, k){
-  var rs = cls().roster.slice().sort(function(a,b){ return a.no - b.no; });
-  if(!rs.length || !it.per) return [];
-  var idx = (it.mode === "week") ? weeksBetween(duty().start, k) : schoolDaysBetween(duty().start, k);
+/* 「この日だけ変える」を書くときの日付（週の当番はその週の月曜） */
+function dutyOvKey(it, k){ return it.mode === "week" ? keyOf(mondayOf(parseKey(k))) : k; }
+function dutyOv(it, k){ return it.ov ? it.ov[dutyOvKey(it, k)] : undefined; }
+/* ふだんの順番どおりなら誰か（変更は見ない） */
+function dutyPlan(it, k){
+  var ms = dutyMembers(it);
+  if(!ms.length || !it.per) return [];
+  if(it.mode !== "week" && !dutyDayOk(it, k)) return [];
+  var st = dutyStartOf(it), idx;
+  if(it.mode === "week") idx = weeksBetween(st, k);
+  else idx = schoolDaysBetween(st, k, function(x){ return dutyDayOk(it, x); });
   if(idx < 0) return [];
-  var out = [], i;
-  for(i=0;i<it.per;i++) out.push(rs[(idx * it.per + i) % rs.length]);
+  idx = Math.floor(idx / dutyEvery(it));
+  var off = 0, i;
+  if(it.first != null) for(i=0;i<ms.length;i++) if(ms[i].no === +it.first){ off = i; break; }
+  var out = [];
+  for(i=0;i<Math.min(it.per, ms.length);i++) out.push(ms[(off + idx * it.per + i) % ms.length]);
   return out;
+}
+/* その日の当番（「この日だけ変える」をふくむ） */
+function dutyTurn(it, k){
+  var ov = dutyOv(it, k);
+  if(ov === "skip") return [];
+  if(Array.isArray(ov)){
+    var by = {}; cls().roster.forEach(function(p){ by[p.no] = p; });
+    return ov.map(function(no){ return by[no] || {no:no, n:""}; });
+  }
+  return dutyPlan(it, k);
 }
 /* その日ぶん。休んでいる人には、代わりを立てる */
 function dutyOn(it, k){
   var list = dutyTurn(it, k);
   if(!list.length) return [];
   if(!attTook(k)) return list.map(function(p){ return {p:p, sub:null}; });
-  var a = attOf(k), rs = cls().roster.slice().sort(function(x,y){ return x.no - y.no; });
+  var a = attOf(k), rs = dutyMembers(it);
+  if(!rs.length) rs = cls().roster.slice().sort(function(x,y){ return x.no - y.no; });
   var used = {}; list.forEach(function(p){ used[p.no] = 1; });
   function outToday(p){ var v = a[String(p.no)] || ""; return v === "欠" || v === "停"; }
   return list.map(function(p){
@@ -3501,6 +3576,28 @@ function dutyOn(it, k){
 function dutyTxt(one){
   return one.sub ? (whoTxt(one.sub) + "（" + one.p.no + "番のかわり）") : whoTxt(one.p);
 }
+function dutyRoles(it){
+  return String(it.roles || "").split(/[、,，\n]/).map(function(s){ return s.trim(); }).filter(Boolean);
+}
+/* 役割があれば「教室：3番 伊藤」のように、なければ「、」でつなぐ */
+function dutyListTxt(it, list, fn){
+  var rl = dutyRoles(it);
+  return list.map(function(x, i){ return (rl[i] ? rl[i] + "：" : "") + fn(x); }).join(rl.length ? "\n" : "、");
+}
+/* 自分がその日に当たっている当番（代わりに入る分もふくむ） */
+function dutyMine(k){
+  var me = notifMe(); if(!me) return [];
+  var out = [];
+  duty().items.forEach(function(it){
+    if(it.mode === "week" && !schoolDay(k)) return;   /* 週の当番も、休みの日は知らせない */
+    var rl = dutyRoles(it);
+    dutyOn(it, k).forEach(function(one, i){
+      var who = one.sub || one.p;
+      if(who.no === me) out.push(it.n + (rl[i] ? "（" + rl[i] + "）" : "") + (one.sub ? "・代わり" : ""));
+    });
+  });
+  return out;
+}
 /* 今日の画面のカード */
 function renderHomeDuty(k){
   var sect = $("#hDutyS"); if(!sect) return;
@@ -3514,7 +3611,8 @@ function renderHomeDuty(k){
     any = true;
     var p = el("p","dutyrow");
     p.appendChild(el("b", null, x.n));
-    p.appendChild(el("span", null, list.map(dutyTxt).join("、")));
+    var sp = el("span", null, dutyListTxt(x, list, dutyTxt)); sp.style.whiteSpace = "pre-line";
+    p.appendChild(sp);
     box.appendChild(p);
   });
   sect.style.display = any ? "" : "none";
@@ -3811,31 +3909,44 @@ function renderPgDuty(k, dt){
     now.appendChild(el("p","note","下の「種類を足す」で、日直や掃除当番を作ってください。"));
   }else{
     it.forEach(function(x){
-      var list = dutyOn(x, k), p = el("p","dutyrow");
+      var list = dutyOn(x, k), p = el("p","dutyrow"), ov = dutyOv(x, k);
       p.appendChild(el("b", null, x.n));
-      p.appendChild(el("span", null, list.length ? list.map(dutyTxt).join("、") : "まだ始まっていません"));
+      var txt = list.length ? dutyListTxt(x, list, dutyTxt)
+              : (ov === "skip" ? "この日はなし（変更）" : (x.mode !== "week" && !dutyDayOk(x, k) ? "この日はありません" : "まだ始まっていません"));
+      if(ov !== undefined && ov !== "skip") txt += "\n（この" + (x.mode === "week" ? "週" : "日") + "だけ変更）";
+      var sp = el("span", null, txt); sp.style.whiteSpace = "pre-line";
+      p.appendChild(sp);
+      var bt = el("button","btn sm bare","変える"); bt.type = "button"; bt.style.flex = "0 0 auto";
+      bt.addEventListener("click", function(){ dutyOvEdit(x, k); });
+      p.appendChild(bt);
       now.appendChild(p);
+      if(x.note){ var m = el("p","note", x.note); m.style.cssText = "margin:-4px 0 10px; white-space:pre-line"; now.appendChild(m); }
     });
   }
 
-  /* これから5回ぶん */
+  /* これから5回ぶん（おすと、その回だけ変えられる） */
   var nx = $("#pgDutyNext"); nx.innerHTML = "";
   if(cls().roster.length && it.length){
     it.forEach(function(x){
-      nx.appendChild(el("p","lab", x.n + (x.mode === "week" ? "（毎週）" : "（毎日）")));
-      var ul = el("ul","rost"), n = 0, cur = parseKey(k), guard = 0, seen = {};
-      while(n < 5 && guard++ < 120){
+      nx.appendChild(el("p","lab", x.n + "（" + dutyModeTxt(x) + "）"));
+      var ul = el("ul","rost"), n = 0, cur = parseKey(k), guard = 0;
+      while(n < 5 && guard++ < 200){
         cur = addDays(cur, x.mode === "week" ? 7 : 1);
         var ck = keyOf(cur);
-        if(x.mode === "day" && !schoolDay(ck)) continue;
-        var t = dutyTurn(x, ck);
-        if(!t.length) continue;
-        var sig = t.map(function(q){ return q.no; }).join(",");
-        if(seen[sig]) continue;
-        seen[sig] = 1; n++;
+        if(x.mode !== "week" && !dutyDayOk(x, ck)) continue;
+        var t = dutyTurn(x, ck), ov = dutyOv(x, ck);
+        if(!t.length && ov !== "skip") continue;
+        n++;
         var li = el("li");
-        li.appendChild(el("i", null, (cur.getMonth()+1) + "/" + cur.getDate()));
-        li.appendChild(el("span", null, t.map(whoTxt).join("、")));
+        var lbl = (x.mode === "week" ? keyOf(mondayOf(cur)) : ck).split("-");
+        li.appendChild(el("i", null, (+lbl[1]) + "/" + (+lbl[2]) + (x.mode === "week" ? "〜" : "")));
+        var sp = el("span", null, t.length ? dutyListTxt(x, t, whoTxt) : "なし");
+        sp.style.whiteSpace = "pre-line";
+        if(ov !== undefined) sp.appendChild(el("small", null, "　変更"));
+        li.appendChild(sp);
+        var ed = el("button", null, "変える"); ed.type = "button";
+        (function(key){ ed.addEventListener("click", function(){ dutyOvEdit(x, key); }); })(ck);
+        li.appendChild(ed);
         ul.appendChild(li);
       }
       nx.appendChild(ul);
@@ -3844,61 +3955,250 @@ function renderPgDuty(k, dt){
 
   /* 種類の一覧 */
   var dl = $("#dutyList"); dl.innerHTML = "";
-  it.forEach(function(x){
+  it.forEach(function(x, idx){
     var li = el("li");
     li.appendChild(el("i", null, x.mode === "week" ? "毎週" : "毎日"));
     li.appendChild(el("span", null, x.n + "　" + x.per + "人ずつ"));
+    var up = el("button", null, "↑"); up.type = "button"; up.disabled = idx === 0;
+    up.addEventListener("click", function(){
+      var a = duty().items; a.splice(idx, 1); a.splice(idx - 1, 0, x); save(); renderSeatPg(); renderHome();
+    });
     var ed = el("button", null, "直す"); ed.type = "button";
     ed.addEventListener("click", function(){ dutyEdit(x); });
     var rm = el("button", null, "消す"); rm.type = "button";
     rm.addEventListener("click", function(){
-      duty().items = duty().items.filter(function(z){ return z.id !== x.id; });
-      save(); renderSeatPg(); renderHome();
+      askConfirm("「" + x.n + "」を消しますか", "この当番の設定と、この日だけの変更がなくなります。", "消す", function(){
+        duty().items = duty().items.filter(function(z){ return z.id !== x.id; });
+        save(); renderSeatPg(); renderHome();
+      });
     });
-    li.appendChild(ed); li.appendChild(rm);
+    li.appendChild(up); li.appendChild(ed); li.appendChild(rm);
     dl.appendChild(li);
   });
 }
+function dutyModeTxt(x){
+  var e = dutyEvery(x), s;
+  if(x.mode === "week") s = e > 1 ? e + "週ごと" : "毎週";
+  else{
+    s = e > 1 ? e + "日ごと" : "毎日";
+    if(x.dows && x.dows.length && x.dows.length < 6)
+      s += "・" + DOW_PICK.filter(function(d){ return x.dows.indexOf(d[0]) >= 0; }).map(function(d){ return d[1]; }).join("");
+  }
+  return s;
+}
+/* 名簿の人を選ぶプルダウン */
+function rosterSelect(val, blank){
+  var sel = document.createElement("select");
+  if(blank){ var o0 = document.createElement("option"); o0.value = ""; o0.textContent = blank; sel.appendChild(o0); }
+  cls().roster.slice().sort(function(a,b){ return a.no - b.no; }).forEach(function(p){
+    var o = document.createElement("option"); o.value = p.no; o.textContent = whoTxt(p);
+    sel.appendChild(o);
+  });
+  sel.value = (val == null) ? "" : String(val);
+  return sel;
+}
+/* この日（この週）だけ、当番の人を変える */
+function dutyOvEdit(it, k){
+  var key = dutyOvKey(it, k), d = parseKey(key);
+  var ttl = (d.getMonth()+1) + "/" + d.getDate() + (it.mode === "week" ? "の週" : "（" + DOW[d.getDay()] + "）") + "の" + it.n;
+  openSheet(ttl, function(bx){
+    var cur = dutyTurn(it, k), plan = dutyPlan(it, k), rl = dutyRoles(it);
+    var n = Math.max(it.per || 1, cur.length || 0, plan.length || 0);
+    bx.appendChild(el("p","note","この" + (it.mode === "week" ? "週" : "日") + "だけ、当番の人を入れかえます。次の回からはふだんの順番にもどります。" +
+      (plan.length ? "\nふだんなら：" + plan.map(whoTxt).join("、") : "")));
+    bx.lastChild.style.whiteSpace = "pre-line";
+    var sels = [];
+    for(var i=0;i<n;i++){
+      var row = el("div","frow");
+      row.appendChild(el("span", null, rl[i] || ((i+1) + "人目")));
+      var s = rosterSelect(cur[i] ? cur[i].no : null, "（なし）");
+      row.appendChild(s); sels.push(s); bx.appendChild(row);
+    }
+    var r = el("div"); r.style.cssText = "display:flex; flex-wrap:wrap; gap:8px; margin-top:16px";
+    var ok = el("button","btn primary","決定"); ok.style.flex = "1";
+    ok.addEventListener("click", function(){
+      var v = sels.map(function(s){ return +s.value; }).filter(Boolean);
+      if(!it.ov) it.ov = {};
+      it.ov[key] = v.length ? v : "skip";
+      save(); closeSheet(); renderSeatPg(); renderHome();
+    });
+    var sk = el("button","btn","この" + (it.mode === "week" ? "週" : "日") + "はなし");
+    sk.addEventListener("click", function(){
+      if(!it.ov) it.ov = {};
+      it.ov[key] = "skip"; save(); closeSheet(); renderSeatPg(); renderHome();
+    });
+    var rs = el("button","btn bare","ふだんにもどす");
+    rs.addEventListener("click", function(){
+      if(it.ov) delete it.ov[key];
+      save(); closeSheet(); renderSeatPg(); renderHome();
+    });
+    r.appendChild(ok); r.appendChild(sk); r.appendChild(rs); bx.appendChild(r);
+  });
+}
+/* 当番の種類をくわしく直す */
 function dutyEdit(x){
   openSheet(x ? "当番を直す" : "当番の種類を足す", function(bx){
+    var rs = cls().roster.slice().sort(function(a,b){ return a.no - b.no; });
+    var st = {
+      per: x ? x.per : 1, mode: x ? x.mode : "day", ev: x ? dutyEvery(x) : 1,
+      dows: (x && x.dows && x.dows.length) ? x.dows.slice() : [1,2,3,4,5,6],
+      members: (x && x.members && x.members.length) ? x.members.slice() : rs.map(function(p){ return p.no; })
+    };
+    function chipRow(opts, get, set){
+      var box = el("div","chips");
+      function paint(){ $$("button", box).forEach(function(b, i){ b.setAttribute("aria-pressed", get(opts[i][0]) ? "true" : "false"); }); }
+      opts.forEach(function(o){
+        var c = el("button","chip", o[1]); c.type = "button";
+        c.addEventListener("click", function(){ set(o[0]); paint(); refresh(); });
+        box.appendChild(c);
+      });
+      paint(); return box;
+    }
+
     var nm = document.createElement("input"); nm.type = "text";
     nm.placeholder = "日直、掃除当番 など"; nm.value = x ? x.n : "";
     bx.appendChild(el("p","lab","名前")); bx.appendChild(nm);
 
     bx.appendChild(el("p","lab","何人ずつ"));
-    var pc = el("div","chips"), per = x ? x.per : 1;
-    [1,2,3,4,5,6,8].forEach(function(v){
-      var c = el("button","chip", v + "人"); c.type = "button";
-      c.setAttribute("aria-pressed", per === v ? "true" : "false");
-      c.addEventListener("click", function(){
-        per = v; $$("button", pc).forEach(function(z,i){ z.setAttribute("aria-pressed", [1,2,3,4,5,6,8][i] === v ? "true" : "false"); });
-      });
-      pc.appendChild(c);
-    });
-    bx.appendChild(pc);
+    var pe = document.createElement("input"); pe.type = "number"; pe.min = 1; pe.max = 40;
+    pe.inputMode = "numeric"; pe.value = st.per;
+    pe.addEventListener("input", function(){ var v = Math.round(+pe.value); if(v >= 1) st.per = Math.min(v, 40); refresh(); });
+    bx.appendChild(pe);
 
     bx.appendChild(el("p","lab","かわるタイミング"));
-    var mc = el("div","chips"), mode = x ? x.mode : "day";
-    [["day","毎日（学校のある日）"],["week","毎週（月曜から）"]].forEach(function(o){
-      var c = el("button","chip", o[1]); c.type = "button";
-      c.setAttribute("aria-pressed", mode === o[0] ? "true" : "false");
-      c.addEventListener("click", function(){
-        mode = o[0]; $$("button", mc).forEach(function(z){ z.setAttribute("aria-pressed", z.textContent === o[1] ? "true" : "false"); });
-      });
-      mc.appendChild(c);
+    bx.appendChild(chipRow([["day","毎日（学校のある日）"],["week","毎週（月曜から）"]],
+      function(v){ return st.mode === v; }, function(v){ st.mode = v; }));
+
+    var evLab = el("p","lab","何回ごとに交代"); bx.appendChild(evLab);
+    var evBox = el("div"); bx.appendChild(evBox);
+
+    var dwLab = el("p","lab","ある曜日（毎日のとき）"); bx.appendChild(dwLab);
+    var dwBox = chipRow(DOW_PICK, function(v){ return st.dows.indexOf(v) >= 0; }, function(v){
+      var i = st.dows.indexOf(v);
+      if(i >= 0){ if(st.dows.length > 1) st.dows.splice(i, 1); } else st.dows.push(v);
+      st.dows.sort();
     });
-    bx.appendChild(mc);
+    bx.appendChild(dwBox);
+
+    bx.appendChild(el("p","lab","はじまりの日"));
+    bx.appendChild(el("p","note","この日を1回目にします。空のままなら、当番ページの「輪番のはじまり」を使います。"));
+    var sd = document.createElement("input"); sd.type = "date"; sd.value = (x && x.start) || "";
+    sd.addEventListener("change", refresh);
+    bx.appendChild(sd);
+
+    bx.appendChild(el("p","lab","はじまりの人"));
+    bx.appendChild(el("p","note","1回目に当番になる人です。学校の当番表と合わせるときに使います。"));
+    var fs = rosterSelect(x && x.first != null ? x.first : null, "回す順番のいちばん上の人");
+    fs.addEventListener("change", refresh);
+    bx.appendChild(fs);
+
+    bx.appendChild(el("p","lab","役割（なくてもよい）"));
+    bx.appendChild(el("p","note","「、」で区切って書くと、1人目・2人目…にその役割がつきます。例：教室、廊下、黒板、ゴミ捨て"));
+    var ro = document.createElement("input"); ro.type = "text"; ro.value = (x && x.roles) || "";
+    ro.placeholder = "教室、廊下、黒板";
+    ro.addEventListener("input", refresh);
+    bx.appendChild(ro);
+
+    bx.appendChild(el("p","lab","メモ（なくてもよい）"));
+    var no = document.createElement("textarea"); no.rows = 2; no.value = (x && x.note) || "";
+    no.placeholder = "場所・やること・持ち物 など";
+    bx.appendChild(no);
+
+    /* 回す人と順番 */
+    var mLab = el("p","lab","回す人と順番"); bx.appendChild(mLab);
+    bx.appendChild(el("p","note","チェックを外した人には当たりません。↑↓で順番を変えられます。"));
+    var qa = el("div","acts"); qa.style.marginBottom = "10px";
+    [["番号順・全員", function(){ st.members = rs.map(function(p){ return p.no; }); }],
+     ["逆の順番", function(){ st.members.reverse(); }]].forEach(function(o){
+      var b = el("button","btn sm bare", o[0]); b.type = "button";
+      b.addEventListener("click", function(){ o[1](); drawMembers(); refresh(); });
+      qa.appendChild(b);
+    });
+    bx.appendChild(qa);
+    var mul = el("ul","rost"); bx.appendChild(mul);
+    function drawMembers(){
+      mul.innerHTML = "";
+      var inList = {}; st.members.forEach(function(n){ inList[n] = 1; });
+      var order = st.members.concat(rs.map(function(p){ return p.no; }).filter(function(n){ return !inList[n]; }));
+      var by = {}; rs.forEach(function(p){ by[p.no] = p; });
+      order.forEach(function(no){
+        var p = by[no]; if(!p) return;
+        var on = !!inList[no], pos = st.members.indexOf(no);
+        var li = el("li");
+        li.appendChild(el("i", null, on ? String(pos + 1) : "−"));
+        var sp = el("span", on ? null : "none", whoTxt(p)); li.appendChild(sp);
+        var ck = el("button", null, on ? "外す" : "入れる"); ck.type = "button";
+        ck.addEventListener("click", function(){
+          if(on){ if(st.members.length > 1) st.members.splice(pos, 1); }
+          else st.members.push(no);
+          drawMembers(); refresh();
+        });
+        li.appendChild(ck);
+        if(on){
+          var u = el("button", null, "↑"); u.type = "button"; u.disabled = pos === 0;
+          u.addEventListener("click", function(){ st.members.splice(pos, 1); st.members.splice(pos - 1, 0, no); drawMembers(); refresh(); });
+          var d = el("button", null, "↓"); d.type = "button"; d.disabled = pos === st.members.length - 1;
+          d.addEventListener("click", function(){ st.members.splice(pos, 1); st.members.splice(pos + 1, 0, no); drawMembers(); refresh(); });
+          li.appendChild(u); li.appendChild(d);
+        }
+        mul.appendChild(li);
+      });
+    }
+
+    /* 決める前に、これからの3回を見せる */
+    bx.appendChild(el("p","lab","ためしに見る（これからの3回）"));
+    var pv = el("ul","rost"); bx.appendChild(pv);
+
+    function build(){
+      var o = {id: x ? x.id : ("d" + Date.now()), n: nm.value.trim(), per: st.per, mode: st.mode};
+      if(st.ev > 1) o.ev = st.ev;
+      if(st.mode !== "week" && st.dows.length < 6) o.dows = st.dows.slice();
+      if(sd.value) o.start = sd.value;
+      if(fs.value) o.first = +fs.value;
+      if(ro.value.trim()) o.roles = ro.value.trim();
+      if(no.value.trim()) o.note = no.value.trim();
+      var all = rs.map(function(p){ return p.no; });
+      if(st.members.join(",") !== all.join(",")) o.members = st.members.slice();
+      if(x && x.ov) o.ov = x.ov;
+      return o;
+    }
+    function refresh(){
+      evBox.innerHTML = "";
+      var u = st.mode === "week" ? "週" : "日";
+      evBox.appendChild(chipRow([[1,"1" + u + "ごと"],[2,"2" + u + "ごと"],[3,"3" + u + "ごと"],[5,"5" + u + "ごと"]],
+        function(v){ return st.ev === v; }, function(v){ st.ev = v; }));
+      dwLab.style.display = dwBox.style.display = st.mode === "week" ? "none" : "";
+      pv.innerHTML = "";
+      var o = build(), cur = new Date(), n = 0, guard = 0, seen = {};
+      cur = addDays(cur, -1);
+      while(n < 3 && guard++ < 200){
+        cur = addDays(cur, 1);
+        var ck = keyOf(o.mode === "week" ? mondayOf(cur) : cur);
+        if(seen[ck]) continue; seen[ck] = 1;
+        var t = dutyTurn(o, ck);
+        if(!t.length) continue;
+        n++;
+        var li = el("li"), dd = parseKey(ck);
+        li.appendChild(el("i", null, (dd.getMonth()+1) + "/" + dd.getDate() + (o.mode === "week" ? "〜" : "")));
+        var sp = el("span", null, dutyListTxt(o, t, whoTxt)); sp.style.whiteSpace = "pre-line";
+        li.appendChild(sp); pv.appendChild(li);
+      }
+      if(!n) pv.appendChild(el("li", null, "まだ始まっていません（はじまりの日を確認してください）"));
+    }
+    drawMembers(); refresh();
 
     var r = el("div"); r.style.cssText = "display:flex; gap:8px; margin-top:18px";
     var ok = el("button","btn primary","決定"); ok.style.flex = "1";
     ok.addEventListener("click", function(){
-      var v = nm.value.trim(); if(!v) return;
-      if(x){ x.n = v; x.per = per; x.mode = mode; }
-      else duty().items.push({id:"d" + Date.now(), n:v, per:per, mode:mode});
+      var o = build(); if(!o.n){ nm.focus(); return; }
+      if(x){
+        Object.keys(x).forEach(function(kk){ delete x[kk]; });
+        Object.keys(o).forEach(function(kk){ x[kk] = o[kk]; });
+      }else duty().items.push(o);
       save(); closeSheet(); renderSeatPg(); renderHome();
     });
-    var no = el("button","btn","やめる"); no.addEventListener("click", closeSheet);
-    r.appendChild(ok); r.appendChild(no); bx.appendChild(r);
+    var cn = el("button","btn","やめる"); cn.addEventListener("click", closeSheet);
+    r.appendChild(ok); r.appendChild(cn); bx.appendChild(r);
   });
 }
 function renderPgRate(){
@@ -4613,8 +4913,8 @@ function renderSet(){
   });
 
   $("#setGrade").value = String(grade());
-  $("#setNight").value = S.notif.night; $("#setMorn").value = S.notif.morning;
-  notifState(); describeSync();
+  $("#setNight").value = notifS().night; $("#setMorn").value = notifS().morning;
+  renderNotifSet(); renderPushSet(); describeSync();
   $$("#themePick button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.t===S.theme?"true":"false"); });
   renderUI();
   var days = Object.keys(S.days).length, kb = Math.round(JSON.stringify(S).length/1024);
@@ -4732,38 +5032,386 @@ $("#syncPush").addEventListener("click", pushAll);
 $("#syncShots").addEventListener("click", pullAllShots);
 
 /* ============ notifications ============ */
-$("#setNight").addEventListener("change", function(){ S.notif.night=this.value; save(); });
-$("#setMorn").addEventListener("change", function(){ S.notif.morning=this.value; save(); });
+/* ぴったりその分に開いていなくても、時刻をすぎてから3時間以内に開けば出す。
+   同じ日に同じ知らせを2回出さないよう、種類ごとに「出した日」を持つ。
+   Androidのブラウザは new Notification を使えないことがあるので、
+   Service Worker があればそちらで出し、だめなら画面の中にお知らせを出す。 */
+var NOTIF_LATE = 3 * 60;   /* 分 */
+function notifS(){
+  if(!S.notif) S.notif = {night:"21:00", morning:"07:00", last:""};
+  var n = S.notif;
+  if(n.duty === undefined) n.duty = true;
+  if(n.me === undefined){
+    var hit = cls().roster.filter(function(p){ return p.n === "田村 昴流"; })[0];
+    n.me = hit ? hit.no : 0;
+  }
+  return n;
+}
+/* 「出した日」は端末ごとに持つ（同期すると、ほかの端末で鳴らなくなるため） */
+function notifSent(kind, v){
+  var o = {};
+  try{ o = JSON.parse(localStorage.getItem("gk-notif-sent") || "{}") || {}; }catch(e){}
+  if(v === undefined) return o[kind] || "";
+  o[kind] = v;
+  try{ localStorage.setItem("gk-notif-sent", JSON.stringify(o)); }catch(e){}
+}
+function notifMe(){ return +notifS().me || 0; }
+$("#setNight").addEventListener("change", function(){ notifS().night=this.value; notifSent("night",""); save(); notifTick(); });
+$("#setMorn").addEventListener("change", function(){ notifS().morning=this.value; notifSent("morning",""); save(); notifTick(); });
+function renderNotifSet(){
+  var n = notifS(), box = $("#setMe"); if(!box) return;
+  box.innerHTML = "";
+  var o0 = document.createElement("option"); o0.value = "0"; o0.textContent = "えらばない"; box.appendChild(o0);
+  cls().roster.slice().sort(function(a,b){ return a.no - b.no; }).forEach(function(p){
+    var o = document.createElement("option"); o.value = p.no; o.textContent = whoTxt(p); box.appendChild(o);
+  });
+  box.value = String(n.me || 0);
+  $("#setDutyN").textContent = n.duty ? "知らせる" : "知らせない";
+  $("#setDutyN").setAttribute("aria-pressed", n.duty ? "true" : "false");
+  notifState();
+}
+$("#setMe").addEventListener("change", function(){ notifS().me = +this.value || 0; save(); renderHome(); });
+$("#setDutyN").addEventListener("click", function(){ notifS().duty = !notifS().duty; save(); renderNotifSet(); });
 function notifState(){
   var p = ("Notification" in window) ? Notification.permission : "unsupported";
-  $("#notifS").textContent = {
-    granted:"許可されています（アプリを開いているあいだだけ出ます）。",
-    denied:"拒否されています。ブラウザの設定から許可し直してください。",
-    "default":"まだ許可されていません。",
-    unsupported:"このブラウザは通知に対応していません。"
+  var t = {
+    granted:"許可されています。アプリを開いているあいだと、あとで開いたとき（3時間以内）に出ます。",
+    denied:"拒否されています。ブラウザ（またはスマホ）の設定で、このサイトの通知を許可し直してください。",
+    "default":"まだ許可されていません。上のボタンをおしてください。",
+    unsupported:"このブラウザは通知に対応していません。iPhoneは「ホーム画面に追加」してから開くと通知を使えます。それまでは画面の中にお知らせを出します。"
   }[p] || "";
+  var done = [];
+  if(notifSent("night") === keyOf(new Date())) done.push("夜");
+  if(notifSent("morning") === keyOf(new Date())) done.push("朝");
+  if(done.length) t += "\n今日は" + done.join("・") + "のお知らせを出しました。";
+  $("#notifS").textContent = t;
+  $("#notifS").style.whiteSpace = "pre-line";
 }
 $("#notifAsk").addEventListener("click", function(){
   if(!("Notification" in window)){ notifState(); return; }
-  Notification.requestPermission().then(notifState);
+  Notification.requestPermission().then(function(){ notifState(); });
 });
-setInterval(function(){
-  if(!("Notification" in window) || Notification.permission!=="granted") return;
-  var n = new Date(), hm = pad(n.getHours())+":"+pad(n.getMinutes()), st = keyOf(n)+" "+hm;
-  if(S.notif.last===st) return;
-  if(hm===S.notif.night){
-    var nk = keyOf(addDays(n,1)), d = dayOf(nk);
-    var td = S.todos.filter(function(t){ return !t.k && (!t.d || t.d <= nk); });
-    new Notification("明日の持ち物", {body:(d.items.join("、")||"とくになし")
-      + "\n" + d.periods.filter(Boolean).join(" / ")
-      + (td.length ? "\n未提出 " + td.length + "件：" + td.slice(0,3).map(function(t){return t.x;}).join("、") : "")});
-    S.notif.last = st; save();
-  } else if(hm===S.notif.morning){
-    var t = dayOf(keyOf(n));
-    new Notification("今日の時間割", {body:t.periods.filter(Boolean).join(" / ")+(t.dis?"\n下校 "+t.dis:"")});
-    S.notif.last = st; save();
+/* じっさいに出す。だめなら画面の中に出す */
+function notifShow(title, body, tag){
+  function inApp(){
+    try{ if(navigator.vibrate) navigator.vibrate([180,80,180]); }catch(e){}
+    openSheet(title, function(bx){
+      var p = el("p", null, body); p.style.cssText = "white-space:pre-line; line-height:1.6; margin:0 0 16px";
+      bx.appendChild(p);
+      var ok = el("button","btn primary","わかった"); ok.style.width = "100%";
+      ok.addEventListener("click", closeSheet); bx.appendChild(ok);
+    });
   }
-}, 20000);
+  function plain(){
+    try{
+      var nt = new Notification(title, {body:body, tag:tag, renotify:true, requireInteraction:true});
+      nt.onclick = function(){ try{ window.focus(); }catch(e){} nt.close(); };
+      return true;
+    }catch(e){ return false; }
+  }
+  var ok = ("Notification" in window) && Notification.permission === "granted";
+  if(!ok){ inApp(); return; }
+  /* 画面を見ているときは、画面の中にも出す（見のがさない） */
+  var visible = document.visibilityState === "visible";
+  if(navigator.serviceWorker && navigator.serviceWorker.getRegistration){
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      if(reg && reg.showNotification){
+        reg.showNotification(title, {body:body, tag:tag, renotify:true, requireInteraction:true})
+          .catch(function(){ if(!plain()) inApp(); });
+      }else if(!plain()) inApp();
+      if(visible) toast(title);
+    }).catch(function(){ if(!plain()) inApp(); });
+  }else{
+    if(!plain()) inApp();
+    else if(visible) toast(title);
+  }
+}
+/* その時刻をすぎて、まだ出していなくて、遅れすぎていないか */
+function notifDue(kind, hm){
+  if(!hm) return false;
+  var n = new Date(), p = hm.split(":");
+  var at = +p[0] * 60 + (+p[1]), cur = n.getHours() * 60 + n.getMinutes();
+  if(cur < at || cur - at > NOTIF_LATE) return false;
+  return notifSent(kind) !== keyOf(n);
+}
+function notifNightBody(nk){
+  nk = nk || keyOf(addDays(new Date(),1));
+  var d = dayOf(nk), L = [];
+  var md = notifS().duty ? dutyMine(nk) : [];
+  if(md.length) L.push("【当番】" + md.join("・"));
+  L.push("持ち物：" + (d.items.join("、") || "とくになし"));
+  var pr = d.periods.filter(Boolean);
+  if(pr.length) L.push(pr.join(" / "));
+  var td = S.todos.filter(function(t){ return !t.k && (!t.d || t.d <= nk); });
+  if(td.length) L.push("未提出 " + td.length + "件：" + td.slice(0,3).map(function(t){ return t.x; }).join("、"));
+  var ev = S.days[nk] && S.days[nk].ev;
+  if(ev) L.push("行事：" + ev);
+  return {t: md.length ? "明日は" + md[0].replace(/（.*$/,"") + "です" : "明日の持ち物", b: L.join("\n")};
+}
+function notifMornBody(k){
+  k = k || keyOf(new Date());
+  var t = dayOf(k), L = [];
+  var md = notifS().duty ? dutyMine(k) : [];
+  if(md.length) L.push("【当番】" + md.join("・"));
+  var pr = t.periods.filter(Boolean);
+  L.push(pr.length ? pr.join(" / ") : "時間割は入っていません");
+  if(t.dis) L.push("下校 " + t.dis);
+  if(t.items && t.items.length) L.push("持ち物：" + t.items.join("、"));
+  return {t: md.length ? "今日は" + md[0].replace(/（.*$/,"") + "です" : "今日の時間割", b: L.join("\n")};
+}
+function notifTick(){
+  var ns = notifS(), today = keyOf(new Date()), m;
+  if(typeof pushOk !== "undefined" && pushOk) return;   /* サーバーから届くので、ここでは出さない */
+  if(notifDue("night", ns.night)){
+    notifSent("night", today);
+    m = notifNightBody(); notifShow(m.t, m.b, "night-" + today);
+  }else if(notifDue("morning", ns.morning)){
+    notifSent("morning", today);
+    m = notifMornBody(); notifShow(m.t, m.b, "morning-" + today);
+  }
+}
+$("#notifTest").addEventListener("click", function(){
+  var m = notifNightBody();
+  notifShow("ためし：" + m.t, m.b, "test");
+  setTimeout(notifState, 400);
+});
+setInterval(notifTick, 20000);
+/* もどってきたとき・開いたときにもすぐ確かめる（止まっていたあいだの分） */
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") setTimeout(notifTick, 800); });
+window.addEventListener("focus", function(){ setTimeout(notifTick, 800); });
+window.addEventListener("pageshow", function(){ setTimeout(notifTick, 1500); });
+setTimeout(notifTick, 2500);
+
+/* ============ スマホに通知（べつのSupabase＋ntfy／Discord） ============ */
+/* ウェブページは閉じていると通知を出せない。そこで、これから3週間ぶんの
+   「いつ・何を知らせるか」の予定表を作って、通知専用のSupabaseにあずける。
+   Supabaseは1分ごとに予定表を見て、時刻が来たものを ntfy（スマホアプリ）や
+   Discord に送る。だからアプリを閉じていても届く。
+   鍵（合言葉）はSupabase側のSQLに書きこむので、合言葉を知らない人は予定表をさわれない。 */
+var PUSH_DAYS = 21;
+function pushS(){
+  if(!S.push) S.push = {url:"", key:"", pass:"", to:""};
+  var p = S.push;
+  function rnd(n){
+    var c = "abcdefghjkmnpqrstuvwxyz23456789", s = "", a = new Uint32Array(n);
+    try{ crypto.getRandomValues(a); }catch(e){ for(var j=0;j<n;j++) a[j] = Math.random()*1e9; }
+    for(var i=0;i<n;i++) s += c[a[i] % c.length];
+    return s;
+  }
+  if(!p.pass) p.pass = rnd(20);
+  if(!p.to) p.to = "https://ntfy.sh/gakkatsu-" + rnd(12);
+  return p;
+}
+function pushOn(){ var p = pushS(); return !!(p.url && p.key && p.pass && p.to); }
+function pushBase(){
+  var u = String(pushS().url || "").trim().replace(/\/+$/,"");
+  var i = u.indexOf(".supabase.co");
+  return i > 0 ? u.slice(0, i + 12) : u.replace(/\/(rest|functions)\/v1.*$/,"");
+}
+/* 何時何分を、その日の Date に */
+function atOf(k, hm){
+  var p = String(hm || "").split(":"), d = parseKey(k);
+  if(p.length < 2) return null;
+  d.setHours(+p[0], +p[1], 0, 0);
+  return d;
+}
+/* これから3週間ぶんの予定表 */
+function pushQueue(){
+  var ns = notifS(), out = [], now = Date.now(), today = new Date();
+  for(var i = 0; i <= PUSH_DAYS; i++){
+    var k = keyOf(addDays(today, i)), m, at;
+    /* 前の日の夜に、次の日のこと */
+    var nk = keyOf(addDays(today, i + 1));
+    at = atOf(k, ns.night);
+    if(at && at.getTime() > now - 60000 && (schoolDay(nk) || (dayOf(nk).items || []).length)){
+      m = notifNightBody(nk);
+      out.push({id:"n-" + nk, at: at.toISOString(), title: m.t, body: m.b});
+    }
+    /* その日の朝 */
+    at = atOf(k, ns.morning);
+    if(at && at.getTime() > now - 60000 && schoolDay(k)){
+      m = notifMornBody(k);
+      out.push({id:"m-" + k, at: at.toISOString(), title: m.t, body: m.b});
+    }
+  }
+  return out;
+}
+function pushRpc(fn, args){
+  var p = pushS();
+  return fetch(pushBase() + "/rest/v1/rpc/" + fn, {
+    method:"POST",
+    headers:{"content-type":"application/json", "apikey": p.key, "Authorization":"Bearer " + p.key},
+    body: JSON.stringify(args)
+  }).then(function(r){
+    return r.text().then(function(t){
+      var d = null; try{ d = JSON.parse(t); }catch(e){}
+      if(!r.ok) throw new Error((d && (d.message || d.hint)) || ("HTTP " + r.status));
+      return d;
+    });
+  });
+}
+var pushT2 = null, pushLast = "", pushOk = false;
+function pushMsg(t){ var m = $("#pushMsg"); if(m) m.textContent = t; }
+/* 中身が変わったときだけ送る */
+function pushSend(force){
+  if(!pushOn()) return;
+  var q = pushQueue(), sig = JSON.stringify(q);
+  if(!force && sig === pushLast) return;
+  pushRpc("gk_notify_set", {p_pass: pushS().pass, p_items: q}).then(function(d){
+    if(!d || !d.ok){ pushOk = false; pushMsg(d && d.err === "pass" ? "合言葉がサーバーと合っていません。SQLを作り直して、もう一度実行してください。" : "送れませんでした。"); return; }
+    pushLast = sig; pushOk = true;
+    var dt = new Date();
+    pushMsg("サーバーに予定をあずけました（" + q.length + "件・" + pad(dt.getHours()) + ":" + pad(dt.getMinutes()) + "）。アプリを閉じていても届きます。");
+  }).catch(function(e){
+    pushOk = false;
+    pushMsg("つながりませんでした：" + (e && e.message || "") + "\nURL・公開キー・SQLを実行したかを確かめてください。");
+  });
+}
+function pushSoon2(){ clearTimeout(pushT2); pushT2 = setTimeout(function(){ pushSend(false); }, 4000); }
+/* サーバーに貼りつけるSQL（合言葉と送り先を書きこんだもの） */
+function pushSql(){
+  var p = pushS();
+  function q(s){ return "'" + String(s).replace(/'/g, "''") + "'"; }
+  return [
+"-- 終学活ノート：通知サーバー（このまま全部を SQL Editor に貼って Run）",
+"create extension if not exists pg_cron with schema pg_catalog;",
+"create extension if not exists pg_net with schema extensions;",
+"",
+"create table if not exists public.gk_conf (",
+"  id int primary key default 1 check (id = 1),",
+"  pass text not null,",
+"  target text not null",
+");",
+"create table if not exists public.gk_queue (",
+"  id text primary key,",
+"  at timestamptz not null,",
+"  title text not null,",
+"  body text not null default '',",
+"  sent_at timestamptz",
+");",
+"-- 外から直接は読めない・書けないようにする（下の関数だけが使える）",
+"alter table public.gk_conf enable row level security;",
+"alter table public.gk_queue enable row level security;",
+"",
+"insert into public.gk_conf (id, pass, target) values (1, " + q(p.pass) + ", " + q(p.to) + ")",
+"  on conflict (id) do update set pass = excluded.pass, target = excluded.target;",
+"",
+"-- 時刻が来たものを送る（1分ごとに動く）",
+"create or replace function public.gk_notify_send() returns int",
+"language plpgsql security definer set search_path = public, extensions as $$",
+"declare c public.gk_conf; r record; n int := 0; base text; topic text;",
+"begin",
+"  select * into c from public.gk_conf where id = 1;",
+"  if c is null then return 0; end if;",
+"  for r in select * from public.gk_queue",
+"           where sent_at is null and at <= now() and at > now() - interval '3 hours'",
+"           order by at limit 10 loop",
+"    if c.target like 'https://discord.com/api/webhooks/%' or c.target like 'https://discordapp.com/api/webhooks/%' then",
+"      perform net.http_post(url := c.target,",
+"        body := jsonb_build_object('content', '**' || r.title || '**' || chr(10) || r.body));",
+"    else",
+"      base  := substring(c.target from '^(https?://[^/]+)');",
+"      topic := regexp_replace(c.target, '^https?://[^/]+/', '');",
+"      perform net.http_post(url := base,",
+"        body := jsonb_build_object('topic', topic, 'title', r.title, 'message', r.body,",
+"                                   'priority', 4, 'tags', jsonb_build_array('school')));",
+"    end if;",
+"    update public.gk_queue set sent_at = now() where id = r.id;",
+"    n := n + 1;",
+"  end loop;",
+"  delete from public.gk_queue where sent_at is null and at < now() - interval '1 day';",
+"  delete from public.gk_queue where sent_at < now() - interval '14 days';",
+"  return n;",
+"end $$;",
+"",
+"-- アプリから予定表を受け取る（合言葉が合うときだけ）",
+"create or replace function public.gk_notify_set(p_pass text, p_items jsonb) returns jsonb",
+"language plpgsql security definer set search_path = public as $$",
+"declare c public.gk_conf; n int;",
+"begin",
+"  select * into c from public.gk_conf where id = 1;",
+"  if c is null or c.pass is distinct from p_pass then",
+"    return jsonb_build_object('ok', false, 'err', 'pass');",
+"  end if;",
+"  delete from public.gk_queue where sent_at is null;",
+"  insert into public.gk_queue (id, at, title, body)",
+"    select x->>'id', (x->>'at')::timestamptz, left(x->>'title', 200), left(coalesce(x->>'body', ''), 2000)",
+"    from (select * from jsonb_array_elements(p_items) limit 200) as t(x)",
+"    where (x->>'at')::timestamptz > now() - interval '5 minutes'",
+"  on conflict (id) do update set at = excluded.at, title = excluded.title, body = excluded.body",
+"    where public.gk_queue.sent_at is null;",
+"  get diagnostics n = row_count;",
+"  return jsonb_build_object('ok', true, 'n', n);",
+"end $$;",
+"",
+"-- ためしに1通送る",
+"create or replace function public.gk_notify_test(p_pass text) returns jsonb",
+"language plpgsql security definer set search_path = public as $$",
+"declare c public.gk_conf;",
+"begin",
+"  select * into c from public.gk_conf where id = 1;",
+"  if c is null or c.pass is distinct from p_pass then",
+"    return jsonb_build_object('ok', false, 'err', 'pass');",
+"  end if;",
+"  insert into public.gk_queue (id, at, title, body)",
+"    values ('test-' || extract(epoch from now())::bigint, now(), 'ためしの通知', 'サーバーから届きました。これで準備完了です。');",
+"  perform public.gk_notify_send();",
+"  return jsonb_build_object('ok', true);",
+"end $$;",
+"",
+"revoke all on function public.gk_notify_send() from public, anon, authenticated;",
+"revoke all on function public.gk_notify_set(text, jsonb) from public;",
+"revoke all on function public.gk_notify_test(text) from public;",
+"grant execute on function public.gk_notify_set(text, jsonb) to anon, authenticated;",
+"grant execute on function public.gk_notify_test(text) to anon, authenticated;",
+"",
+"-- 1分ごとに送る係を動かす（何度実行しても1つだけになる）",
+"select cron.unschedule(jobid) from cron.job where jobname = 'gk-notify';",
+"select cron.schedule('gk-notify', '* * * * *', 'select public.gk_notify_send()');"
+  ].join("\n");
+}
+function renderPushSet(){
+  var p = pushS(); if(!$("#pushUrl")) return;
+  $("#pushUrl").value = p.url || "";
+  $("#pushKey").value = p.key || "";
+  $("#pushTo").value = p.to || "";
+  var tp = /^https?:\/\/ntfy\.sh\//.test(p.to) ? p.to.replace(/^https?:\/\/ntfy\.sh\//, "") : "";
+  $("#pushTopic").textContent = tp ? "ntfyアプリで購読するトピック名：" + tp : "Discordなどに送ります。";
+  if(!pushOn()) pushMsg("まだつないでいません。下の手順でつなぐと、アプリを閉じていても通知が届きます。");
+}
+function pushField(id, name){
+  $(id).addEventListener("change", function(){
+    pushS()[name] = this.value.trim(); pushLast = ""; save(); renderPushSet(); pushSoon2();
+  });
+}
+pushField("#pushUrl", "url");
+pushField("#pushKey", "key");
+pushField("#pushTo", "to");
+$("#pushSql").addEventListener("click", function(){
+  var t = pushSql(), box = $("#pushSqlBox");
+  box.value = t; box.hidden = false;
+  function done(){ toast("SQLをコピーしました"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done, function(){ box.select(); toast("下の文字を全部えらんでコピーしてください"); });
+  }else{ box.select(); toast("下の文字を全部えらんでコピーしてください"); }
+});
+$("#pushCopyTopic").addEventListener("click", function(){
+  var t = pushS().to.replace(/^https?:\/\/ntfy\.sh\//, "");
+  if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast("トピック名をコピーしました"); });
+});
+$("#pushTest").addEventListener("click", function(){
+  if(!pushOn()){ pushMsg("URLと公開キーを入れてください。"); return; }
+  pushMsg("送っています…");
+  pushRpc("gk_notify_test", {p_pass: pushS().pass}).then(function(d){
+    if(d && d.ok){ pushMsg("サーバーから送りました。1分以内にスマホに届けば成功です。"); pushSend(true); }
+    else pushMsg(d && d.err === "pass" ? "合言葉がサーバーと合っていません。SQLを作り直して、もう一度実行してください。" : "送れませんでした。");
+  }).catch(function(e){ pushMsg("つながりませんでした：" + (e && e.message || "") + "\nURL・公開キー・SQLを実行したかを確かめてください。"); });
+});
+$("#pushNow").addEventListener("click", function(){ pushSend(true); });
+setTimeout(function(){ pushSend(true); }, 5000);
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") pushSoon2(); });
+/* 日付が変わっても3週間先まであるように、ときどき送り直す */
+setInterval(function(){ pushSend(false); }, 30 * 60 * 1000);
 
 /* ============ calendar export ============ */
 $("#hCal").addEventListener("click", function(){
@@ -5859,11 +6507,18 @@ function icsStamp(){
          p(d.getUTCHours()) + p(d.getUTCMinutes()) + p(d.getUTCSeconds()) + "Z";
 }
 /* 何をカレンダーに送るか */
-function icsOn(){ if(!S.ics) S.ics = {ev:true, items:true, todo:true}; return S.ics; }
+function icsOn(){
+  if(!S.ics) S.ics = {ev:true, items:true, todo:true};
+  if(S.ics.duty === undefined) S.ics.duty = true;
+  if(!S.ics.at) S.ics.at = "-PT4H";
+  return S.ics;
+}
+/* 鳴る時刻（その日の0時からの差） */
+var ICS_AT = [["-PT5H","前日19時"],["-PT4H","前日20時"],["-PT3H","前日21時"],["PT6H30M","当日6時半"],["PT7H","当日7時"]];
 function renderIcs(){
   var box = $("#icsPick"); if(!box) return;
   box.innerHTML = "";
-  [["ev","学校の行事"],["items","持ち物"],["todo","課題の期限"]].forEach(function(o){
+  [["ev","学校の行事"],["items","持ち物"],["todo","課題の期限"],["duty","自分の当番"]].forEach(function(o){
     var c = el("button","chip", o[1]); c.type = "button";
     c.setAttribute("aria-pressed", icsOn()[o[0]] ? "true" : "false");
     c.addEventListener("click", function(){
@@ -5871,6 +6526,16 @@ function renderIcs(){
     });
     box.appendChild(c);
   });
+  var ab = $("#icsAt");
+  if(ab){
+    ab.innerHTML = "";
+    ICS_AT.forEach(function(o){
+      var c = el("button","chip", o[1]); c.type = "button";
+      c.setAttribute("aria-pressed", icsOn().at === o[0] ? "true" : "false");
+      c.addEventListener("click", function(){ icsOn().at = o[0]; save(); renderIcs(); });
+      ab.appendChild(c);
+    });
+  }
 }
 /* アプリを閉じていても鳴らせるのは、スマホのカレンダーに預けたときだけ。
    だから行事だけでなく、持ち物と課題の期限もここに載せる。 */
@@ -5878,7 +6543,7 @@ function evIcs(){
   var o = icsOn();
   var L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//gakkatsu-note//JP","CALSCALE:GREGORIAN",
            "METHOD:PUBLISH","X-WR-CALNAME:終学活ノート","X-WR-TIMEZONE:Asia/Tokyo"];
-  var n = {ev:0, items:0, todo:0}, i = 0;
+  var n = {ev:0, items:0, todo:0, duty:0}, i = 0, trig = o.at || "-PT4H";
   /* 同じUIDなら取り込み直しても二重にならず、書きかわる */
   function put(uid, k, title, alarm){
     var d0 = k.replace(/-/g,"");
@@ -5889,7 +6554,7 @@ function evIcs(){
     L.push("DTSTART;VALUE=DATE:" + d0);
     L.push("DTEND;VALUE=DATE:" + d1);
     L.push("SUMMARY:" + icsEsc(title));
-    if(alarm) L.push("BEGIN:VALARM","TRIGGER:-PT4H","ACTION:DISPLAY",
+    if(alarm) L.push("BEGIN:VALARM","TRIGGER:" + trig,"ACTION:DISPLAY",
                      "DESCRIPTION:" + icsEsc(title),"END:VALARM");
     L.push("END:VEVENT");
   }
@@ -5917,8 +6582,17 @@ function evIcs(){
       n.todo++;
     });
   }
+  /* 自分の当番。これから90日ぶん（「この日だけ変える」も反映） */
+  if(o.duty && notifMe()){
+    for(var dd = 0; dd < 90; dd++){
+      var dk = keyOf(addDays(new Date(), dd)), md = dutyMine(dk);
+      if(!md.length) continue;
+      put("du-" + dk.replace(/-/g,""), dk, "当番　" + md.join("・"), true);
+      n.duty++;
+    }
+  }
   L.push("END:VCALENDAR");
-  if(!(n.ev + n.items + n.todo)){
+  if(!(n.ev + n.items + n.todo + n.duty)){
     $("#evMsg").textContent = "入れるものがありません。上のボタンで何を入れるか選ぶか、先に年間行事を取り込んでください。";
     return;
   }
@@ -5932,7 +6606,9 @@ function evIcs(){
   if(o.ev)    part.push("行事 " + n.ev + "件");
   if(o.items) part.push("持ち物 " + n.items + "日");
   if(o.todo)  part.push("課題 " + n.todo + "件");
-  $("#evMsg").textContent = part.join("・") + " を書き出しました。ファイルを開いてカレンダーに追加してください。持ち物と課題は、前日20時に鳴ります。";
+  if(o.duty)  part.push(notifMe() ? "当番 " + n.duty + "日" : "当番（設定の「通知」で自分の出席番号を選ぶと入ります）");
+  var atT = (ICS_AT.filter(function(x){ return x[0] === trig; })[0] || ["","前日20時"])[1];
+  $("#evMsg").textContent = part.join("・") + " を書き出しました。ファイルを開いてカレンダーに追加してください。" + atT + "に鳴ります。";
 }
 $("#evImp").addEventListener("click", evImport);
 $("#evDel").addEventListener("click", function(){
