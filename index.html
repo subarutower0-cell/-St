@@ -468,6 +468,9 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
 .seats button.s1 i,.seats button.s2 i,.seats button.s3 i,.seats button.s4 i{color:currentColor; opacity:.72}
 .seats button.pickon{box-shadow:inset 0 0 0 2px var(--accent)}
 .seats .gap{display:block; aspect-ratio:1/.94}            /* そこに席がない場所 */
+.seats button.add{background:none; color:var(--label3); box-shadow:none;
+  border:1.5px dashed var(--sep2); border-radius:12px}
+.seats button.add b{font-size:calc(15px * var(--fs)); font-weight:600}
 .seatdir{margin:10px 0 0; text-align:center; font-size:calc(11.5px * var(--fs));
   color:var(--label3); letter-spacing:.04em}
 /* 出欠のまとめ */
@@ -479,6 +482,31 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
 .attsum span b{font-family:var(--disp); font-weight:700; color:var(--label); margin-left:7px;
   font-variant-numeric:tabular-nums; font-size:calc(16px * var(--fs))}
 .attsum span.warn b{color:var(--red)}
+/* 今週 */
+.wkday{margin-bottom:14px; cursor:pointer; transition:transform .16s}
+.wkday:active{transform:scale(.99)}
+.wkday.now{box-shadow:inset 0 1px 0 var(--rim), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 42%, transparent)}
+.wkday.off{opacity:.6}
+.wkper{display:flex; flex-wrap:wrap; gap:6px 14px; margin:2px 0 0}
+.wkper li{display:flex; align-items:baseline; gap:6px; font-size:calc(14.5px * var(--fs))}
+.wkper li i{font-style:normal; color:var(--label3); font-size:calc(11px * var(--fs));
+  font-family:var(--disp); font-variant-numeric:tabular-nums}
+.wkfoot{margin:12px 0 0; display:flex; flex-wrap:wrap; gap:4px 16px;
+  font-size:calc(13px * var(--fs)); color:var(--label2)}
+.wkfoot b{font-weight:600; color:var(--label)}
+/* 当番 */
+.dutyrow{margin:0 0 9px; font-size:calc(15px * var(--fs)); line-height:1.5; display:flex; gap:12px}
+.dutyrow:last-child{margin-bottom:0}
+.dutyrow b{flex:0 0 auto; min-width:5em; font-weight:700; color:var(--label2);
+  font-size:calc(13.5px * var(--fs)); padding-top:.15em}
+.dutyrow span{flex:1 1 auto; min-width:0}
+/* 会場のひとこと表 */
+.hall{display:flex; flex-direction:column; margin:0 0 6px}
+.hall li{display:flex; gap:12px; padding:9px 0; border-top:1px solid var(--hair);
+  font-size:calc(14px * var(--fs)); line-height:1.5}
+.hall li:first-child{border-top:none}
+.hall li i{font-style:normal; flex:0 0 auto; min-width:5.2em; color:var(--label3); font-weight:600}
+.hall li span{flex:1 1 auto; min-width:0}
 /* 名簿 */
 .rost{display:flex; flex-direction:column}
 .rost li{display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid var(--hair)}
@@ -522,6 +550,10 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
   .seats b,.seats i,.seats em{color:#000 !important}
   .room .sides,.backline,.colno span,.seatdir{color:#000 !important}
   #pgWhoS{break-inside:avoid}
+  /* 図が大きすぎると2枚目にこぼれるので、幅を決めてまん中に置く */
+  #pgRoom{max-width:150mm; margin-inline:auto}
+  .seats{gap:5px}
+  .sect{margin:0 0 7mm !important}
 }
 
 /* ===== 時計モード =====
@@ -663,6 +695,7 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
   .hcols.split{display:flex; align-items:flex-start; gap:20px}
   .hcols.split > .hcol{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:20px}
   .hcols.split > .hcol > .sect{margin:0}
+  .hcols.split > .hcol{gap:20px}
   #v-in,#v-todo,#v-rec,#v-set{max-width:680px; margin-inline:auto}
   #v-seat{max-width:820px; margin-inline:auto}
   .gset > .glab{margin:22px 8px 6px}
@@ -703,10 +736,15 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
   .cal .c .e,.cal .c .tg{font-size:calc(11px * var(--fs)); max-height:46px}
   .cal .h{font-size:calc(12.5px * var(--fs)); padding-bottom:10px}
 }
+/* 記入と設定は、ここから2列。1列ぶん680pxを2本ならべる */
+@media (min-width:1080px){
+  #v-in,#v-set{max-width:1180px}
+  .hcols.split > .hcol > .gset{margin:0}
+}
 @media (min-width:1480px){
   .app{max-width:1440px}
 
-  #v-in,#v-todo,#v-rec,#v-set{max-width:740px}
+  #v-todo,#v-rec{max-width:740px}
   #v-seat{max-width:900px}
 }
 /* 指ではなくマウスのとき、押せるところをわかりやすく */
@@ -922,20 +960,6 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
 }
 .toast.on{opacity:1; transform:translate(-50%,0)}
 
-/* 下にスクロールすると出てくる「上に戻る」ボタン */
-.toTop{
-  position:fixed; right:16px; bottom:calc(88px + env(safe-area-inset-bottom));
-  width:46px; height:46px; border-radius:50%; z-index:45;
-  display:flex; align-items:center; justify-content:center;
-  background:var(--glass2); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur);
-  box-shadow:var(--shadow-hi), inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--rim2);
-  opacity:0; pointer-events:none; transform:translateY(10px) scale(.9);
-  transition:opacity .22s, transform .26s var(--ease);
-}
-.toTop.on{opacity:1; pointer-events:auto; transform:translateY(0) scale(1)}
-.toTop:active{transform:scale(.92)}
-.toTop svg{width:22px; height:22px; stroke:var(--label); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
-
 /* ===== 録音タブ ===== */
 .nav{grid-template-columns:repeat(6,1fr)}
 .nav button{font-size:calc(10px * var(--fs))}
@@ -1041,6 +1065,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       <button data-off="0" aria-pressed="false">今日</button>
       <button data-off="1" aria-pressed="true">明日</button>
       <button data-off="2" aria-pressed="false">あさって</button>
+      <button data-off="w" aria-pressed="false">今週</button>
     </div>
 
     <div id="firstRun" style="display:none; margin-bottom:26px">
@@ -1049,6 +1074,18 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
         「設定」→「通常時程」を自分のものに直すと、終学活では変わった校時を選ぶだけになります。
         <div style="margin-top:12px"><button class="btn sm" id="toSet">設定をひらく</button></div>
       </div>
+    </div>
+
+    <div id="wkView" hidden>
+      <div class="sect">
+        <p class="lab">今週の持ち物<span class="r muted" id="wkRange"></span></p>
+        <div id="wkItems"></div>
+      </div>
+      <div class="sect" id="wkTodoS">
+        <p class="lab">今週までの課題</p>
+        <ul class="todo" id="wkTodo"></ul>
+      </div>
+      <div id="wkDays"></div>
     </div>
 
     <div class="hcols" id="hColsA">
@@ -1140,15 +1177,15 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       <dl class="facts" id="hFacts"></dl>
     </div>
 
+    <div class="sect" id="hDutyS" style="display:none">
+      <p class="lab">当番<span class="r"><button class="btn sm" id="hDutyMore">先の当番</button></span></p>
+      <div id="hDuty"></div>
+    </div>
+
     <div class="sect" id="hAttS" style="display:none">
       <p class="lab">出欠<span class="r"><button class="btn sm" id="hAttSeat">座席表</button></span></p>
       <div class="attsum" id="hAttSum"></div>
       <div id="hAttWho"></div>
-    </div>
-
-    <div class="sect" id="hTobanS" style="display:none">
-      <p class="lab">日直・旗当番</p>
-      <dl class="facts" id="hToban"></dl>
     </div>
 
     <div class="sect" id="hPrepS" style="display:none">
@@ -1196,6 +1233,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
 
   <!-- ===== 記録 ===== -->
   <section class="view" id="v-in">
+    <div class="hcols" id="inCols">
     <div class="sect" style="padding-top:22px">
       <p class="lab">記入する日<span class="r muted" id="savedM"></span></p>
       <input type="date" id="inDate">
@@ -1277,6 +1315,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       <p class="note" id="micN" style="margin-top:8px"></p>
       <div class="shots" id="inShots" style="margin-top:12px"></div>
     </div>
+      </div>
   </section>
 
   <!-- ===== 課題 ===== -->
@@ -1335,7 +1374,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
   <!-- ===== 設定 ===== -->
   <section class="view" id="v-set">
     <div style="height:6px"></div>
-
+    <div class="hcols" id="setCols">
     <div class="gset">
 <p class="glab">時間割</p>
 <details class="acc">
@@ -1449,29 +1488,19 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
     <div class="gset">
 <p class="glab">学校のこと</p>
 <details class="acc">
+      <summary>感謝祭の会場</summary>
+      <div class="in">
+        <p class="note" style="margin:0 0 16px">会場は<b>産業振興センター</b>です。もらった平面図から、当日わかっていると助かるところだけ書き出してあります。くわしい図は学校からの紙を見てください。</p>
+        <div id="hallList"></div>
+        <p class="lab" style="margin-top:22px">建物のつくり</p>
+        <p class="note" style="margin:0">1階がエントランスロビーとあいおいホール、2階がロビーと展示コーナー（あいおいホールの吹抜けを見おろす形）。3〜6階は会議室、7階が小ホールです。エレベーターは本館側にあります。非常口と非常階段は各階の図に赤と黄で示されています。</p>
+      </div>
+    </details>
+<details class="acc">
       <summary>クラスと座席</summary>
       <div class="in">
         <p class="note" style="margin:0 0 14px">名簿・座席のならび・出欠・出席率は、ひとつの画面にまとめてあります。</p>
         <button class="btn sm" id="setSeatOpen">出欠・座席表をひらく</button>
-      </div>
-    </details>
-<details class="acc">
-      <summary>日直・旗当番</summary>
-      <div class="in">
-        <p class="note" style="margin:0 0 14px">「クラスと座席」の名簿を、出席番号の順番でまわします。土日と、行事・予定に休みの言葉が入っている日は数えません。</p>
-        <p class="note" id="tobanRosMsg" style="margin:0 0 14px"></p>
-
-        <p class="lab">日直</p>
-        <div class="frow"><span>基準日</span><input type="date" id="tobanNK"></div>
-        <div class="frow"><span>その日の出席番号</span><input type="number" id="tobanNNo" inputmode="numeric" min="1"></div>
-        <div class="frow" style="margin-bottom:14px"><span>1回の人数</span><input type="number" id="tobanNCnt" inputmode="numeric" min="1"></div>
-
-        <p class="lab" style="margin-top:18px">旗当番</p>
-        <div class="frow"><span>基準日</span><input type="date" id="tobanHK"></div>
-        <div class="frow"><span>その日の出席番号</span><input type="number" id="tobanHNo" inputmode="numeric" min="1"></div>
-        <div class="frow"><span>1回の人数</span><input type="number" id="tobanHCnt" inputmode="numeric" min="1"></div>
-
-        <p class="note" style="margin-top:14px">「基準日」に「その日の出席番号」の人が担当だった、という実際にあった1日を入れてください。そこからの順番で、他の日を計算します。</p>
       </div>
     </details>
 <details class="acc">
@@ -1611,10 +1640,14 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       <summary>端末どうしの同期</summary>
       <div class="in">
         <p class="note" id="syncDesc" style="margin:0 0 14px"></p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap">
-          <button class="btn sm" id="syncPull">サーバーの内容を取り直す</button>
+        <div class="acts">
+          <button class="btn sm" id="syncPull">取り直す</button>
           <button class="btn sm" id="syncPush">この端末の内容を写真ごと送る</button>
+          <button class="btn sm bare" id="syncShots">写真もぜんぶ取り寄せる</button>
         </div>
+        <p class="note" style="margin:14px 0 0">写真は、ふだんは見るときにだけ取り寄せます（いっぺんに落とすと端末の置き場がいっぱいになるため）。旅行前など、つながらないところで見たいときは「写真もぜんぶ取り寄せる」を押してください。</p>
+        <p class="lab" style="margin-top:20px">同期されるもの</p>
+        <div id="syncWhat"></div>
       </div>
     </details>
 <details class="acc">
@@ -1692,7 +1725,6 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
 
         <p class="lab" style="margin-top:16px">ふだん使う音声認識</p>
         <div class="chips" id="sttEngine"></div>
-        <p class="note" style="margin-top:6px">Deepgramでリアルタイムに聞いているときは、録音の前に「授業をえらぶ」で校時を選んでおくと、その教科・その月の単元に出てくる言葉を、聞き取りやすいようにあらかじめ伝えます。専門的な言葉のまちがいが減ります。</p>
 
         <p class="lab" style="margin-top:16px">送る間隔</p>
         <div class="chips" id="sttGap"></div>
@@ -1703,6 +1735,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
     </details>
     </div>
 
+      </div>
   </section>
 
   <!-- ===== 録音 ===== -->
@@ -1785,6 +1818,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
     <div class="segs" id="pgTabs">
       <button data-t="att" aria-pressed="true">出欠</button>
       <button data-t="rate" aria-pressed="false">出席率</button>
+      <button data-t="duty" aria-pressed="false">当番</button>
       <button data-t="edit" aria-pressed="false">名簿と席</button>
     </div>
 
@@ -1821,6 +1855,27 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       </div>
     </div>
 
+    <!-- 当番 -->
+    <div id="pgDuty" hidden>
+      <div class="sect">
+        <p class="lab">この日<span class="r muted" id="pgDutyDay"></span></p>
+        <div id="pgDutyNow"></div>
+        <p class="note" style="margin:14px 0 0">当番の人が休んでいたら、その日だけ次の出ている人にかわってもらいます。順番そのものはずれないので、次の日からは元どおりです。</p>
+      </div>
+      <div class="sect">
+        <p class="lab">これからの当番</p>
+        <div id="pgDutyNext"></div>
+      </div>
+      <div class="sect">
+        <p class="lab">輪番のはじまり</p>
+        <p class="note" style="margin:0 0 10px">この日を1回目として、出席番号の順に回します。学校でもらった当番表と合うように、はじまりの日をずらしてください。</p>
+        <input type="date" id="dutyStart">
+        <p class="lab" style="margin-top:22px">当番の種類</p>
+        <ul class="rost" id="dutyList"></ul>
+        <button class="btn sm" id="dutyAdd" style="margin-top:14px">種類を足す</button>
+      </div>
+    </div>
+
     <!-- 名簿と席 -->
     <div id="pgEdit" hidden>
       <div class="sect">
@@ -1833,6 +1888,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
         <div class="acts" style="margin-bottom:14px">
           <button class="btn sm" id="rosPaste">まとめて入れる</button>
           <button class="btn sm bare" id="rosAdd">1人ずつ足す</button>
+          <button class="btn sm" id="rosPaper">もらった座席表を入れる</button>
           <button class="btn sm bare" id="rosClr">名簿を消す</button>
         </div>
         <ul class="rost" id="rosList"></ul>
@@ -1854,7 +1910,8 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
         </div>
       </div>
       <div class="sect">
-        <p class="lab">席を入れかえる</p>
+        <p class="lab">席をなおす</p>
+        <div class="chips" id="seatMode" style="margin:0 0 12px"></div>
         <p class="note" id="seatMsg" style="margin:0 0 14px">マスを2つおすと、その席が入れかわります。</p>
         <div id="seatEdit"></div>
       </div>
@@ -1905,10 +1962,6 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
     </button>
   </nav>
 </div>
-
-<button class="toTop" id="toTop" aria-label="上に戻る" type="button">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-</button>
 
 <div class="bg" id="bg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -2016,7 +2069,23 @@ function readLocal(){
   if(!S.show) S.show = SHOW_DEF();
   if(!S.grade) S.grade = 3;
   if(!S.cls) S.cls = CLS_DEF();
+  /* まだ名簿を入れていないなら、もらった座席表を入れておく（自分で入れた人はさわらない） */
+  if(!S.mig7){
+    if(!S.cls.roster || !S.cls.roster.length) S.cls = CLS_A();
+    S.mig7 = true;
+  }
   if(!S.show.att) S.show.att = 1;
+  if(!S.show.duty) S.show.duty = 1;
+  if(!S.duty) S.duty = DUTY_DEF();
+  if(!S.mig8){
+    /* 前のしくみから来た人は、いま持っているものを「この端末のもの」として名のる
+       （どちらも印なしだと、どちらが新しいか決められない） */
+    S.tm = {}; var _n = S.t || Date.now(), _k;
+    for(_k in S.days) S.tm["d:" + _k] = _n;
+    (S.todos || []).forEach(function(t){ S.tm["t:" + todoKey(t)] = _n; });
+    SYNC_PARTS.forEach(function(nm){ S.tm[nm] = _n; });
+    S.mig8 = true;
+  }
   if(!S.study) S.study = {};
   if(!S.mig4){
     (S.bell || []).forEach(function(b){ if(/GKテスト|読書/.test(b.l || "")) b.am = 1; });
@@ -2088,6 +2157,7 @@ function purgeOldPhotos(days){
 var pushT = null;
 function save(){
   S.t = Date.now();
+  stampChanges();
   writeLocal();
   clearTimeout(pushT);
   pushT = setTimeout(pushState, 700);
@@ -2137,8 +2207,99 @@ function dayOf(k){
 function rec(k){ if(!S.days[k]) S.days[k]={}; return S.days[k]; }
 function chg(d,i){ return (d.periods[i]||"") !== (d.basePeriods[i]||""); }
 
+/* ============ 同期のつきあわせ（マージ） ============ */
+/* 書類まるごとを新しいほうで上書きすると、しばらくつないでいなかった端末が
+   1回書いただけで全部を巻きもどしてしまう。
+   そこで「日ごと」「課題1件ごと」「設定のかたまりごと」に分けて、
+   その単位で新しいほうを採る。消したことも、消した時刻で伝わる。 */
+var SYNC_SKIP = {days:1, todos:1, cls:1, duty:1, bell:1, tpl:1, gk:1, study:1, ui:1, show:1, tm:1, t:1, stt:1};
+var SYNC_PARTS = ["cls","duty","bell","tpl","gk","study","ui","show","set"];
+function partGet(st, name){
+  if(name !== "set") return st[name];
+  var g = {};
+  for(var k in st) if(!SYNC_SKIP[k]) g[k] = st[k];
+  return g;
+}
+function partPut(name, v){
+  if(v === undefined) return;
+  if(name !== "set"){ S[name] = v; return; }
+  for(var k in v) if(!SYNC_SKIP[k]) S[k] = v[k];
+}
+function todoKey(t){ return t.id || ("x:" + t.x); }
+/* いまの中身を、単位ごとの文字列にしておく（前回と見くらべる用） */
+function snapForSync(){
+  var o = {days:{}, todos:{}, parts:{}}, k;
+  for(k in S.days) o.days[k] = JSON.stringify(S.days[k]);
+  (S.todos || []).forEach(function(t){ o.todos[todoKey(t)] = JSON.stringify(t); });
+  SYNC_PARTS.forEach(function(nm){ o.parts[nm] = JSON.stringify(partGet(S, nm)); });
+  return o;
+}
+var syncBase = null;
+/* 前回からどこが変わったかを見て、そこにだけ時刻を押す */
+function stampChanges(){
+  if(!S.tm) S.tm = {};
+  var cur = snapForSync(), now = Date.now(), old = syncBase, k;
+  if(!old){ syncBase = cur; return; }
+  for(k in cur.days)  if(cur.days[k]  !== old.days[k])  S.tm["d:" + k] = now;
+  for(k in old.days)  if(!(k in cur.days))              S.tm["d:" + k] = now;   /* 消した印 */
+  for(k in cur.todos) if(cur.todos[k] !== old.todos[k]) S.tm["t:" + k] = now;
+  for(k in old.todos) if(!(k in cur.todos))             S.tm["t:" + k] = now;
+  for(k in cur.parts) if(cur.parts[k] !== old.parts[k]) S.tm[k] = now;
+  syncBase = cur;
+}
+/* 相手の中身とつきあわせる。変わったら true */
+function mergeState(o){
+  if(!o || !o.base) return false;
+  var mine = S.tm || {}, th = o.tm || {}, before = JSON.stringify(S), k;
+
+  var keys = {}, days = {};
+  for(k in S.days) keys[k] = 1;
+  for(k in (o.days || {})) keys[k] = 1;
+  for(k in keys){
+    var v = ((th["d:" + k] || 0) > (mine["d:" + k] || 0)) ? (o.days || {})[k] : S.days[k];
+    if(v !== undefined) days[k] = v;
+  }
+  S.days = days;
+
+  var mineT = {}, thT = {}, tk = {}, out = [];
+  (S.todos || []).forEach(function(t){ mineT[todoKey(t)] = t; });
+  (o.todos || []).forEach(function(t){ thT[todoKey(t)] = t; });
+  for(k in mineT) tk[k] = 1;
+  for(k in thT) tk[k] = 1;
+  for(k in tk){
+    var t2 = ((th["t:" + k] || 0) > (mine["t:" + k] || 0)) ? thT[k] : mineT[k];
+    if(t2) out.push(t2);
+  }
+  S.todos = out;
+
+  SYNC_PARTS.forEach(function(nm){
+    if((th[nm] || 0) > (mine[nm] || 0)) partPut(nm, partGet(o, nm));
+  });
+
+  /* 時刻は両方の新しいほうを持っておく（持たないと、何度も送り合いになる） */
+  if(!S.tm) S.tm = {};
+  for(k in th) if((th[k] || 0) > (S.tm[k] || 0)) S.tm[k] = th[k];
+
+  syncBase = snapForSync();
+  return JSON.stringify(S) !== before;
+}
+/* 受け取ったものを取りこむ。中身が変わったときだけ画面をさわる */
+function applyIncoming(json){
+  var o;
+  try{ o = JSON.parse(json); }catch(e){ return false; }
+  if(!o || !o.base) return false;
+  var mineStt = S.stt;                       /* 通り道の設定は、この端末のものを残す */
+  var ch = mergeState(o);
+  if(!DB && mineStt && mineStt.url) S.stt = mineStt;
+  if(!ch) return false;
+  S.t = Date.now();
+  writeLocal(); applyTheme(); applyUI(); rerender();
+  return true;
+}
+
 /* ============ sync (published page only) ============ */
-var DB = null, lastPush = 0, unsub = null;
+var DB = null, lastPush = 0, unsub = null, lastSeen = null;
+function pushSoon(){ clearTimeout(pushT); pushT = setTimeout(pushState, 700); }
 function setSync(on, txt){
   $("#sync").classList.toggle("live", !!on);
   $("#syncT").textContent = txt;
@@ -2154,27 +2315,59 @@ function initSync(){
       if(!snap.exists){ pushState(); return; }
       var v = snap.data();
       if(!v || !v.json) return;
-      if((v.t||0) <= (S.t||0)) return;
-      try{
-        var o = JSON.parse(v.json);
-        if(!o || !o.base) return;
-        S = o; writeLocal(); applyTheme(); applyUI(); rerender();
-        setSync(true, "同期中");
-      }catch(e){}
+      if(v.json === lastSeen) return;
+      lastSeen = v.json;
+      if(applyIncoming(v.json)) pushSoon();
+      setSync(true, "同期中");
     }, function(){ DB = null; svStart(); });
   }, function(){ svStart(); });
 }
 function pushState(){
+  stampChanges();
   if(!DB){ svPush(); return; }
   var t = S.t; lastPush = t;
   DB.doc("app/state").set({json: JSON.stringify(S), t: t}).catch(function(e){
     if(e && (e.code==="revoked" || e.code==="not_granted")){ DB=null; setSync(false,"この端末のみ"); }
   });
 }
+/* 何が同期されるかは、思い込みで書かずに、いま持っているものから数えて出す */
+function renderSyncWhat(){
+  var box = $("#syncWhat"); if(!box) return;
+  box.innerHTML = "";
+  var days = Object.keys(S.days).length, notes = 0, shots = 0, atts = 0;
+  for(var k in S.days){
+    var r = S.days[k];
+    notes += (r.notes || []).length;
+    shots += (r.shots || []).length;
+    if(r.attOn) atts++;
+  }
+  var rows = [
+    ["日ごとの記入", days + "日ぶん（時間割・持ち物・下校・行事・連絡）"],
+    ["授業のノート", notes + "本"],
+    ["出欠と出席率", atts + "日ぶん（名簿" + cls().roster.length + "人・座席・当番もふくむ）"],
+    ["課題・提出物", S.todos.length + "件"],
+    ["GKテスト", Object.keys(S.gk || {}).length + "回ぶん"],
+    ["設定ぜんぶ", "校時の時刻・行事予定テンプレート・教科の持ち物・通学・見た目・出すカード"],
+    ["写真", shots + "枚（どの日に貼ったかは自動。中身は見るときか「ぜんぶ取り寄せる」で）"]
+  ];
+  var ul = el("ul","hall");
+  rows.forEach(function(r){
+    var li = el("li");
+    li.appendChild(el("i", null, r[0]));
+    li.appendChild(el("span", null, r[1]));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  /* 通り道そのものを同期してよいかは、預け先で変わる */
+  box.appendChild(el("p","note", DB
+    ? "「文字起こしサーバー」の設定もふくめて、ぜんぶそろいます。"
+    : "「文字起こしサーバー」のURLと合言葉だけは、端末ごとに入れてください。ここが同期の通り道そのものなので、これも上書きしてしまうと、つなぎ直せなくなります。"));
+}
 function describeSync(){
+  renderSyncWhat();
   var d = $("#syncDesc"); if(!d) return;
   d.textContent = DB
-    ? "この公開ページを、同じアカウントでPC・タブレット・スマホから開けば、記入した内容はどの端末にも自動で反映されます。課題や写真もふくみます。"
+    ? "この公開ページを、同じアカウントでPC・タブレット・スマホから開けば、書いたものはどの端末にも自動でそろいます。下に出ているものが、まるごと同期の対象です。"
     : svOn()
     ? ("「文字起こしサーバー」に預ける形で同期しています。ほかの端末でも同じURL・同じ合言葉を入れれば、記入した内容・課題・写真がそろいます。"
        + (rtOn ? "いまは合図がつながっているので、片方で書き換えるともう片方にすぐ出ます。"
@@ -2195,20 +2388,16 @@ function svPull(){
   if(!svOn()) return;
   svFetch({"x-state":"get"}).then(function(r){ return r.json(); }).then(function(d){
     setSync(true, "同期中");
-    if(d && d.json && (d.t||0) > (S.t||0)){
+    if(d && d.json){
       /* 文字を打っている最中に画面を作り直すと入力が飛ぶので、後回しにする */
       var a = document.activeElement;
       if(a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA")){
         if(!svLater) svLater = setTimeout(function(){ svLater = null; svPull(); }, 2500);
         return;
       }
-      var o = JSON.parse(d.json);
-      /* 相手の設定でこちらのつなぎ先を壊さないよう、接続情報だけは手元を残す */
-      if(o && o.base){
-        var mine = S.stt;
-        S = o;
-        if(mine && mine.url) S.stt = mine;
-        writeLocal(); applyTheme(); applyUI(); rerender();
+      if(d.json !== lastSeen){
+        lastSeen = d.json;
+        if(applyIncoming(d.json)) pushSoon();
       }
     }
     /* ここではじめて送信を許す。取る前に送ると、空の端末が相手を消してしまう */
@@ -2313,9 +2502,87 @@ function pullNow(){
   DB.doc("app/state").get().then(function(s){
     if(!s.exists){ toast("サーバーにはまだ何もありません"); return; }
     var v = s.data();
-    try{ var o = JSON.parse(v.json); if(o && o.base){ S=o; writeLocal(); applyTheme(); applyUI(); rerender(); toast("取り直しました"); } }
-    catch(e){ toast("読みこめませんでした"); }
+    lastSeen = v.json;
+    if(applyIncoming(v.json)) toast("取り直してつきあわせました");
+    else toast("新しいものはありませんでした");
   });
+}
+
+/* ---- 写真のやりとり（預け先がどちらでも同じ書き方でできるように） ---- */
+function shotGet(id){
+  if(DB) return DB.doc("shots/" + id).get().then(function(s){
+    return s.exists ? ((s.data() || {}).d || "") : "";
+  });
+  if(!svOn()) return Promise.resolve("");
+  return svFetch({"x-shot":"get", "x-id":id}).then(function(r){ return r.json(); })
+    .then(function(d){ return (d && d.d) || ""; });
+}
+function shotPut(id, data){
+  if(DB) return DB.doc("shots/" + id).set({d:data, t:Date.now()});
+  if(!svOn()) return Promise.resolve();
+  return svFetch({"x-shot":"put", "x-id":id}, data);
+}
+/* この端末のどこかの日に貼ってある写真のID、ぜんぶ */
+function allShotIds(){
+  var out = [], seen = {};
+  for(var k in S.days){
+    (S.days[k].shots || []).forEach(function(id){ if(!seen[id]){ seen[id] = 1; out.push(id); } });
+  }
+  return out;
+}
+/* 1つずつ順にやる（いっぺんに投げると相手が詰まる） */
+function eachSeq(list, step, done){
+  var i = 0;
+  (function next(){
+    if(i >= list.length){ done(); return; }
+    step(list[i], i, function(){ i++; next(); });
+  })();
+}
+function syncOn(){ return !!DB || svOn(); }
+
+/* ---- ぜんぶ送る／ぜんぶ取り寄せる ---- */
+function pushAllShots(done){
+  var ids = Object.keys(PH);
+  if(!ids.length){ done(0); return; }
+  eachSeq(ids, function(id, i, next){
+    setSync(true, "写真を送信 " + (i+1) + "／" + ids.length);
+    shotPut(id, PH[id]).then(next, next);
+  }, function(){ done(ids.length); });
+}
+function pullAllShots(){
+  if(!syncOn()){ toast("いまは同期していません"); return; }
+  var need = allShotIds().filter(function(id){ return !PH[id]; });
+  if(!need.length){ toast("写真はもうぜんぶこの端末にあります"); return; }
+  var got = 0, full = false;
+  eachSeq(need, function(id, i, next){
+    if(full){ next(); return; }
+    setSync(true, "写真を受信 " + (i+1) + "／" + need.length);
+    shotGet(id).then(function(d){
+      if(d){
+        PH[id] = d; phDirty = true;
+        if(storePhotos()) got++;
+        else { delete PH[id]; full = true; }       /* この端末の置き場がいっぱい */
+      }
+      next();
+    }, next);
+  }, function(){
+    writeLocal(); rerender();
+    setSync(true, rtOn ? "すぐ反映" : "同期中");
+    if(full) toast(got + "枚まで受け取りました。この端末の置き場がいっぱいです（設定→データ で整理できます）");
+    else toast(got ? (got + "枚の写真を受け取りました") : "受け取れる写真はありませんでした");
+  });
+}
+function pushAll(){
+  if(!syncOn()){ toast("いまは同期していません"); return; }
+  if(!DB){ svPushAll(); return; }
+  setSync(true, "送信中");
+  S.t = Date.now();
+  DB.doc("app/state").set({json: JSON.stringify(S), t: S.t}).then(function(){
+    pushAllShots(function(n){
+      setSync(true, "同期中");
+      toast(n ? ("すべて送りました（写真 " + n + "枚）") : "送りました");
+    });
+  }, function(){ setSync(false, "同期できません"); toast("送れませんでした"); });
 }
 
 /* photos: one document each, fetched when needed */
@@ -2326,24 +2593,15 @@ function ensureShots(ids, done){
   var left = need.length;
   function fin(){ if(--left===0){ writeLocal(); done(); } }
   need.forEach(function(id){
-    if(DB){
-      DB.doc("shots/"+id).get().then(function(s){
-        if(s.exists){ var v=s.data(); if(v && v.d){ PH[id]=v.d; phDirty=true; } }
-        fin();
-      }, fin);
-    }else{
-      svFetch({"x-shot":"get", "x-id":id}).then(function(r){ return r.json(); })
-        .then(function(d){ if(d && d.d){ PH[id]=d.d; phDirty=true; } fin(); }, fin);
-    }
+    shotGet(id).then(function(d){
+      if(d){ PH[id] = d; phDirty = true; }
+      fin();
+    }, fin);
   });
 }
 function pushShot(id, data){
-  if(DB){
-    DB.doc("shots/"+id).set({d:data, t:Date.now()}).catch(function(){ toast("写真は同期できませんでした（この端末には残ります）"); });
-    return;
-  }
-  if(!svOn()) return;
-  svFetch({"x-shot":"put", "x-id":id}, data).catch(function(){
+  if(!syncOn()) return;
+  shotPut(id, data).catch(function(){
     toast("写真は同期できませんでした（この端末には残ります）");
   });
 }
@@ -2360,11 +2618,11 @@ function go(v){
 }
 function rerender(){
   if(view==="home") renderHome();
-  else if(view==="in") renderIn();
+  else if(view==="in"){ renderIn(); layoutForms(); }
   else if(view==="todo") renderTodo();
   else if(view==="rec") renderRec();
   else if(view==="cal") renderCal();
-  else if(view==="set") renderSet();
+  else if(view==="set"){ renderSet(); layoutForms(); }
   else if(view==="seat") renderSeatPg();
 }
 
@@ -2425,8 +2683,93 @@ $$(".nav button").forEach(function(b){ b.addEventListener("click", function(){ g
 
 /* ============ HOME ============ */
 var off = (new Date()).getHours() >= 12 ? 1 : 0;
+function weekKeys(){
+  var mon = mondayOf(new Date()), out = [], i;
+  for(i=0;i<6;i++) out.push(keyOf(addDays(mon, i)));   /* 月〜土 */
+  return out;
+}
+function renderWeek(){
+  var ks = weekKeys(), a = parseKey(ks[0]), b = parseKey(ks[5]);
+  $("#wkRange").textContent = (a.getMonth()+1) + "/" + a.getDate() + "〜" + (b.getMonth()+1) + "/" + b.getDate();
+
+  /* 持ち物を「もの→曜日」にまとめ直す */
+  var bag = {}, order = [];
+  ks.forEach(function(k){
+    if(!schoolDay(k)) return;
+    var d = dayOf(k), w = DOW[parseKey(k).getDay()];
+    var ii = d.items.slice();
+    (d.periods || []).forEach(function(sub){
+      (subItems()[sub] || []).forEach(function(x){ if(ii.indexOf(x) < 0) ii.push(x); });
+    });
+    ii.forEach(function(x){
+      if(!bag[x]){ bag[x] = []; order.push(x); }
+      if(bag[x].indexOf(w) < 0) bag[x].push(w);
+    });
+  });
+  var ib = $("#wkItems"); ib.innerHTML = "";
+  if(!order.length) ib.appendChild(el("p","note","今週の持ち物は、まだ入っていません。"));
+  else order.forEach(function(x){
+    var p = el("p","dutyrow");
+    p.appendChild(el("b", null, bag[x].join("・")));
+    p.appendChild(el("span", null, x));
+    ib.appendChild(p);
+  });
+
+  /* 今週までの課題 */
+  var last = ks[5];
+  var td = S.todos.filter(function(t){ return !t.k && (!t.d || t.d <= last); }).sort(sortTodos);
+  $("#wkTodoS").style.display = td.length ? "" : "none";
+  var tb = $("#wkTodo"); tb.innerHTML = "";
+  td.forEach(function(t){ tb.appendChild(todoRow(t, {})); });
+
+  /* 1日ずつ */
+  var box = $("#wkDays"); box.innerHTML = "";
+  var today = keyOf(new Date());
+  ks.forEach(function(k){
+    var dt = parseKey(k), d = dayOf(k), rest = !schoolDay(k);
+    var has = d.periods.some(function(x){ return x; });
+    var blank = !rest && !has;                       /* 学校はあるが、授業が入っていない */
+    var sect = el("div","sect wkday" + (k === today ? " now" : "") + ((rest || blank) ? " off" : ""));
+    var h = el("p","lab");
+    h.appendChild(el("b", null, (dt.getMonth()+1) + "/" + dt.getDate() + "（" + DOW[dt.getDay()] + "）"));
+    /* restName は休みの日にだけ使う（ふだんの日に呼ぶと「休み」と返ってくる） */
+    var tag = rest ? restName(k) : (k === today ? "今日" : "");
+    if(tag) h.appendChild(el("span","r muted", tag));
+    sect.appendChild(h);
+    if(rest){
+      sect.appendChild(el("p","note", restName(k)));
+    }else if(blank){
+      sect.appendChild(el("p","note", dt.getDay() === 6 ? "授業はありません" : "時間割がまだ入っていません"));
+    }else{
+      var ul = el("ul","wkper");
+      d.periods.forEach(function(sub, i){
+        if(!sub) return;
+        var li = el("li");
+        li.appendChild(el("i", null, plabel(i)));
+        li.appendChild(el("span", null, sub));
+        ul.appendChild(li);
+      });
+      sect.appendChild(ul);
+      var foot = el("p","wkfoot");
+      if(d.items.length) foot.appendChild(el("b", null, "持ち物 " + d.items.join("・")));
+      if(d.ev) foot.appendChild(el("span", null, d.ev));
+      if(d.dis) foot.appendChild(el("span", null, "下校 " + d.dis));
+      if(foot.children.length) sect.appendChild(foot);
+    }
+    sect.addEventListener("click", function(){ inKey = k; go("in"); });
+    box.appendChild(sect);
+  });
+}
 function renderHome(){
-  $$("#segs button").forEach(function(b){ b.setAttribute("aria-pressed", (+b.dataset.off===off)?"true":"false"); });
+  $$("#segs button").forEach(function(b){
+    var v = (b.dataset.off === "w") ? "w" : +b.dataset.off;
+    b.setAttribute("aria-pressed", v === off ? "true" : "false");
+  });
+  var week = (off === "w");
+  $("#wkView").hidden = !week;
+  ["#hColsA","#hColsB"].forEach(function(id){ $(id).style.display = week ? "none" : ""; });
+  $$("#v-home > .dateline, #v-home > .actions").forEach(function(e){ e.style.display = week ? "none" : ""; });
+  if(week){ $("#firstRun").style.display = "none"; renderWeek(); return; }
   var k = keyOf(addDays(new Date(), off)), d = dayOf(k), dt = parseKey(k);
 
   $("#firstRun").style.display = S.demo ? "" : "none";
@@ -2473,7 +2816,7 @@ function renderHome(){
   var pend = S.todos.filter(function(t){ return !t.k && (!t.d || t.d <= k); }).sort(sortTodos);
   $("#hTodoS").style.display = (pend.length && showOn("todo")) ? "" : "none";
   renderHomeAtt(k);
-  renderHomeToban(k);
+  renderHomeDuty(k);
   layoutHome();
   var tl = $("#hTodo"); tl.innerHTML = "";
   pend.slice(0,8).forEach(function(t){ tl.appendChild(todoRow(t, null)); });
@@ -2510,7 +2853,9 @@ function renderHome(){
   });
 }
 $("#segs").addEventListener("click", function(e){
-  var b = e.target.closest("button"); if(!b) return; off = +b.dataset.off; renderHome();
+  var b = e.target.closest("button"); if(!b) return;
+  off = (b.dataset.off === "w") ? "w" : +b.dataset.off;
+  renderHome(); window.scrollTo(0,0);
 });
 $("#toSet").addEventListener("click", function(){ go("set"); });
 $("#hToTodo").addEventListener("click", function(){ go("todo"); });
@@ -2698,7 +3043,7 @@ function SHOW_LIST(){
   return [
     ["clock","時計"], ["wx","天気・警報"], ["cd","もうすぐ"],
     ["train","電車"], ["route","登校ルート"],
-    ["rest","つぎの休み"], ["att","出欠"], ["toban","日直・旗当番"], ["prep","今日の予習"], ["todo","課題"], ["ev","行事・予定"],
+    ["rest","つぎの休み"], ["att","出欠"], ["duty","当番"], ["prep","今日の予習"], ["todo","課題"], ["ev","行事・予定"],
     ["memo","連絡・写真"], ["note","授業のノート"]
   ];
 }
@@ -2728,27 +3073,83 @@ function renderShow(){
    出欠は「ふつうは出席」なので、出席でない人だけを書きとめる。
    誰も休んでいない日と、まだ取っていない日は別のものなので、attOn で分けておく。 */
 /* colsN は「右の列から」数えた、列ごとの人数。教室の形がそのまま入る */
-function CLS_DEF(){ return {n:"", roster:[], colsN:[3,5,6,6,5,4], seat:[]}; }
+/* 席のあるなしは has（1マスずつ）で持つ。
+   人数のちがう列が、前からではなく1つ後ろから始まることがあるため、
+   「列ごとの人数」だけでは本物の教室の形を表せない。 */
+/* 3年A組の教室座席表（もらった紙のとおり）。
+   画面は「生徒の席から見た向き」なので、紙（教卓が下）とは前後・左右がひっくり返る。 */
+function CLS_A(){
+  return {
+    n: "3年A組",
+    roster: [
+      {no:1,n:"浅岡 和義"},{no:2,n:"安藤 百花"},{no:3,n:"伊藤 三瑛"},{no:4,n:"岩下 哲也"},
+      {no:5,n:"上原 小和"},{no:6,n:"大西 倫太郎"},{no:7,n:"岡田 悠希"},{no:8,n:"神谷 浩之介"},
+      {no:9,n:"纐纈 めい"},{no:10,n:"小松﨑 亜季"},{no:11,n:"古村 洋翔"},{no:12,n:"小山 由奈"},
+      {no:13,n:"謝 婷萱"},{no:14,n:"鈴木 蓮都"},{no:15,n:"高須 琉惟"},{no:16,n:"田村 昴流"},
+      {no:17,n:"千葉 耀人"},{no:18,n:"土屋 晴輝"},{no:19,n:"ディフ桑原 もも"},{no:20,n:"内藤 紬"},
+      {no:21,n:"長尾 盾信"},{no:22,n:"長澤 吏玖"},{no:23,n:"濱田 龍聖"},{no:24,n:"平山 凱斗"},
+      {no:25,n:"松尾 俊太朗"},{no:26,n:"松永 壮右"},{no:27,n:"矢橋 一将"},{no:28,n:"湯浅 椋太"},
+      {no:29,n:"若狭 朱香"}
+    ],
+    cols:6, rows:6, swap:false,
+    /* 上が黒板・右が自分の右。あいているところは席そのものが無い */
+    has:[ 0,1,1,1,1,0,
+          1,1,1,1,1,1,
+          1,1,1,1,1,1,
+          1,1,1,1,1,1,
+          1,1,1,1,1,0,
+          0,0,1,1,0,0 ],
+    seat:[ null, 26,  6, 11,  9, null,
+             21, 20,  2, 12, 13,  28,
+              7, 27, 29,  5, 24,  10,
+              3,  4, 18,  8, 14,  17,
+             23, 22, 16, 15, 19, null,
+           null, null, 25,  1, null, null ]
+  };
+}
+function CLS_DEF(){ return CLS_A(); }
+/* 「右から数えた列ごとの人数」から、前づめの has を作る */
+function shapeHas(colsN, rows){
+  var cols = colsN.length, scr = colsN.slice().reverse(), a = [], x, y;
+  for(y=0; y<rows; y++) for(x=0; x<cols; x++) a.push(y < scr[x] ? 1 : 0);
+  return a;
+}
 function cls(){
   if(!S.cls) S.cls = CLS_DEF();
   var c = S.cls;
   if(!c.roster) c.roster = [];
   if(!c.seat) c.seat = [];
-  if(!c.colsN || !c.colsN.length){
-    /* 前の形（たて×よこがそろった四角）から移す */
-    var w = c.cols || 6, h = c.rows || 6, a = [];
-    for(var i=0;i<w;i++) a.push(h);
-    c.colsN = a;
+  if(!c.has || !c.has.length){
+    /* 前の持ちかた（列ごとの人数だけ）から移す */
+    var cn = (c.colsN && c.colsN.length) ? c.colsN : [3,5,6,6,5,4];
+    c.cols = cn.length;
+    c.rows = Math.max.apply(null, cn.concat([1]));
+    c.has = shapeHas(cn, c.rows);
   }
-  delete c.cols; delete c.rows;
+  if(!c.cols) c.cols = 6;
+  if(!c.rows) c.rows = 6;
+  delete c.colsN;
   return c;
 }
-/* 画面は左から右へならぶので、右から数えた colsN をひっくり返して使う */
-function colsScr(){ return cls().colsN.slice().reverse(); }
-function seatCols(){ return cls().colsN.length; }
-function seatRows(){ return Math.max.apply(null, cls().colsN.concat([1])); }
-function seatHas(x, y){ return y < (colsScr()[x] || 0); }      /* x は画面の左から */
-function seatTotal(){ return cls().colsN.reduce(function(a,b){ return a + b; }, 0); }
+function seatCols(){ return cls().cols; }
+function seatRows(){ return cls().rows; }
+function seatHas(x, y){                                    /* x は画面の左から */
+  var c = cls();
+  return !!c.has[y * c.cols + x];
+}
+function seatTotal(){
+  return cls().has.reduce(function(a,b){ return a + (b ? 1 : 0); }, 0);
+}
+/* 設定の欄に出す「右から数えた列ごとの人数」を、has から数える */
+function colsN(){
+  var c = cls(), out = [], x, y, n;
+  for(x = c.cols - 1; x >= 0; x--){                        /* 右の列から */
+    n = 0;
+    for(y = 0; y < c.rows; y++) if(c.has[y * c.cols + x]) n++;
+    out.push(n);
+  }
+  return out;
+}
 var ATT_CY = ["", "欠", "遅", "早", "停"];                       /* おすたびにこの順で変わる */
 var ATT_NM = {"欠":"欠席", "遅":"遅刻", "早":"早退", "停":"出席停止"};
 var ATT_CL = {"欠":"s1", "遅":"s2", "早":"s3", "停":"s4"};
@@ -2846,21 +3247,30 @@ function shapeParse(txt){
             .map(function(z){ return Math.max(0, Math.min(12, +z)); });
   return a.slice(0, 12);
 }
-function shapeText(){ return cls().colsN.join("-"); }
-/* 形を変えても、いま座っている人はできるだけそのまま残す */
+function shapeText(){ return colsN().join("-"); }
+/* 形を変えても、いま座っている人はできるだけそのまま残す。
+   人数だけを書きかえたときは、前づめにならび直す。 */
 function shapeSet(a){
   if(!a.length) return;
-  var c = cls(), oldS = seatGet(), oldC = seatCols(), oldR = seatRows();
-  c.colsN = a;
-  var cols = seatCols(), rows = seatRows(), s = [], x, y, v;
+  var c = cls(), oldS = seatGet(), oldC = c.cols, oldR = c.rows;
+  c.cols = a.length;
+  c.rows = Math.max.apply(null, a.concat([1]));
+  c.has = shapeHas(a, c.rows);
+  var s = [], x, y, v;
   /* 画面の右はしをそろえたいので、右から数えて同じ位置を引きつぐ */
-  for(y=0; y<rows; y++) for(x=0; x<cols; x++){
-    var ox = oldC - (cols - x);
+  for(y=0; y<c.rows; y++) for(x=0; x<c.cols; x++){
+    var ox = oldC - (c.cols - x);
     v = (ox >= 0 && ox < oldC && y < oldR) ? oldS[y*oldC + ox] : null;
     s.push(seatHas(x, y) ? v : null);
   }
   c.seat = s;
-  /* あふれた人は、席なしとして下に出る */
+  seatPick = null;    /* あふれた人は「席がない人」として下に出る */
+}
+/* 1マスだけ、席のあるなしを変える */
+function seatToggle(i){
+  var c = cls();
+  c.has[i] = c.has[i] ? 0 : 1;
+  if(!c.has[i]) c.seat[i] = null;      /* 席をなくしたら、その人は席なしにもどる */
   seatPick = null;
 }
 /* 席が用意されていない人。この人たちも出欠は取れないと困る */
@@ -2891,7 +3301,7 @@ function rosterParse(txt){
    mode "att"  タップで 出席→欠→遅→早→停 と変える
    mode "view" 見るだけ
    mode "edit" タップで席を入れかえる（2回タップで交換） */
-var seatPick = null;
+var seatPick = null, seatMode = "swap";
 function seatGrid(host, k, mode){
   var s = seatGet(), a = (mode === "edit") ? {} : attOf(k), cols = seatCols();
   host.innerHTML = "";
@@ -2914,7 +3324,18 @@ function seatGrid(host, k, mode){
   g.style.setProperty("--sc", cols);
   s.forEach(function(no, i){
     var x = i % cols, y = (i - x) / cols;
-    if(!seatHas(x, y)){ g.appendChild(el("span","gap")); return; }   /* そこに席はない */
+    if(!seatHas(x, y)){
+      if(mode === "edit" && seatMode === "has"){                      /* 席を足せる場所として出す */
+        var ad = el("button","add"); ad.type = "button";
+        ad.appendChild(el("b", null, "＋"));
+        ad.setAttribute("aria-label", "ここに席をつくる");
+        ad.addEventListener("click", function(){ seatToggle(i); save(); renderSeatEdit(); });
+        g.appendChild(ad);
+      }else{
+        g.appendChild(el("span","gap"));                              /* そこに席はない */
+      }
+      return;
+    }
     var b = el("button"); b.type = "button";
     if(no == null){
       b.className = "non";
@@ -2930,6 +3351,7 @@ function seatGrid(host, k, mode){
     if(mode === "view") b.disabled = true;
     else b.addEventListener("click", function(){
       if(mode === "edit"){
+        if(seatMode === "has"){ seatToggle(i); save(); renderSeatEdit(); return; }
         if(seatPick == null){ seatPick = i; }
         else if(seatPick === i){ seatPick = null; }
         else{
@@ -3008,6 +3430,137 @@ function renderInAtt(){
 var rateSpan = "month";
 function openRate(){ seatOpen("rate"); }
 
+/* ============ 当番・日直 ============ */
+/* 出席番号の順にぐるぐる回す。
+   「毎日」は学校のある日を1つずつ、「毎週」は月曜から日曜をひとまとまりで数える。
+   その日の当番が休んでいたら、その日だけ次の出ている人にかわってもらう。
+   順番そのものはずらさないので、次の日からは元どおりになる。 */
+function DUTY_DEF(){
+  return { start: "", items: [
+    {id:"d1", n:"日直",     per:1, mode:"day"},
+    {id:"d2", n:"給食当番", per:4, mode:"week"},
+    {id:"d3", n:"掃除当番", per:6, mode:"week"}
+  ]};
+}
+function duty(){
+  if(!S.duty) S.duty = DUTY_DEF();
+  if(!S.duty.items) S.duty.items = DUTY_DEF().items;
+  if(!S.duty.start) S.duty.start = keyOf(mondayOf(new Date()));
+  return S.duty;
+}
+function mondayOf(dt){
+  var d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+  var w = (d.getDay() + 6) % 7;                 /* 月曜を0にする */
+  return addDays(d, -w);
+}
+/* 起点から k までに、学校のある日が何日あったか */
+function schoolDaysBetween(from, to){
+  if(!from || to < from) return -1;
+  var n = 0, cur = parseKey(from), end = parseKey(to), guard = 0;
+  while(keyOf(cur) < to && guard++ < 800){
+    if(schoolDay(keyOf(cur))) n++;
+    cur = addDays(cur, 1);
+  }
+  return n;
+}
+function weeksBetween(from, to){
+  if(!from || to < from) return -1;
+  var a = mondayOf(parseKey(from)), b = mondayOf(parseKey(to));
+  return Math.round((b - a) / 604800000);
+}
+function dutyTurn(it, k){
+  var rs = cls().roster.slice().sort(function(a,b){ return a.no - b.no; });
+  if(!rs.length || !it.per) return [];
+  var idx = (it.mode === "week") ? weeksBetween(duty().start, k) : schoolDaysBetween(duty().start, k);
+  if(idx < 0) return [];
+  var out = [], i;
+  for(i=0;i<it.per;i++) out.push(rs[(idx * it.per + i) % rs.length]);
+  return out;
+}
+/* その日ぶん。休んでいる人には、代わりを立てる */
+function dutyOn(it, k){
+  var list = dutyTurn(it, k);
+  if(!list.length) return [];
+  if(!attTook(k)) return list.map(function(p){ return {p:p, sub:null}; });
+  var a = attOf(k), rs = cls().roster.slice().sort(function(x,y){ return x.no - y.no; });
+  var used = {}; list.forEach(function(p){ used[p.no] = 1; });
+  function outToday(p){ var v = a[String(p.no)] || ""; return v === "欠" || v === "停"; }
+  return list.map(function(p){
+    if(!outToday(p)) return {p:p, sub:null};
+    var st = 0, i;
+    for(i=0;i<rs.length;i++) if(rs[i].no === p.no){ st = i; break; }
+    for(i=1;i<=rs.length;i++){
+      var q = rs[(st + i) % rs.length];
+      if(used[q.no] || outToday(q)) continue;
+      used[q.no] = 1;
+      return {p:p, sub:q};
+    }
+    return {p:p, sub:null};
+  });
+}
+function dutyTxt(one){
+  return one.sub ? (whoTxt(one.sub) + "（" + one.p.no + "番のかわり）") : whoTxt(one.p);
+}
+/* 今日の画面のカード */
+function renderHomeDuty(k){
+  var sect = $("#hDutyS"); if(!sect) return;
+  var it = duty().items;
+  if(!cls().roster.length || !it.length || !showOn("duty")){ sect.style.display = "none"; return; }
+  var box = $("#hDuty"); box.innerHTML = "";
+  var any = false;
+  it.forEach(function(x){
+    var list = dutyOn(x, k);
+    if(!list.length) return;
+    any = true;
+    var p = el("p","dutyrow");
+    p.appendChild(el("b", null, x.n));
+    p.appendChild(el("span", null, list.map(dutyTxt).join("、")));
+    box.appendChild(p);
+  });
+  sect.style.display = any ? "" : "none";
+}
+
+/* ============ 感謝祭の会場 ============ */
+/* 産業振興センターの平面図から、当日わかっていると助かるところだけ */
+var HALLS = [
+  {n:"あいおいホール（展示場）", f:"1階（吹抜けで2階まで）",
+   rows:[
+     ["広さ", "39.5m × 24.0m"],
+     ["席数", "全758席（平席スタッキング420席＋階段席ロールバック338席）"],
+     ["階段席", "A〜M列。2階側にせり出す形で、後ろが高くなる"],
+     ["ステージ", "西側（図の左）。前にホワイエ、後ろにロールバック"],
+     ["机・いす", "机50脚（前板付10脚）／スタッキングチェアー460脚"],
+     ["そのほか", "ホワイトボード1台、パーティション（1200×2000）18枚・（900×2000）5枚"],
+     ["電源", "床ピット4か所（仮設電源盤）＋壁面コンセント3回路"]
+   ]},
+  {n:"小ホール", f:"本館7階",
+   rows:[
+     ["ステージ", "面積34.9㎡　幅6.5m（最長10.0m）／奥行4.0m／高さ0.45m"],
+     ["座席", "A〜L列。ステージを囲むように斜めにならぶ"],
+     ["机・いす", "折りたたみ机10脚／スタッキングチェアー40脚"],
+     ["音まわり", "ミキサー（入力12CH）、ワイヤレスマイク ハンド4本・タイピン2本、有線マイク8本"],
+     ["映すもの", "固定スクリーン（電動）4200×4000"],
+     ["そのほか", "グランドピアノ（有料・スタンウェイB-211）、指揮台、金屏風、平台10台"]
+   ]}
+];
+function renderHalls(){
+  var box = $("#hallList"); if(!box) return;
+  box.innerHTML = "";
+  HALLS.forEach(function(h){
+    var p = el("p","lab", h.n);
+    p.appendChild(el("span","r muted", h.f));
+    box.appendChild(p);
+    var ul = el("ul","hall");
+    h.rows.forEach(function(r){
+      var li = el("li");
+      li.appendChild(el("i", null, r[0]));
+      li.appendChild(el("span", null, r[1]));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  });
+}
+
 /* ---- 今日の画面を、柱に振り分ける ----
    カードは背の高さがバラバラなので、そのまま2列にすると
    短いカードの下に大きなすき間ができる。
@@ -3017,34 +3570,142 @@ function homeColN(){
   var w = window.innerWidth;
   return w >= 1480 ? 3 : (w >= 800 ? 2 : 1);
 }
-function fillCols(wrap, cards, n){
-  if(!wrap) return;
-  wrap.className = "hcols" + (n > 1 ? " split" : "");
-  while(wrap.firstChild) wrap.removeChild(wrap.firstChild);
-  if(n === 1){ cards.forEach(function(c){ wrap.appendChild(c); }); return; }
-  var cols = [], i;
-  for(i=0;i<n;i++) cols.push(wrap.appendChild(el("div","hcol")));
-  cards.forEach(function(c){
-    if(c.style.display === "none"){ cols[0].appendChild(c); return; }  /* 隠れている分は数えない */
+/* どの柱に何を入れるかを、先に紙の上で決める。
+   並べながら測ると、そのたびに画面を組み直すことになるため。 */
+function planCols(cards, n){
+  var h = cards.map(function(c){ return c.style.display === "none" ? 0 : c.offsetHeight; });
+  var want = [], sum = [], i, j;
+  for(i=0;i<n;i++){ want.push([]); sum.push(0); }
+  /* 背の高いものから先に、そのとき低い柱へ入れる。
+     順に入れると、最後に大きなカードが来たとき片方だけ伸びて穴があく。 */
+  var order = cards.map(function(c, idx){ return idx; })
+                   .sort(function(a, b){ return h[b] - h[a] || a - b; });
+  order.forEach(function(idx){
     var b = 0;
-    for(var j=1;j<n;j++) if(cols[j].offsetHeight < cols[b].offsetHeight) b = j;
-    cols[b].appendChild(c);
+    for(j=1;j<n;j++) if(sum[j] < sum[b]) b = j;
+    want[b].push(idx); sum[b] += h[idx] + (h[idx] ? 20 : 0);
   });
+  /* 柱の中は、もとの並び順にもどす（関係の近いカードが上下にならぶように） */
+  return want.map(function(list){
+    return list.sort(function(a, b){ return a - b; }).map(function(idx){ return cards[idx]; });
+  });
+}
+/* 記入や設定は「上から順に読むもの」なので、背の順ではなく
+   書いてある順のまま、1本目がいっぱいになったら2本目へ流す。 */
+function planColsSeq(cards, n){
+  var h = cards.map(function(c){ return c.style.display === "none" ? 0 : c.offsetHeight + 20; });
+  var all = h.reduce(function(a,b){ return a + b; }, 0), each = all / n;
+  var want = [], i, col = 0, run = 0;
+  for(i=0;i<n;i++) want.push([]);
+  cards.forEach(function(c, idx){
+    /* この1つを入れると半分をこえる、かつ後ろの柱がまだ空いているなら、次の柱へ */
+    if(col < n - 1 && run > 0 && run + h[idx] / 2 > each * (col + 1)) col++;
+    want[col].push(c); run += h[idx];
+  });
+  return want;
+}
+/* いまの並びと同じか */
+function sameCols(wrap, want, n){
+  var cur = $$(":scope > .hcol", wrap);
+  if(cur.length !== n) return false;
+  for(var i=0;i<n;i++){
+    var kid = $$(":scope > .sect", cur[i]);
+    if(kid.length !== want[i].length) return false;
+    for(var j=0;j<kid.length;j++) if(kid[j] !== want[i][j]) return false;
+  }
+  return true;
+}
+function fillCols(wrap, cards, n, seq){
+  if(!wrap) return false;
+  if(n === 1){
+    var cur = $$(":scope > .sect", wrap);
+    if(cur.length === cards.length && cur.every(function(e,i){ return e === cards[i]; })
+       && wrap.children.length === cards.length) return false;
+    wrap.className = "hcols";
+    cards.forEach(function(c){ wrap.appendChild(c); });   /* appendChild は動かすだけ */
+    return true;
+  }
+  var want = seq ? planColsSeq(cards, n) : planCols(cards, n);
+  if(sameCols(wrap, want, n)) return false;               /* 変わらないなら、さわらない */
+  wrap.className = "hcols split";
+  while(wrap.firstChild) wrap.removeChild(wrap.firstChild);
+  want.forEach(function(list){
+    var col = wrap.appendChild(el("div","hcol"));
+    list.forEach(function(c){ col.appendChild(c); });
+  });
+  return true;
 }
 function layoutHome(){
   var A = $("#hColsA"), B = $("#hColsB"); if(!A || !B) return;
+  /* 見えていないときに測ると、高さがぜんぶ0になって1本目に固まってしまう。
+     （画面にもどったとき、片方の柱がまるごと空になる＝穴あきの原因） */
+  if(view !== "home" || off === "w" || A.offsetParent === null) return;
   if(!hCardsA){ hCardsA = $$(":scope > .sect", A); hCardsB = $$(":scope > .sect", B); }
-  var n = homeColN();
-  fillCols(A, hCardsA, n);
-  fillCols(B, hCardsB, n);
+  var n = homeColN(), y = window.pageYOffset, moved = false, i;
+  /* 1列のときの高さで計算して2列にすると、幅が半分になって背が伸び、計算がずれる。
+     落ち着くまで数回やり直す（ふつうは2回で決まる）。 */
+  for(i=0;i<3;i++){
+    var m = fillCols(A, hCardsA, n);
+    m = fillCols(B, hCardsB, n) || m;
+    moved = moved || m;
+    if(!m) break;
+  }
+  /* 組み直したときは、見ていた場所に戻す（放っておくと先頭に飛ぶ） */
+  if(moved && window.pageYOffset !== y) window.scrollTo(0, y);
 }
-/* 電車の時刻が後から届いたときなど、高さが変わったら組み直す */
+/* 記入・設定は、幅が広いときだけ2列にする。
+   アコーディオンを開くと背が変わるので、開いたときには組み直さない
+   （組み直すと、開くたびに別の項目が列をまたいで飛んでしまう）。 */
+var inCards = null, setCards = null;
+function formColN(){ return window.innerWidth >= 1080 ? 2 : 1; }
+function layoutForms(){
+  if(view !== "in" && view !== "set") return;
+  var A = $("#inCols"), B = $("#setCols");
+  var n = formColN(), i;
+  if(A && A.offsetParent !== null){
+    if(!inCards) inCards = $$(":scope > .sect", A);
+    for(i=0;i<3;i++) if(!fillCols(A, inCards, n, true)) break;
+  }
+  if(B && B.offsetParent !== null){
+    if(!setCards) setCards = $$(":scope > .gset", B);
+    for(i=0;i<3;i++) if(!fillCols(B, setCards, n, true)) break;
+  }
+}
+/* 電車の情報が届いたときなど、高さが変わったら組み直す */
+/* 背が変わったとき用。今日の画面だけを組み直す */
 function relayoutSoon(){
   clearTimeout(hLayT);
-  hLayT = setTimeout(function(){ if(view === "home") layoutHome(); }, 180);
+  hLayT = setTimeout(layoutHome, 180);
 }
-window.addEventListener("resize", relayoutSoon);
-window.addEventListener("orientationchange", relayoutSoon);
+/* 幅が変わったとき用。こちらは記入・設定も組み直してよい */
+function relayoutAll(){
+  clearTimeout(hLayT);
+  hLayT = setTimeout(function(){ layoutHome(); layoutForms(); }, 180);
+}
+/* カードの中身は、あとから届くもの（天気・電車・写真）で背が変わる。
+   変わったら組み直す。並びが同じなら何もしないので、堂々めぐりにはならない。 */
+var hRO = null;
+function watchHeights(){
+  if(hRO || !window.ResizeObserver) return;
+  hRO = new ResizeObserver(function(){ relayoutSoon(); });
+  /* 記入・設定は見張らない。アコーディオンを開くたびに背が変わり、
+     そのたび組み直すと、関係ない項目が列をまたいで飛んでしまう。 */
+  ["#hColsA","#hColsB"].forEach(function(id){
+    var w = $(id); if(!w) return;
+    $$(":scope > .sect", w).forEach(function(c){ hRO.observe(c); });
+  });
+}
+/* iPad や iPhone は、スクロールでアドレスバーが縮むだけでも resize が起きる。
+   たての変化で組み直すと、そのたびに上に飛ぶので、よこ幅が変わったときだけにする。 */
+var lastW = window.innerWidth;
+window.addEventListener("resize", function(){
+  if(window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  relayoutAll();
+});
+window.addEventListener("orientationchange", function(){
+  lastW = -1; relayoutAll();
+});
 
 /* ---- 1ページにまとめたところ ---- */
 var pgTab = "att", pgKey = null;
@@ -3063,11 +3724,13 @@ function renderSeatPg(){
   });
   $("#pgAtt").hidden  = pgTab !== "att";
   $("#pgRate").hidden = pgTab !== "rate";
+  $("#pgDuty").hidden = pgTab !== "duty";
   $("#pgEdit").hidden = pgTab !== "edit";
   $("#pgPrint").style.display = (pgTab === "att") ? "" : "none";
 
   if(pgTab === "att")  renderPgAtt(k, dt);
   if(pgTab === "rate") renderPgRate();
+  if(pgTab === "duty") renderPgDuty(k, dt);
   if(pgTab === "edit"){ renderRoster(); renderSeatEdit(); }
 }
 function renderPgAtt(k, dt){
@@ -3135,6 +3798,108 @@ function renderPgAtt(k, dt){
   line("欠席", t.abs); line("出席停止", t.stop); line("遅刻", t.late); line("早退", t.early);
   if(!t.abs.length && !t.stop.length && !t.late.length && !t.early.length)
     who.appendChild(el("p","note","全員そろっています。"));
+}
+function renderPgDuty(k, dt){
+  var it = duty().items;
+  $("#dutyStart").value = duty().start;
+  $("#pgDutyDay").textContent = (dt.getMonth()+1) + "月" + dt.getDate() + "日（" + DOW[dt.getDay()] + "）";
+
+  var now = $("#pgDutyNow"); now.innerHTML = "";
+  if(!cls().roster.length){
+    now.appendChild(el("p","note","「名簿と席」で名簿を入れると使えるようになります。"));
+  }else if(!it.length){
+    now.appendChild(el("p","note","下の「種類を足す」で、日直や掃除当番を作ってください。"));
+  }else{
+    it.forEach(function(x){
+      var list = dutyOn(x, k), p = el("p","dutyrow");
+      p.appendChild(el("b", null, x.n));
+      p.appendChild(el("span", null, list.length ? list.map(dutyTxt).join("、") : "まだ始まっていません"));
+      now.appendChild(p);
+    });
+  }
+
+  /* これから5回ぶん */
+  var nx = $("#pgDutyNext"); nx.innerHTML = "";
+  if(cls().roster.length && it.length){
+    it.forEach(function(x){
+      nx.appendChild(el("p","lab", x.n + (x.mode === "week" ? "（毎週）" : "（毎日）")));
+      var ul = el("ul","rost"), n = 0, cur = parseKey(k), guard = 0, seen = {};
+      while(n < 5 && guard++ < 120){
+        cur = addDays(cur, x.mode === "week" ? 7 : 1);
+        var ck = keyOf(cur);
+        if(x.mode === "day" && !schoolDay(ck)) continue;
+        var t = dutyTurn(x, ck);
+        if(!t.length) continue;
+        var sig = t.map(function(q){ return q.no; }).join(",");
+        if(seen[sig]) continue;
+        seen[sig] = 1; n++;
+        var li = el("li");
+        li.appendChild(el("i", null, (cur.getMonth()+1) + "/" + cur.getDate()));
+        li.appendChild(el("span", null, t.map(whoTxt).join("、")));
+        ul.appendChild(li);
+      }
+      nx.appendChild(ul);
+    });
+  }
+
+  /* 種類の一覧 */
+  var dl = $("#dutyList"); dl.innerHTML = "";
+  it.forEach(function(x){
+    var li = el("li");
+    li.appendChild(el("i", null, x.mode === "week" ? "毎週" : "毎日"));
+    li.appendChild(el("span", null, x.n + "　" + x.per + "人ずつ"));
+    var ed = el("button", null, "直す"); ed.type = "button";
+    ed.addEventListener("click", function(){ dutyEdit(x); });
+    var rm = el("button", null, "消す"); rm.type = "button";
+    rm.addEventListener("click", function(){
+      duty().items = duty().items.filter(function(z){ return z.id !== x.id; });
+      save(); renderSeatPg(); renderHome();
+    });
+    li.appendChild(ed); li.appendChild(rm);
+    dl.appendChild(li);
+  });
+}
+function dutyEdit(x){
+  openSheet(x ? "当番を直す" : "当番の種類を足す", function(bx){
+    var nm = document.createElement("input"); nm.type = "text";
+    nm.placeholder = "日直、掃除当番 など"; nm.value = x ? x.n : "";
+    bx.appendChild(el("p","lab","名前")); bx.appendChild(nm);
+
+    bx.appendChild(el("p","lab","何人ずつ"));
+    var pc = el("div","chips"), per = x ? x.per : 1;
+    [1,2,3,4,5,6,8].forEach(function(v){
+      var c = el("button","chip", v + "人"); c.type = "button";
+      c.setAttribute("aria-pressed", per === v ? "true" : "false");
+      c.addEventListener("click", function(){
+        per = v; $$("button", pc).forEach(function(z,i){ z.setAttribute("aria-pressed", [1,2,3,4,5,6,8][i] === v ? "true" : "false"); });
+      });
+      pc.appendChild(c);
+    });
+    bx.appendChild(pc);
+
+    bx.appendChild(el("p","lab","かわるタイミング"));
+    var mc = el("div","chips"), mode = x ? x.mode : "day";
+    [["day","毎日（学校のある日）"],["week","毎週（月曜から）"]].forEach(function(o){
+      var c = el("button","chip", o[1]); c.type = "button";
+      c.setAttribute("aria-pressed", mode === o[0] ? "true" : "false");
+      c.addEventListener("click", function(){
+        mode = o[0]; $$("button", mc).forEach(function(z){ z.setAttribute("aria-pressed", z.textContent === o[1] ? "true" : "false"); });
+      });
+      mc.appendChild(c);
+    });
+    bx.appendChild(mc);
+
+    var r = el("div"); r.style.cssText = "display:flex; gap:8px; margin-top:18px";
+    var ok = el("button","btn primary","決定"); ok.style.flex = "1";
+    ok.addEventListener("click", function(){
+      var v = nm.value.trim(); if(!v) return;
+      if(x){ x.n = v; x.per = per; x.mode = mode; }
+      else duty().items.push({id:"d" + Date.now(), n:v, per:per, mode:mode});
+      save(); closeSheet(); renderSeatPg(); renderHome();
+    });
+    var no = el("button","btn","やめる"); no.addEventListener("click", closeSheet);
+    r.appendChild(ok); r.appendChild(no); bx.appendChild(r);
+  });
 }
 function renderPgRate(){
   var box = $("#pgSpan"); box.innerHTML = "";
@@ -3212,13 +3977,22 @@ function renderRoster(){
 function renderSeatEdit(){
   var host = $("#seatEdit"); if(!host) return;
   $("#seatSide").textContent = "左が" + sideL() + " ／ 右が" + sideR();
+  var mb = $("#seatMode"); mb.innerHTML = "";
+  [["swap","入れかえる"],["has","席のあるなし"]].forEach(function(o){
+    var c = el("button","chip",o[1]); c.type = "button";
+    c.setAttribute("aria-pressed", seatMode === o[0] ? "true" : "false");
+    c.addEventListener("click", function(){ seatMode = o[0]; seatPick = null; renderSeatEdit(); });
+    mb.appendChild(c);
+  });
   var sh = $("#seatShape");
   if(document.activeElement !== sh) sh.value = shapeText();
   $("#seatTot").textContent = "ぜんぶで" + seatTotal() + "席";
   var left = seatLeft();
-  $("#seatMsg").textContent = left.length
-    ? ("マスを2つおすと、その席が入れかわります。席がない人が" + left.length + "人います（" + left.map(function(p){ return p.no + "番"; }).join("、") + "）。")
+  var msg = (seatMode === "has")
+    ? "マスをおすと、そこの席をなくしたり、つくったりできます。列ごとに人数がちがう教室や、前が1つあいている列も、このとおりに作れます。"
     : "マスを2つおすと、その席が入れかわります。";
+  if(left.length) msg += "席がない人が" + left.length + "人います（" + left.map(function(p){ return p.no + "番"; }).join("、") + "）。";
+  $("#seatMsg").textContent = msg;
   seatGrid(host, keyOf(new Date()), "edit");
 }
 
@@ -3248,75 +4022,6 @@ function renderHomeAtt(k){
       box.appendChild(el("p","note","全員そろっています。"));
   }
 }
-
-/* ============ 日直・旗当番 ============ */
-/* 名簿（出席番号順）を、学校がある日だけ数えて順番にまわす。
-   「基準日にこの出席番号の人が担当だった」という実際の1日から、他の日を逆算する。 */
-function tobanDef(){ return {n:{k:"",no:null,c:1}, h:{k:"",no:null,c:1}}; }
-function tobanCfg(){
-  if(!S.toban) S.toban = tobanDef();
-  if(!S.toban.n) S.toban.n = tobanDef().n;
-  if(!S.toban.h) S.toban.h = tobanDef().h;
-  return S.toban;
-}
-function schoolDayDelta(baseK, k){
-  if(baseK === k) return 0;
-  var a = parseKey(baseK), b = parseKey(k), sign = 1;
-  if(b < a){ sign = -1; var tmp = a; a = b; b = tmp; }
-  var cnt = 0, d = addDays(a,1);
-  while(d <= b){ if(schoolDay(keyOf(d))) cnt++; d = addDays(d,1); }
-  return sign * cnt;
-}
-function tobanPick(cfg, k){
-  var rs = cls().roster.slice().sort(function(a,b){ return a.no - b.no; });
-  if(!rs.length || !cfg.k || cfg.no == null) return null;
-  var baseIdx = -1;
-  for(var i=0;i<rs.length;i++){ if(rs[i].no === cfg.no){ baseIdx = i; break; } }
-  if(baseIdx < 0) return null;
-  var L = rs.length, cnt = Math.max(1, Math.min(L, cfg.c || 1));
-  var t = schoolDayDelta(cfg.k, k);
-  var start = ((baseIdx + t*cnt) % L + L) % L;
-  var out = [];
-  for(var j=0;j<cnt;j++) out.push(rs[(start+j) % L]);
-  return out;
-}
-function tobanTxt(list){
-  if(!list) return "";
-  return list.map(function(p){ return p.n ? p.n : (p.no + "番"); }).join("、");
-}
-function renderHomeToban(k){
-  var sect = $("#hTobanS"); if(!sect) return;
-  var rs = cls().roster, cfg = tobanCfg();
-  var hasAny = (cfg.n.k && cfg.n.no != null) || (cfg.h.k && cfg.h.no != null);
-  if(!rs.length || !hasAny || !showOn("toban")){ sect.style.display = "none"; return; }
-  sect.style.display = "";
-  var dl = $("#hToban"); dl.innerHTML = "";
-  function row(nm, cf){
-    if(!(cf.k && cf.no != null)) return;
-    var d = el("div");
-    d.appendChild(el("dt",null,nm));
-    d.appendChild(el("dd",null, tobanTxt(tobanPick(cf, k)) || "—"));
-    dl.appendChild(d);
-  }
-  row("日直", cfg.n); row("旗当番", cfg.h);
-}
-function renderToban(){
-  var cfg = tobanCfg(), rs = cls().roster;
-  $("#tobanRosMsg").textContent = rs.length ? ("名簿は" + rs.length + "人います。") : "まだ名簿がありません。上の「クラスと座席」で、さきに名簿を入れてください。";
-  $("#tobanNK").value = cfg.n.k || "";
-  $("#tobanNNo").value = cfg.n.no != null ? cfg.n.no : "";
-  $("#tobanNCnt").value = cfg.n.c || 1;
-  $("#tobanHK").value = cfg.h.k || "";
-  $("#tobanHNo").value = cfg.h.no != null ? cfg.h.no : "";
-  $("#tobanHCnt").value = cfg.h.c || 1;
-}
-function tobanTouch(){ save(); renderHomeToban(keyOf(addDays(new Date(), off))); }
-$("#tobanNK").addEventListener("change", function(){ tobanCfg().n.k = this.value; tobanTouch(); });
-$("#tobanNNo").addEventListener("input", function(){ var v=parseInt(this.value,10); tobanCfg().n.no = isFinite(v)?v:null; tobanTouch(); });
-$("#tobanNCnt").addEventListener("input", function(){ var v=parseInt(this.value,10); tobanCfg().n.c = (isFinite(v)&&v>0)?v:1; tobanTouch(); });
-$("#tobanHK").addEventListener("change", function(){ tobanCfg().h.k = this.value; tobanTouch(); });
-$("#tobanHNo").addEventListener("input", function(){ var v=parseInt(this.value,10); tobanCfg().h.no = isFinite(v)?v:null; tobanTouch(); });
-$("#tobanHCnt").addEventListener("input", function(){ var v=parseInt(this.value,10); tobanCfg().h.c = (isFinite(v)&&v>0)?v:1; tobanTouch(); });
 
 /* ============ GKテストの記録 ============ */
 /* 朝の活動が「GKテスト」の曜日だけ、記入画面に合否の欄を出す。
@@ -3824,7 +4529,7 @@ $("#calN").addEventListener("click", function(){ cur=new Date(cur.getFullYear(),
 /* ============ SETTINGS ============ */
 var wk = "mon";
 function renderSet(){
-  renderStt(); renderBell(); renderTrEdit(); renderRtEdit(); renderTplList(); renderEvYear(); renderStorm(); renderSubItems(); renderIcs(); renderShow(); renderFs(); renderKPick(); renderToban();
+  renderStt(); renderBell(); renderTrEdit(); renderRtEdit(); renderTplList(); renderEvYear(); renderStorm(); renderSubItems(); renderIcs(); renderShow(); renderFs(); renderKPick(); renderHalls(); renderSyncWhat();
   $("#trWalk").value = walkMin();
   $("#hyRide").value = hyRide();
   $("#hyTrans").value = hyTrans();
@@ -4023,11 +4728,8 @@ $("#uiReset").addEventListener("click", function(){
   S.ui = defaultUI(); applyUI(); save(); renderUI(); toast("はじめの見た目にもどしました");
 });
 $("#syncPull").addEventListener("click", pullNow);
-$("#syncPush").addEventListener("click", function(){
-  if(!DB && svOn()){ svPushAll(); return; }
-  if(!DB){ toast("いまは同期していません"); return; }
-  S.t = Date.now(); pushState(); toast("送りました");
-});
+$("#syncPush").addEventListener("click", pushAll);
+$("#syncShots").addEventListener("click", pullAllShots);
 
 /* ============ notifications ============ */
 $("#setNight").addEventListener("change", function(){ S.notif.night=this.value; save(); });
@@ -4816,32 +5518,6 @@ function tokenGet(){
   }).then(function(r){ return r.json(); })
     .then(function(d){ if(!d.access_token) throw new Error(d.error || "合鍵をもらえません"); return d.access_token; });
 }
-/* ---- その授業のシラバスから、聞き取ってほしい言葉を拾う ----
-   Deepgramのキーワード指定（keyterm）に渡す。教科名と、その月の単元名・
-   学習の重点に出てくる言葉を割ってならべる。番号や記号だけの見出しは除く。 */
-function rcKeyterms(k, sub){
-  if(!sub) return [];
-  var rows = sylFor(sub, k);
-  var out = [], seen = {};
-  function bad(s){
-    if(!s || s.length < 2 || s.length > 24) return true;
-    if(/^[0-9０-９一二三四五六七八九十]+$/.test(s)) return true;
-    if(/^[◆【】()（）\-‐]+$/.test(s)) return true;
-    return false;
-  }
-  function add(s){
-    s = String(s||"").replace(/^[◆【】()（）]+|[◆【】()（）]+$/g,"").trim();
-    if(bad(s) || seen[s]) return;
-    seen[s] = 1; out.push(s);
-  }
-  add(sub);
-  rows.forEach(function(r){
-    [r.u, r.f].forEach(function(s){
-      String(s||"").split(/[\s　、。／/]+/).forEach(add);
-    });
-  });
-  return out.slice(0, 18);
-}
 function wsStart(){
   var type = mrType();
   /* リアルタイムはDeepgram＋webmのときだけ。iPhoneなどは自動で10秒ずつに落とす */
@@ -4849,19 +5525,14 @@ function wsStart(){
   $("#rcFoot").textContent = "リアルタイムでつないでいます…";
   tokenGet().then(function(tk){
     if(!rcWant) return;
-    var sub = rcP >= 0 ? (dayOf(rcKey).periods[rcP] || "") : "";
-    var terms = rcKeyterms(rcKey, sub);
-    var kt = terms.map(function(t){ return "&keyterm=" + encodeURIComponent(t); }).join("");
     var url = "wss://api.deepgram.com/v1/listen?model=nova-3&language=ja" +
-              "&smart_format=true&punctuate=true&interim_results=true&endpointing=700" + kt +
+              "&smart_format=true&punctuate=true&interim_results=true&endpointing=700" +
               "&access_token=" + encodeURIComponent(tk);
     var ws, opened = false;
     try{ ws = new WebSocket(url); }catch(e){ chunkStart(0); return; }
     ws.onopen = function(){
       opened = true; rcWS = ws; helpStop();
-      $("#rcFoot").textContent = terms.length > 1
-        ? ("リアルタイムで聞いています。" + sub + "の言葉（" + (terms.length-1) + "個）を聞き取りやすくしています。")
-        : "リアルタイムで聞いています。話すとすぐ出ます。";
+      $("#rcFoot").textContent = "リアルタイムで聞いています。話すとすぐ出ます。";
       try{ rcMR = new MediaRecorder(rcStream, {mimeType:type}); }
       catch(e){ try{ ws.close(); }catch(e2){} chunkStart(0); return; }
       rcMR.ondataavailable = function(e){
@@ -4993,7 +5664,7 @@ $("#rcMode").addEventListener("click", function(e){
 });
 
 /* ============ 学校の年間行事 ============ */
-var SCHOOL_EV = {"2026-04-03":"1限:LT 2限:入学式予行 3限:式準備","2026-04-04":"第34回入学式","2026-04-06":"1限:LT 2限:クラス役員選出 3限:生徒指導集会","2026-04-07":"1限:LT 2限:始業式 3限:クラス写真・個人写真","2026-04-08":"1限:LT 2限:身体測定・聴力視力検査 3限:LT（学校案内撮影）","2026-04-09":"1限:LT 2・3限:標準学力検査 4限:情報モラル 5限:委員会／自転車点検(15:00)","2026-04-10":"1限:LT 2〜4限:標準学力検査 5限:防災訓練","2026-04-11":"家庭学習日","2026-04-13":"授業開始／第Ⅰ期GKテスト開始／GKタイム開始（英語講座なし）","2026-04-15":"6限:写生大会事前指導／GKタイム①英語講座開始","2026-04-16":"1〜4限:第1回学力推移調査","2026-04-18":"家庭学習日","2026-04-21":"検尿","2026-04-22":"6限:前期役員任命式","2026-04-23":"検尿（予備日）","2026-04-24":"検尿（予備日）","2026-04-25":"家庭学習日","2026-04-29":"昭和の日","2026-04-30":"新入生歓迎アクティビティ","2026-05-01":"写生大会（鶴舞公園）／女子合服衣替","2026-05-02":"家庭学習日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-05-07":"確定時間割実施","2026-05-08":"写生大会予備日","2026-05-09":"家庭学習日","2026-05-11":"第Ⅰ期GKテスト本日まで","2026-05-13":"中間テスト時間割発表","2026-05-16":"家庭学習日","2026-05-20":"中間テスト①","2026-05-21":"中間テスト②","2026-05-22":"中間テスト③","2026-05-23":"家庭学習日","2026-05-25":"第1回保護者会①","2026-05-26":"第1回保護者会②","2026-05-27":"第1回保護者会③","2026-05-28":"短縮45分授業","2026-05-29":"短縮45分授業／1〜3限:第1回英検一次試験／第1回いじめアンケート配信","2026-05-30":"家庭学習日","2026-06-01":"夏服衣替え／第Ⅱ期GKテスト開始","2026-06-06":"学年保護者会（保護者のみ）／後援会総会・懇親会","2026-06-11":"歯科検診","2026-06-12":"内科検診","2026-06-13":"家庭学習日","2026-06-15":"第Ⅱ期GKテスト本日まで","2026-06-16":"期末テスト時間割発表","2026-06-18":"6限:授業参観","2026-06-19":"オープンスクール用特別清掃（GK①）","2026-06-20":"家庭学習日","2026-06-22":"第1回英検一次発表","2026-06-23":"期末テスト①","2026-06-24":"期末テスト②","2026-06-25":"期末テスト③","2026-06-26":"期末テスト④／器楽講習会","2026-06-27":"第1回オープンスクール（午前・午後）","2026-07-04":"家庭学習日","2026-07-05":"第1回英検二次試験（校外）","2026-07-11":"家庭学習日","2026-07-13":"1〜3限:平常授業／昼食・弁論大会・大掃除","2026-07-14":"第2回保護者会①／第1回英検二次発表","2026-07-15":"第2回保護者会②","2026-07-16":"第2回保護者会③","2026-07-17":"1限:LT 2限:終業式・表彰式 3限:LT","2026-07-18":"家庭学習日","2026-07-20":"海の日","2026-07-21":"家庭学習日","2026-07-22":"家庭学習日","2026-07-23":"家庭学習日","2026-07-24":"第1回ミニマムエッセンシャルズ確認テスト","2026-07-25":"家庭学習日","2026-07-27":"不合格者GKタイム①（午前3限）","2026-07-28":"不合格者GKタイム②（午前3限）","2026-07-29":"第2回ミニマムエッセンシャルズ確認テスト","2026-07-30":"不合格者GKタイム③（午前3限）","2026-07-31":"不合格者GKタイム④（午前3限）","2026-08-01":"家庭学習日","2026-08-03":"第3回ミニマムエッセンシャルズ確認テスト／オープンスクール用特別清掃（午後）","2026-08-04":"不合格者GKタイム⑤（午前3限）","2026-08-05":"不合格者GKタイム⑥（午前3限）","2026-08-06":"不合格者GKタイム⑦（午前3限）","2026-08-07":"不合格者GKタイム⑧（午前3限）","2026-08-08":"第2回オープンスクール（午前）","2026-08-11":"山の日","2026-08-12":"夏期休暇","2026-08-13":"夏期休暇","2026-08-14":"夏期休暇","2026-08-15":"夏期休暇","2026-08-16":"夏期休暇","2026-08-17":"1限:出校日 2・3限:夏期講座①","2026-08-18":"1〜3限:夏期講座②","2026-08-19":"1〜3限:夏期講座③","2026-08-20":"1〜3限:夏期講座④","2026-08-21":"1〜3限:夏期講座⑤","2026-08-22":"数学検定（希望者）／家庭学習日","2026-08-24":"1〜3限:夏期講座⑥","2026-08-25":"1〜3限:夏期講座⑦","2026-08-26":"1〜4限:第2回学力推移調査","2026-08-27":"家庭学習日","2026-08-28":"家庭学習日","2026-08-29":"家庭学習日","2026-08-31":"家庭学習日","2026-09-01":"1限:防災学習 2限:始業式 3限:LT","2026-09-02":"第Ⅲ期GKテスト開始／感謝祭準備活動開始","2026-09-04":"オープンスクール用特別清掃（GK①）","2026-09-05":"第3回オープンスクール（午前・午後）","2026-09-12":"家庭学習日／アジア競技大会 聖火リレー 13:00〜13:30（セレモニー12:30・12:00から入場可・入場許可証が必要・スタート高校正門→ゴール第2グラウンド・当日は駐輪場と駐車場は使えません）","2026-09-13":"舘区 音楽の集い（豊明市立舘小学校 体育館）現地集合8:30・現地解散12:00／開場9:30 開演10:00 終演11:40／3年生の出演10:00〜10:20／バイオリン・ビオラ・譜面台は持参（チェロとコントラバスは先生が運搬）／保護者用駐車場は体育館の北側・最大80台／振替休日なし","2026-09-16":"短縮40分授業","2026-09-17":"短縮40分授業","2026-09-18":"感謝祭準備（終日）","2026-09-19":"第34回感謝祭／会場：刈谷市産業振興センター1階あいおいホール／【午前の部】保護者受付10:00〜／開会式10:30〜／1年A組発表10:40〜「豊明市のまちづくり」／1年B組発表11:05〜「オーバーツーリズムってなんぞや」／2年A組発表11:30〜「Beyond the Camp」／3年A組発表11:55〜「人間にはできることAIにできないこと」（発表の前後は拍手を）／昼休憩12:20〜（ごみは持ち帰り）／【午後の部】3年器楽発表13:00〜／部活動発表：音楽部「響2026」13:20〜・数学研究部「数学研究部からの挑戦状」13:40〜・メディア研究部「国数戦争」14:00〜・ESS「The First Thanksgiving」14:20〜／実行委員企画：クイズ大会14:40〜（各プログラムの合間にBINGO大会。受付で配るビンゴカードを持参）／閉会式15:15〜／片付け15:30〜／ST16:00／保護者は「刈谷市営相生駐車場」利用時に受付横の割引認証機を、昼食を生徒と一緒にとる場合はホール内の座席を利用可","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-09-24":"4・5限:プレハイスクールライフ","2026-09-25":"5・6限:体育祭練習","2026-09-26":"家庭学習日","2026-09-28":"第Ⅲ期GKテスト本日まで","2026-09-29":"中間テスト時間割発表","2026-10-01":"技術・家庭科 入れ替え","2026-10-02":"1〜3限:第2回英検一次試験／オープンスクール用特別清掃（GK①）","2026-10-03":"第4回オープンスクール（午前）","2026-10-06":"中間テスト①","2026-10-07":"中間テスト②","2026-10-08":"中間テスト③／第2回いじめアンケート配信","2026-10-09":"5・6限:体育祭練習","2026-10-10":"家庭学習日","2026-10-12":"スポーツの日","2026-10-13":"短縮45分授業","2026-10-14":"短縮45分授業／第Ⅳ期GKテスト開始","2026-10-15":"短縮45分授業","2026-10-16":"短縮45分授業／5・6限:体育祭練習・準備","2026-10-17":"体育祭","2026-10-19":"体育祭予備日","2026-10-21":"6限:後期クラス役員選出","2026-10-24":"家庭学習日","2026-10-26":"第2回英検一次発表","2026-10-28":"6限:後期委員会活動","2026-10-31":"家庭学習日","2026-11-03":"文化の日","2026-11-04":"6限:後期役員任命式","2026-11-07":"学年保護者会（保護者のみ）／後期学年保護者会（校内）","2026-11-08":"第2回英検二次試験（校外）","2026-11-09":"第Ⅳ期GKテスト本日まで","2026-11-10":"期末テスト時間割発表","2026-11-11":"6限:防災訓練","2026-11-14":"家庭学習日","2026-11-17":"期末テスト①／第2回英検二次発表","2026-11-18":"期末テスト②","2026-11-19":"期末テスト③","2026-11-20":"期末テスト④／器楽講習会","2026-11-21":"家庭学習日","2026-11-23":"勤労感謝の日","2026-11-24":"県民の日学校ホリデー","2026-11-28":"家庭学習日","2026-12-04":"入試説明会特別清掃（GK①）","2026-12-05":"入試説明会","2026-12-06":"家庭学習日","2026-12-09":"4〜6限:百人一首大会","2026-12-11":"入試説明会特別清掃（GK①）","2026-12-12":"入試説明会","2026-12-17":"1〜3限:平常授業／昼食・大掃除","2026-12-18":"第3回保護者会①","2026-12-19":"語学研修説明会（親子で参加）","2026-12-21":"第3回保護者会②","2026-12-22":"第3回保護者会③","2026-12-23":"1限:LT 2限:終業式・表彰式","2026-12-24":"第1回ミニマムエッセンシャルズ確認テスト／Ⅰ期入試A日程 清掃・準備","2026-12-25":"不合格者GKタイム（午前3限）","2026-12-26":"冬期休暇","2026-12-27":"冬期休暇","2026-12-28":"冬期休暇","2026-12-29":"冬期休暇","2026-12-30":"冬期休暇","2026-12-31":"冬期休暇","2027-01-01":"冬期休暇","2027-01-02":"冬期休暇","2027-01-03":"冬期休暇","2027-01-04":"冬期休暇","2027-01-05":"冬期休暇","2027-01-06":"Ⅰ期入試A日程","2027-01-07":"1限:LT 2限:始業式 3限:LT／第3回いじめアンケート配信","2027-01-08":"第Ⅴ期GKテスト開始","2027-01-09":"家庭学習日","2027-01-11":"成人の日","2027-01-15":"Ⅰ期入試B日程 清掃・準備","2027-01-16":"Ⅰ期入試B日程／家庭学習日・数学検定（希望者）","2027-01-19":"1〜3限:平常授業／午後:家庭学習","2027-01-20":"星城高校一般入試（受験）","2027-01-22":"1〜3限:第3回英検一次試験","2027-01-23":"家庭学習日","2027-01-27":"1〜4限:第3回学力推移調査","2027-01-29":"健脚会","2027-01-30":"家庭学習日","2027-02-02":"語学研修準備（終日）","2027-02-05":"第Ⅴ期GKテスト本日まで／5・6限:語学研修結団式","2027-02-06":"星城高校入学者ガイダンス（推薦入学者ガイダンスに参加）","2027-02-07":"Ⅱ期入試","2027-02-08":"語学研修①","2027-02-09":"語学研修②","2027-02-10":"語学研修③","2027-02-11":"建国記念の日／語学研修④","2027-02-12":"語学研修⑤","2027-02-13":"語学研修⑥","2027-02-14":"語学研修⑦","2027-02-15":"語学研修⑧／第3回英検一次発表","2027-02-16":"語学研修⑨","2027-02-17":"語学研修⑩","2027-02-18":"語学研修振替休日","2027-02-19":"語学研修振替休日","2027-02-20":"語学研修振替休日","2027-02-22":"特別学級活動（終日）","2027-02-23":"天皇誕生日","2027-02-24":"特別学級活動（午前3限）","2027-02-25":"特別学級活動（午前3限）","2027-02-26":"特別学級活動（午前3限）","2027-02-27":"星城高校入学者ガイダンス（推薦入学者ガイダンスに参加）","2027-02-28":"第3回英検二次試験（校外）","2027-03-01":"特別学級活動（午前3限）","2027-03-02":"特別学級活動（短縮40分6限）","2027-03-03":"特別学級活動（短縮40分6限）","2027-03-04":"卒業式予行・年度末表彰式","2027-03-05":"第32回卒業式","2027-03-06":"家庭学習日","2027-03-08":"学習室開放","2027-03-09":"学習室開放／第3回英検二次発表","2027-03-10":"学習室開放","2027-03-11":"学習室開放","2027-03-12":"学習室開放","2027-03-13":"家庭学習日","2027-03-15":"学習室開放","2027-03-16":"学習室開放","2027-03-17":"学習室開放","2027-03-18":"学習室開放","2027-03-19":"春期休暇","2027-03-20":"春期休暇","2027-03-21":"春期休暇","2027-03-22":"春期休暇","2027-03-23":"春期休暇","2027-03-24":"春期休暇","2027-03-25":"春期休暇","2027-03-26":"春期休暇","2027-03-27":"春期休暇","2027-03-28":"春期休暇","2027-03-29":"春期休暇","2027-03-30":"春期休暇","2027-03-31":"春期休暇"};
+var SCHOOL_EV = {"2026-04-03":"1限:LT 2限:入学式予行 3限:式準備","2026-04-04":"第34回入学式","2026-04-06":"1限:LT 2限:クラス役員選出 3限:生徒指導集会","2026-04-07":"1限:LT 2限:始業式 3限:クラス写真・個人写真","2026-04-08":"1限:LT 2限:身体測定・聴力視力検査 3限:LT（学校案内撮影）","2026-04-09":"1限:LT 2・3限:標準学力検査 4限:情報モラル 5限:委員会／自転車点検(15:00)","2026-04-10":"1限:LT 2〜4限:標準学力検査 5限:防災訓練","2026-04-11":"家庭学習日","2026-04-13":"授業開始／第Ⅰ期GKテスト開始／GKタイム開始（英語講座なし）","2026-04-15":"6限:写生大会事前指導／GKタイム①英語講座開始","2026-04-16":"1〜4限:第1回学力推移調査","2026-04-18":"家庭学習日","2026-04-21":"検尿","2026-04-22":"6限:前期役員任命式","2026-04-23":"検尿（予備日）","2026-04-24":"検尿（予備日）","2026-04-25":"家庭学習日","2026-04-29":"昭和の日","2026-04-30":"新入生歓迎アクティビティ","2026-05-01":"写生大会（鶴舞公園）／女子合服衣替","2026-05-02":"家庭学習日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"振替休日","2026-05-07":"確定時間割実施","2026-05-08":"写生大会予備日","2026-05-09":"家庭学習日","2026-05-11":"第Ⅰ期GKテスト本日まで","2026-05-13":"中間テスト時間割発表","2026-05-16":"家庭学習日","2026-05-20":"中間テスト①","2026-05-21":"中間テスト②","2026-05-22":"中間テスト③","2026-05-23":"家庭学習日","2026-05-25":"第1回保護者会①","2026-05-26":"第1回保護者会②","2026-05-27":"第1回保護者会③","2026-05-28":"短縮45分授業","2026-05-29":"短縮45分授業／1〜3限:第1回英検一次試験／第1回いじめアンケート配信","2026-05-30":"家庭学習日","2026-06-01":"夏服衣替え／第Ⅱ期GKテスト開始","2026-06-06":"学年保護者会（保護者のみ）／後援会総会・懇親会","2026-06-11":"歯科検診","2026-06-12":"内科検診","2026-06-13":"家庭学習日","2026-06-15":"第Ⅱ期GKテスト本日まで","2026-06-16":"期末テスト時間割発表","2026-06-18":"6限:授業参観","2026-06-19":"オープンスクール用特別清掃（GK①）","2026-06-20":"家庭学習日","2026-06-22":"第1回英検一次発表","2026-06-23":"期末テスト①","2026-06-24":"期末テスト②","2026-06-25":"期末テスト③","2026-06-26":"期末テスト④／器楽講習会","2026-06-27":"第1回オープンスクール（午前・午後）","2026-07-04":"家庭学習日","2026-07-05":"第1回英検二次試験（校外）","2026-07-11":"家庭学習日","2026-07-13":"1〜3限:平常授業／昼食・弁論大会・大掃除","2026-07-14":"第2回保護者会①／第1回英検二次発表","2026-07-15":"第2回保護者会②","2026-07-16":"第2回保護者会③","2026-07-17":"1限:LT 2限:終業式・表彰式 3限:LT","2026-07-18":"家庭学習日","2026-07-20":"海の日","2026-07-21":"家庭学習日","2026-07-22":"家庭学習日","2026-07-23":"家庭学習日","2026-07-24":"第1回ミニマムエッセンシャルズ確認テスト","2026-07-25":"家庭学習日","2026-07-27":"不合格者GKタイム①（午前3限）","2026-07-28":"不合格者GKタイム②（午前3限）","2026-07-29":"第2回ミニマムエッセンシャルズ確認テスト","2026-07-30":"不合格者GKタイム③（午前3限）","2026-07-31":"不合格者GKタイム④（午前3限）","2026-08-01":"家庭学習日","2026-08-03":"第3回ミニマムエッセンシャルズ確認テスト／オープンスクール用特別清掃（午後）","2026-08-04":"不合格者GKタイム⑤（午前3限）","2026-08-05":"不合格者GKタイム⑥（午前3限）","2026-08-06":"不合格者GKタイム⑦（午前3限）","2026-08-07":"不合格者GKタイム⑧（午前3限）","2026-08-08":"第2回オープンスクール（午前）","2026-08-11":"山の日","2026-08-12":"夏期休暇","2026-08-13":"夏期休暇","2026-08-14":"夏期休暇","2026-08-15":"夏期休暇","2026-08-16":"夏期休暇","2026-08-17":"1限:出校日 2・3限:夏期講座①","2026-08-18":"1〜3限:夏期講座②","2026-08-19":"1〜3限:夏期講座③","2026-08-20":"1〜3限:夏期講座④","2026-08-21":"1〜3限:夏期講座⑤","2026-08-22":"数学検定（希望者）／家庭学習日","2026-08-24":"1〜3限:夏期講座⑥","2026-08-25":"1〜3限:夏期講座⑦","2026-08-26":"1〜4限:第2回学力推移調査","2026-08-27":"家庭学習日","2026-08-28":"家庭学習日","2026-08-29":"家庭学習日","2026-08-31":"家庭学習日","2026-09-01":"1限:防災学習 2限:始業式 3限:LT","2026-09-02":"第Ⅲ期GKテスト開始／感謝祭準備活動開始","2026-09-04":"オープンスクール用特別清掃（GK①）","2026-09-05":"第3回オープンスクール（午前・午後）","2026-09-12":"家庭学習日／アジア競技大会 聖火リレー 13:00〜13:30（セレモニー12:30・12:00から入場可・入場許可証が必要・スタート高校正門→ゴール第2グラウンド・当日は駐輪場と駐車場は使えません）","2026-09-13":"舘区 音楽の集い（豊明市立舘小学校 体育館）現地集合8:30・現地解散12:00／開場9:30 開演10:00 終演11:40／3年生の出演10:00〜10:20／バイオリン・ビオラ・譜面台は持参（チェロとコントラバスは先生が運搬）／保護者用駐車場は体育館の北側・最大80台／振替休日なし","2026-09-16":"短縮40分授業","2026-09-17":"短縮40分授業","2026-09-18":"感謝祭準備（終日）","2026-09-19":"感謝祭","2026-09-21":"敬老の日","2026-09-22":"国民の休日","2026-09-23":"秋分の日","2026-09-24":"4・5限:プレハイスクールライフ","2026-09-25":"5・6限:体育祭練習","2026-09-26":"家庭学習日","2026-09-28":"第Ⅲ期GKテスト本日まで","2026-09-29":"中間テスト時間割発表","2026-10-01":"技術・家庭科 入れ替え","2026-10-02":"1〜3限:第2回英検一次試験／オープンスクール用特別清掃（GK①）","2026-10-03":"第4回オープンスクール（午前）","2026-10-06":"中間テスト①","2026-10-07":"中間テスト②","2026-10-08":"中間テスト③／第2回いじめアンケート配信","2026-10-09":"5・6限:体育祭練習","2026-10-10":"家庭学習日","2026-10-12":"スポーツの日","2026-10-13":"短縮45分授業","2026-10-14":"短縮45分授業／第Ⅳ期GKテスト開始","2026-10-15":"短縮45分授業","2026-10-16":"短縮45分授業／5・6限:体育祭練習・準備","2026-10-17":"体育祭","2026-10-19":"体育祭予備日","2026-10-21":"6限:後期クラス役員選出","2026-10-24":"家庭学習日","2026-10-26":"第2回英検一次発表","2026-10-28":"6限:後期委員会活動","2026-10-31":"家庭学習日","2026-11-03":"文化の日","2026-11-04":"6限:後期役員任命式","2026-11-07":"学年保護者会（保護者のみ）／後期学年保護者会（校内）","2026-11-08":"第2回英検二次試験（校外）","2026-11-09":"第Ⅳ期GKテスト本日まで","2026-11-10":"期末テスト時間割発表","2026-11-11":"6限:防災訓練","2026-11-14":"家庭学習日","2026-11-17":"期末テスト①／第2回英検二次発表","2026-11-18":"期末テスト②","2026-11-19":"期末テスト③","2026-11-20":"期末テスト④／器楽講習会","2026-11-21":"家庭学習日","2026-11-23":"勤労感謝の日","2026-11-24":"県民の日学校ホリデー","2026-11-28":"家庭学習日","2026-12-04":"入試説明会特別清掃（GK①）","2026-12-05":"入試説明会","2026-12-06":"家庭学習日","2026-12-09":"4〜6限:百人一首大会","2026-12-11":"入試説明会特別清掃（GK①）","2026-12-12":"入試説明会","2026-12-17":"1〜3限:平常授業／昼食・大掃除","2026-12-18":"第3回保護者会①","2026-12-19":"語学研修説明会（親子で参加）","2026-12-21":"第3回保護者会②","2026-12-22":"第3回保護者会③","2026-12-23":"1限:LT 2限:終業式・表彰式","2026-12-24":"第1回ミニマムエッセンシャルズ確認テスト／Ⅰ期入試A日程 清掃・準備","2026-12-25":"不合格者GKタイム（午前3限）","2026-12-26":"冬期休暇","2026-12-27":"冬期休暇","2026-12-28":"冬期休暇","2026-12-29":"冬期休暇","2026-12-30":"冬期休暇","2026-12-31":"冬期休暇","2027-01-01":"冬期休暇","2027-01-02":"冬期休暇","2027-01-03":"冬期休暇","2027-01-04":"冬期休暇","2027-01-05":"冬期休暇","2027-01-06":"Ⅰ期入試A日程","2027-01-07":"1限:LT 2限:始業式 3限:LT／第3回いじめアンケート配信","2027-01-08":"第Ⅴ期GKテスト開始","2027-01-09":"家庭学習日","2027-01-11":"成人の日","2027-01-15":"Ⅰ期入試B日程 清掃・準備","2027-01-16":"Ⅰ期入試B日程／家庭学習日・数学検定（希望者）","2027-01-19":"1〜3限:平常授業／午後:家庭学習","2027-01-20":"星城高校一般入試（受験）","2027-01-22":"1〜3限:第3回英検一次試験","2027-01-23":"家庭学習日","2027-01-27":"1〜4限:第3回学力推移調査","2027-01-29":"健脚会","2027-01-30":"家庭学習日","2027-02-02":"語学研修準備（終日）","2027-02-05":"第Ⅴ期GKテスト本日まで／5・6限:語学研修結団式","2027-02-06":"星城高校入学者ガイダンス（推薦入学者ガイダンスに参加）","2027-02-07":"Ⅱ期入試","2027-02-08":"語学研修①","2027-02-09":"語学研修②","2027-02-10":"語学研修③","2027-02-11":"建国記念の日／語学研修④","2027-02-12":"語学研修⑤","2027-02-13":"語学研修⑥","2027-02-14":"語学研修⑦","2027-02-15":"語学研修⑧／第3回英検一次発表","2027-02-16":"語学研修⑨","2027-02-17":"語学研修⑩","2027-02-18":"語学研修振替休日","2027-02-19":"語学研修振替休日","2027-02-20":"語学研修振替休日","2027-02-22":"特別学級活動（終日）","2027-02-23":"天皇誕生日","2027-02-24":"特別学級活動（午前3限）","2027-02-25":"特別学級活動（午前3限）","2027-02-26":"特別学級活動（午前3限）","2027-02-27":"星城高校入学者ガイダンス（推薦入学者ガイダンスに参加）","2027-02-28":"第3回英検二次試験（校外）","2027-03-01":"特別学級活動（午前3限）","2027-03-02":"特別学級活動（短縮40分6限）","2027-03-03":"特別学級活動（短縮40分6限）","2027-03-04":"卒業式予行・年度末表彰式","2027-03-05":"第32回卒業式","2027-03-06":"家庭学習日","2027-03-08":"学習室開放","2027-03-09":"学習室開放／第3回英検二次発表","2027-03-10":"学習室開放","2027-03-11":"学習室開放","2027-03-12":"学習室開放","2027-03-13":"家庭学習日","2027-03-15":"学習室開放","2027-03-16":"学習室開放","2027-03-17":"学習室開放","2027-03-18":"学習室開放","2027-03-19":"春期休暇","2027-03-20":"春期休暇","2027-03-21":"春期休暇","2027-03-22":"春期休暇","2027-03-23":"春期休暇","2027-03-24":"春期休暇","2027-03-25":"春期休暇","2027-03-26":"春期休暇","2027-03-27":"春期休暇","2027-03-28":"春期休暇","2027-03-29":"春期休暇","2027-03-30":"春期休暇","2027-03-31":"春期休暇"};
 /* ============ 警報・緊急時の対応 ============ */
 /* 学校のサイト「緊急時の対応」より。
    登校前に暴風警報が出ていたら、解除された時刻で何限から始めるかが決まる。 */
@@ -5837,6 +6508,23 @@ $("#rosClr").addEventListener("click", function(){
     r.appendChild(ok); r.appendChild(no); bx.appendChild(r);
   });
 });
+/* 3年A組の紙の座席表（CLS_A）を、名簿と座席ごと入れなおす */
+$("#rosPaper").addEventListener("click", function(){
+  openSheet("もらった座席表を入れる", function(bx){
+    bx.appendChild(el("p","note","3年A組の紙の座席表（29人）の名簿と席のならびに入れかえます。いまの名簿と座席は上書きされます。これまでにとった出欠の記録は残ります。"));
+    var r = el("div"); r.style.cssText = "display:flex; gap:8px; margin-top:16px";
+    var ok = el("button","btn primary","入れる"); ok.style.flex = "1";
+    ok.addEventListener("click", function(){
+      var sw = S.cls ? S.cls.swap : false;
+      S.cls = CLS_A(); S.cls.swap = !!sw;
+      seatPick = null; save(); closeSheet();
+      $("#clsName").value = S.cls.n;
+      renderRoster(); renderSeatEdit(); renderIn(); renderHome();
+    });
+    var no = el("button","btn","やめる"); no.addEventListener("click", closeSheet);
+    r.appendChild(ok); r.appendChild(no); bx.appendChild(r);
+  });
+});
 $("#pgBack").addEventListener("click", function(){ go("home"); });
 $("#pgPrint").addEventListener("click", function(){ window.print(); });
 $("#pgTabs").addEventListener("click", function(e){
@@ -5847,6 +6535,11 @@ $("#pgDate").addEventListener("change", function(){
   if(this.value){ pgKey = this.value; renderSeatPg(); }
 });
 $("#setSeatOpen").addEventListener("click", function(){ seatOpen("edit"); });
+$("#hDutyMore").addEventListener("click", function(){ seatOpen("duty", keyOf(addDays(new Date(), off))); });
+$("#dutyStart").addEventListener("change", function(){
+  if(this.value){ duty().start = this.value; save(); renderSeatPg(); renderHome(); }
+});
+$("#dutyAdd").addEventListener("click", function(){ dutyEdit(null); });
 $("#seatSide").addEventListener("click", function(){
   cls().swap = !cls().swap; save(); renderSeatPg();
 });
@@ -7152,7 +7845,7 @@ function trFetch(){
   var c = S.stt || {};
   if(!c.url) return;
   svFetch({"x-train":"1"}).then(function(r){ return r.json(); }).then(function(d){
-    if(d && d.ok){ trInfo = d; renderTrain(); }
+    if(d && d.ok){ trInfo = d; renderTrain(); relayoutSoon(); }
   }).catch(function(){});
 }
 function trStateFor(t){
@@ -7222,7 +7915,6 @@ function renderTrain(){
     n.textContent = "運行情報を取りにいっています…";
   }
   $("#trStatus").textContent = "";
-  relayoutSoon();
 }
 
 /* ============ 登校ルート ============ */
@@ -7503,25 +8195,12 @@ function renderHy(mtDep){
     (isHoliday(k) ? "（土日・休日ダイヤ）" : "")));
 }
 
-/* ============ 上に戻るボタン ============ */
-(function(){
-  var btn = $("#toTop");
-  if(!btn) return;
-  var onScroll = function(){
-    btn.classList.toggle("on", window.scrollY > 400);
-  };
-  window.addEventListener("scroll", onScroll, {passive:true});
-  onScroll();
-  btn.addEventListener("click", function(){
-    window.scrollTo({top:0, behavior:"smooth"});
-  });
-})();
-
 /* ============ boot ============ */
 readLocal();
 applyTheme();
 applyUI();
 renderHome();
+watchHeights();
 initSync();
 })();
 </script>
