@@ -353,11 +353,6 @@ input[type=range]::-moz-range-thumb{width:24px; height:24px; border:none; border
   opacity:0; pointer-events:none; transform:translate(-50%, 10px); transition:opacity .22s, transform .28s var(--ease);
 }
 .toast.on{opacity:1; transform:translate(-50%,0)}
-
-.app{max-width:960px}.nav{max-width:700px}.mast{mask-image:none;-webkit-mask-image:none;background:var(--glass)}
-input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;border:1px solid var(--sep);border-radius:13px;background:var(--glass3);margin:5px 0;color:var(--label)}
-.chg{background:var(--accent-soft);border-radius:10px;padding-inline:8px!important}.note{color:var(--label2)}.btn{white-space:nowrap}.frow input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
-@media(min-width:750px){#v-home.on,#v-in.on,#v-set.on{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#v-home>.segs,#v-home>.dateline,#v-home>#firstRun,#v-in>.sect:first-child{grid-column:1/-1}.sect,.acc{margin-top:0!important}.actions{margin-top:0}}
 </style>
 </head>
 <body>
@@ -401,7 +396,7 @@ input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;b
 
     <div class="sect">
       <p class="lab">持ち物</p>
-      <div class="mochi"><ul id="hItems"></ul><p class="note" id="packStatus"></p></div>
+      <div class="mochi"><ul id="hItems"></ul></div>
     </div>
 
     <div class="sect" id="hTodoS" style="display:none">
@@ -446,7 +441,7 @@ input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;b
 
     <div class="sect">
       <p class="lab">持ち物</p>
-      <div class="chips" id="inItems"></div><div class="actions"><button class="btn sm" id="bulk">一括追加</button><button class="btn sm" id="copyItems">前日の持ち物を追加</button></div>
+      <div class="chips" id="inItems"></div>
       <p class="note" style="margin-top:10px">ここにないものは「その他を追加」から入れられます。入れたものは次から候補に並びます。</p>
     </div>
 
@@ -528,7 +523,7 @@ input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;b
       <summary>通常時程</summary>
       <div class="in">
         <p class="note" style="margin:0 0 14px">一度うめておくと、終学活では変わった校時を選ぶだけで済みます。</p>
-        <button class="btn sm" id="schoolImport">星城 3A 後期時間割を適用</button><div class="frow"><span>水曜のクラス</span><select id="course"><option value="both">S / J</option><option>S</option><option>J</option></select></div><div class="wk" id="setWk"></div>
+        <div class="wk" id="setWk"></div>
         <div id="setTT"></div>
         <div class="frow" style="margin-top:14px"><span>下校時刻</span><input type="time" id="setDis"></div>
         <div class="frow"><span>1日の校時数</span><select id="setPn"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div>
@@ -596,7 +591,7 @@ input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;b
     <details class="acc">
       <summary>端末どうしの同期</summary>
       <div class="in">
-        <input type="url" id="sbUrl" placeholder="https://xxx.supabase.co"><input type="text" id="sbKey" placeholder="公開キー (publishable / anon)"><input type="email" id="sbEmail" placeholder="メールアドレス"><input type="password" id="sbPassword" placeholder="パスワード"><div class="actions"><button class="btn sm" id="sbLogin">ログイン</button><button class="btn sm" id="sbSignup">登録</button><button class="btn sm" id="sbLogout">ログアウト</button></div><p class="note" id="syncDesc" style="margin:0 0 14px"></p>
+        <p class="note" id="syncDesc" style="margin:0 0 14px"></p>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
           <button class="btn sm" id="syncPull">サーバーの内容を取り直す</button>
           <button class="btn sm" id="syncPush">この端末の内容を送る</button>
@@ -611,7 +606,10 @@ input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;b
         <div class="frow" style="margin-bottom:14px"><span>朝のお知らせ</span><input type="time" id="setMorn"></div>
         <button class="btn" id="notifAsk">通知を許可する</button>
         <p class="note" id="notifS" style="margin-top:10px"></p>
-<div id="notifOptions"></div><input type="text" id="vapid" placeholder="VAPID 公開キー"><div class="actions"><button class="btn sm" id="pushOn">この端末の通知を登録</button><button class="btn sm" id="pushOff">解除</button></div><p class="note">バックグラウンド通知には HTTPS、Supabase、Web Push 設定が必要です。iPhone/iPadはホーム画面に追加して開いてください。</p>
+        <div class="callout" style="margin-top:16px">
+          <b>ここは正直に</b>
+          ウェブアプリは、閉じているあいだに決まった時刻で通知を出せません（とくにiPhone）。この通知はアプリを開いているときだけ出ます。確実に気づきたい日は「今日・明日」画面の<b>カレンダーへ送る</b>を使い、スマホのカレンダーの通知に乗せてください。
+        </div>
       </div>
     </details>
 
@@ -686,8 +684,6 @@ input[type=email],input[type=password],input[type=url]{width:100%;padding:12px;b
 <div class="bg" id="bg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="manifest" href="manifest.webmanifest">
 <script>
 (function(){
 "use strict";
@@ -851,20 +847,73 @@ function rec(k){ if(!S.days[k]) S.days[k]={}; return S.days[k]; }
 function chg(d,i){ return (d.periods[i]||"") !== (d.basePeriods[i]||""); }
 
 /* ============ sync (published page only) ============ */
-var DB=null, user=null, rev=null, busy=false, pending=false, timer=null;
-var config={}; try{config=JSON.parse(localStorage.getItem('kaeri_cloud')||'{}')}catch(e){}
-function setSync(on,txt){$('#sync').classList.toggle('live',on);$('#syncT').textContent=txt;$('#syncDesc').textContent=txt;}
-function describeSync(){}
-function client(){if(!window.supabase) throw Error('Supabase SDKを読み込めません');return window.supabase.createClient(config.url,config.key,{auth:{storageKey:'kaeri-auth-'+new URL(config.url).hostname}});}
-function initSync(){ $('#sbUrl').value=config.url||'';$('#sbKey').value=config.key||'';$('#vapid').value=config.vapid||''; if(!config.url||!config.key){setSync(false,"未接続：URL・公開キー・アカウントを設定してください");return;}try{DB=client();DB.auth.getSession().then(async r=>{if(r.data.session){user=r.data.session.user;await initialPull();}});}catch(e){setSync(false,e.message)}}
-async function initialPull(){try{let r=await DB.from('notes').select('*').eq('user_id',user.id).maybeSingle();if(r.error)throw r.error;if(r.data){rev=r.data.rev;if(confirm('クラウドの記録を読み込みますか？ キャンセルすると自動同期を停止します。'))acceptCloud(r.data);else{rev=null;user=null;setSync(false,'同期停止');return;}}else{rev=0;if(confirm('この端末の記録をクラウドに登録しますか？'))await pushState();else{user=null;return;}}setSync(true,'同期接続済み');clearInterval(timer);timer=setInterval(checkRemote,15000);}catch(e){setSync(false,e.message)}}
-function acceptCloud(row){S=row.state;PH=row.shots||{};rev=row.rev;phDirty=true;normalize();writeLocal();applyTheme();applyUI();rerender();}
-async function checkRemote(){if(!user||busy||pending||wrT||pushT||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;try{let r=await DB.from('notes').select('*').eq('user_id',user.id).maybeSingle();if(r.error)throw r.error;if(r.data&&r.data.rev!==rev&&!busy&&!pending&&!wrT&&!pushT)acceptCloud(r.data);}catch(e){setSync(false,e.message)}}
-async function pushState(){pushT=null;if(!user||rev===null)return;if(busy){pending=true;return;}busy=true;pending=false;try{let row={user_id:user.id,state:JSON.parse(JSON.stringify(S)),shots:JSON.parse(JSON.stringify(PH)),rev:rev+1};let q=rev===0?DB.from('notes').insert(row).select('rev'):DB.from('notes').update(row).eq('user_id',user.id).eq('rev',rev).select('rev');let r=await q;if(r.error||!r.data.length)throw Error(r.error?.message||'競合：別端末で更新されました。バックアップ後に取り直してください');rev=row.rev;setSync(true,'同期済み');if(pending){clearTimeout(pushT);pushT=setTimeout(pushState,700);}}catch(e){setSync(false,e.message);pending=true;}finally{busy=false;} }
-async function pullNow(){if(!user)return toast('ログインしてください');if(!confirm('端末の記録をクラウドの内容で置き換えますか？'))return;let r=await DB.from('notes').select('*').eq('user_id',user.id).single();if(r.error)return toast(r.error.message);pending=false;acceptCloud(r.data);setSync(true,'同期済み');}
-function ensureShots(ids,done){done()}function pushShot(){}
-async function login(signup){try{config={url:$('#sbUrl').value.trim(),key:$('#sbKey').value.trim(),vapid:$('#vapid').value.trim()};if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(config.url)||!config.key||config.key.startsWith('sb_secret_'))throw Error('URLと公開キーを確認してください');localStorage.setItem('kaeri_cloud',JSON.stringify(config));DB=client();let args={email:$('#sbEmail').value,password:$('#sbPassword').value};let r=signup?await DB.auth.signUp(args):await DB.auth.signInWithPassword(args);if(r.error)throw r.error;$('#sbPassword').value='';if(!r.data.session)return toast('確認メールを開いてからログインしてください');user=r.data.user;await initialPull();}catch(e){toast(e.message);setSync(false,e.message)}}
-$('#sbLogin').onclick=()=>login(false);$('#sbSignup').onclick=()=>login(true);$('#sbLogout').onclick=async()=>{if(user&&navigator.serviceWorker&&window.PushManager){try{let reg=await navigator.serviceWorker.getRegistration();let sub=reg&&await reg.pushManager.getSubscription();if(sub){await DB.from("push_devices").delete().eq("user_id",user.id).eq("endpoint",sub.endpoint);await sub.unsubscribe();}}catch(e){}}if(DB)await DB.auth.signOut();user=null;rev=null;clearInterval(timer);setSync(false,'ログアウト済み');};
+var DB = null, lastPush = 0, unsub = null;
+function setSync(on, txt){
+  $("#sync").classList.toggle("live", !!on);
+  $("#syncT").textContent = txt;
+}
+function initSync(){
+  if(!(window.claude && window.claude.use)){ describeSync(); return; }
+  window.claude.use("db").then(function(db){
+    if(!db){ describeSync(); return; }
+    DB = db;
+    setSync(true, "同期中");
+    describeSync();
+    unsub = DB.doc("app/state").onSnapshot(function(snap){
+      if(!snap.exists){ pushState(); return; }
+      var v = snap.data();
+      if(!v || !v.json) return;
+      if((v.t||0) <= (S.t||0)) return;
+      try{
+        var o = JSON.parse(v.json);
+        if(!o || !o.base) return;
+        S = o; writeLocal(); applyTheme(); applyUI(); rerender();
+        setSync(true, "同期中");
+      }catch(e){}
+    }, function(){ DB = null; setSync(false, "同期できません"); describeSync(); });
+  }, function(){ describeSync(); });
+}
+function pushState(){
+  if(!DB) return;
+  var t = S.t; lastPush = t;
+  DB.doc("app/state").set({json: JSON.stringify(S), t: t}).catch(function(e){
+    if(e && (e.code==="revoked" || e.code==="not_granted")){ DB=null; setSync(false,"この端末のみ"); }
+  });
+}
+function describeSync(){
+  var d = $("#syncDesc"); if(!d) return;
+  d.textContent = DB
+    ? "この公開ページを、同じアカウントでPC・タブレット・スマホから開けば、記入した内容はどの端末にも自動で反映されます。課題や写真もふくみます。"
+    : "いまは同期していません。同期を使うには、Claudeから渡された公開ページのURLを、それぞれの端末で同じアカウントで開いてください。保存したHTMLファイルを直接ひらいた場合は、その端末の中だけの記録になります。";
+}
+function pullNow(){
+  if(!DB){ toast("いまは同期していません"); return; }
+  DB.doc("app/state").get().then(function(s){
+    if(!s.exists){ toast("サーバーにはまだ何もありません"); return; }
+    var v = s.data();
+    try{ var o = JSON.parse(v.json); if(o && o.base){ S=o; writeLocal(); applyTheme(); applyUI(); rerender(); toast("取り直しました"); } }
+    catch(e){ toast("読みこめませんでした"); }
+  });
+}
+
+/* photos: one document each, fetched when needed */
+function ensureShots(ids, done){
+  if(!DB || !ids.length){ done(); return; }
+  var need = ids.filter(function(i){ return !PH[i]; });
+  if(!need.length){ done(); return; }
+  var left = need.length;
+  need.forEach(function(id){
+    DB.doc("shots/"+id).get().then(function(s){
+      if(s.exists){ var v=s.data(); if(v && v.d){ PH[id]=v.d; phDirty=true; } }
+      if(--left===0){ writeLocal(); done(); }
+    }, function(){ if(--left===0) done(); });
+  });
+}
+function pushShot(id, data){
+  if(!DB) return;
+  DB.doc("shots/"+id).set({d:data, t:Date.now()}).catch(function(){ toast("写真は同期できませんでした（この端末には残ります）"); });
+}
+
 /* ============ navigation ============ */
 var view = "home";
 function go(v){
@@ -960,8 +1009,7 @@ function renderHome(){
 
   var ul = $("#hItems"); ul.innerHTML = "";
   if(!d.items.length) ul.appendChild(el("li","none","とくになし"));
-  else d.items.forEach(function(n){let li=el('li');let b=el('button',null,n);let r=S.days[k]||{};let checked=(r.packed||[]).includes(n);b.textContent=(checked?'✓ ':'○ ')+n;b.setAttribute('aria-pressed',String(checked));b.onclick=()=>{let r=rec(k);r.packed=r.packed||[];r.packed=checked?r.packed.filter(x=>x!==n):r.packed.concat(n);save();renderHome()};li.append(b);ul.append(li)});$('#packStatus').textContent=d.items.length?d.items.filter(n=>(S.days[k]?.packed||[]).includes(n)).length+' / '+d.items.length+' 準備済み':'';
-  if(S.school){let w=dt.getDay(), am=['','GKテスト 英語','読書タイム','GKテスト 国語','読書タイム','GKテスト 数学',''][w],pm=['','英語講座 → GKタイム②','GKタイム① → GKタイム②','英語講座 → GKタイム②','GKタイム① → GKタイム②','GKテスト追試',''][w];if(am)f.append(el('div','note','朝：'+am),el('div','note','放課後：'+pm));}
+  else d.items.forEach(function(n){ ul.appendChild(el("li",null,n)); });
 
   var pend = S.todos.filter(function(t){ return !t.k && (!t.d || t.d <= k); }).sort(sortTodos);
   $("#hTodoS").style.display = pend.length ? "" : "none";
@@ -1099,11 +1147,11 @@ $("#inPat").addEventListener("click", function(){
   openSheet("時程を選ぶ", function(bx){
     var g = el("div","pick");
     var b0 = el("button",null,"通常（"+DOW[parseKey(inKey).getDay()]+"曜）");
-    b0.addEventListener("click", function(){ delete rec(inKey).pat; delete rec(inKey).periods; delete rec(inKey).dis; save(); closeSheet(); renderIn(); });
+    b0.addEventListener("click", function(){ delete rec(inKey).pat; save(); closeSheet(); renderIn(); });
     g.appendChild(b0);
     S.patterns.forEach(function(p){
       var b = el("button",null,p.name);
-      b.addEventListener("click", function(){ var r=rec(inKey); r.pat=p.id; delete r.periods; delete r.dis; save(); closeSheet(); renderIn(); });
+      b.addEventListener("click", function(){ var r=rec(inKey); r.pat=p.id; delete r.periods; save(); closeSheet(); renderIn(); });
       g.appendChild(b);
     });
     bx.appendChild(g);
@@ -1315,7 +1363,7 @@ function renderSet(){
     ic.appendChild(c);
   });
 
-  renderOptions(); $("#course").value=S.course||"both"; $("#setNight").value = S.notif.night; $("#setMorn").value = S.notif.morning;
+  $("#setNight").value = S.notif.night; $("#setMorn").value = S.notif.morning;
   notifState(); describeSync();
   $$("#themePick button").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.t===S.theme?"true":"false"); });
   renderUI();
@@ -1475,19 +1523,44 @@ $("#uiReset").addEventListener("click", function(){
 });
 $("#syncPull").addEventListener("click", pullNow);
 $("#syncPush").addEventListener("click", function(){
-  if(!user){ toast("ログインしてください"); return; }
-  pushState();
+  if(!DB){ toast("いまは同期していません"); return; }
+  S.t = Date.now(); pushState(); toast("送りました");
 });
 
 /* ============ notifications ============ */
 $("#setNight").addEventListener("change", function(){ S.notif.night=this.value; save(); });
 $("#setMorn").addEventListener("change", function(){ S.notif.morning=this.value; save(); });
-var categories={items:'持ち物',periods:'時間割',changes:'時間割変更',todos:'課題・提出物',event:'行事',memo:'連絡',dis:'下校時刻'};
-function notifState(){ $('#notifS').textContent=('Notification' in window)?'通知権限：'+Notification.permission:'通知非対応';}
-function renderOptions(){let box=$('#notifOptions');box.replaceChildren();Object.entries(categories).forEach(([k,v])=>{let l=el('label','frow');l.append(el('span',null,v));let c=el('input');c.type='checkbox';c.checked=S.notif.types[k]!==false;c.onchange=()=>{S.notif.types[k]=c.checked;save()};l.append(c);box.append(l)});}
-$('#notifAsk').onclick=async()=>{if('Notification' in window)await Notification.requestPermission();notifState()};
-async function registerPush(on){try{if(!user)throw Error('先にログインしてください');if(!navigator.serviceWorker||!window.PushManager)throw Error('HTTPS / ホーム画面から開いてください');let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!on){if(sub){let r=await DB.from('push_devices').delete().eq('user_id',user.id).eq('endpoint',sub.endpoint);if(r.error)throw r.error;await sub.unsubscribe()}return toast('解除しました');}if(await Notification.requestPermission()!=='granted')throw Error('通知が拒否されています');let key=$('#vapid').value.trim();config.vapid=key;localStorage.setItem('kaeri_cloud',JSON.stringify(config));if(!sub){let raw=atob(key.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(key.length/4)*4,'='));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))});}let r=await DB.from('push_devices').upsert({user_id:user.id,endpoint:sub.endpoint,subscription:sub.toJSON()});if(r.error)throw r.error;toast('通知端末を登録しました');}catch(e){toast(e.message)}}
-$('#pushOn').onclick=()=>registerPush(true);$('#pushOff').onclick=()=>registerPush(false);
+function notifState(){
+  var p = ("Notification" in window) ? Notification.permission : "unsupported";
+  $("#notifS").textContent = {
+    granted:"許可されています（アプリを開いているあいだだけ出ます）。",
+    denied:"拒否されています。ブラウザの設定から許可し直してください。",
+    "default":"まだ許可されていません。",
+    unsupported:"このブラウザは通知に対応していません。"
+  }[p] || "";
+}
+$("#notifAsk").addEventListener("click", function(){
+  if(!("Notification" in window)){ notifState(); return; }
+  Notification.requestPermission().then(notifState);
+});
+setInterval(function(){
+  if(!("Notification" in window) || Notification.permission!=="granted") return;
+  var n = new Date(), hm = pad(n.getHours())+":"+pad(n.getMinutes()), st = keyOf(n)+" "+hm;
+  if(S.notif.last===st) return;
+  if(hm===S.notif.night){
+    var nk = keyOf(addDays(n,1)), d = dayOf(nk);
+    var td = S.todos.filter(function(t){ return !t.k && (!t.d || t.d <= nk); });
+    new Notification("明日の持ち物", {body:(d.items.join("、")||"とくになし")
+      + "\n" + d.periods.filter(Boolean).join(" / ")
+      + (td.length ? "\n未提出 " + td.length + "件：" + td.slice(0,3).map(function(t){return t.x;}).join("、") : "")});
+    S.notif.last = st; save();
+  } else if(hm===S.notif.morning){
+    var t = dayOf(keyOf(n));
+    new Notification("今日の時間割", {body:t.periods.filter(Boolean).join(" / ")+(t.dis?"\n下校 "+t.dis:"")});
+    S.notif.last = st; save();
+  }
+}, 20000);
+
 /* ============ calendar export ============ */
 $("#hCal").addEventListener("click", function(){
   var k = keyOf(addDays(new Date(), off)), d = dayOf(k), dt = parseKey(k);
@@ -1543,7 +1616,7 @@ function applyImport(txt){
     var o = JSON.parse(txt);
     var st = o && o.state ? o.state : o;
     if(!st || !st.base) throw new Error("format");
-    S = st; normalize(); if(o && o.shots) PH = o.shots;
+    S = st; if(o && o.shots) PH = o.shots;
     phDirty = true;
     S.t = Date.now(); applyTheme(); applyUI(); save(); rerender(); toast("読みこみました");
   }catch(e){ toast("読みこめませんでした。バックアップの中身か確かめてください"); }
@@ -1575,7 +1648,7 @@ $("#dPurge").addEventListener("click", function(){
 });
 $("#dWipe").addEventListener("click", function(){
   askConfirm("ぜんぶ消しますか","記入した内容・課題・設定・写真がすべて消えて、はじめの状態にもどります。同期している端末からも消えます。","消す", function(){
-    S = defaults(); normalize(); PH = {}; phDirty = true; applyTheme(); applyUI(); save(); rerender(); toast("はじめにもどしました");
+    S = defaults(); PH = {}; phDirty = true; applyTheme(); applyUI(); save(); rerender(); toast("はじめにもどしました");
   });
 });
 
@@ -1629,15 +1702,7 @@ function askConfirm(title, msg, label, cb){
 }
 
 /* ============ boot ============ */
-var school={mon:['英語2','社会','理科','音楽','技術','数学'],tue:['社会','英語1','国語','理科','体育','数学'],wed:['体育','英語2','英会話／器楽','器楽／英会話','数学','特活'],thu:['英語1','社会','美術','数学','理科','国語'],fri:['理科','英語1','社会','体育','国語','道徳']};
-function schoolApply(){S.pn=6;S.demo=false;S.school=true;for(let k in school){let per=school[k].slice();if(k==='wed'&&S.course==='S'){per[2]='英会話';per[3]='器楽'}if(k==='wed'&&S.course==='J'){per[2]='器楽';per[3]='英会話'}S.base[k]={periods:per,dis:S.base[k]?.dis||''};per.forEach(x=>{if(!S.subjects.includes(x))S.subjects.push(x)})}['sat','sun'].forEach(k=>{if(S.base[k]?.periods.every(x=>!x))S.base[k].dis=''});}
-function normalize(){let d=defaults();for(let k in d)if(S[k]==null)S[k]=d[k];S.notif.types=S.notif.types||{};if(S.demo)schoolApply();}
-$('#schoolImport').onclick=()=>{if(confirm('通常時間割を星城3Aに置き換えますか？ 日別の変更は残ります。')){schoolApply();save();rerender()}};
-$('#course').onchange=function(){S.course=this.value;let p=school.wed.slice();if(this.value==='S'){p[2]='英会話';p[3]='器楽'}if(this.value==='J'){p[2]='器楽';p[3]='英会話'}S.base.wed.periods[2]=p[2];S.base.wed.periods[3]=p[3];p.forEach(x=>{if(!S.subjects.includes(x))S.subjects.push(x)});save();rerender()};
-function addItems(names,k){let r=rec(k);r.items=r.items||[];names.forEach(n=>{if(!n)return;if(!S.items.some(x=>x.n===n))S.items.push({n,c:0});if(!r.items.includes(n))r.items.push(n)});save();renderIn()}
-$('#bulk').onclick=()=>{let k=inKey;openSheet('持ち物を一括追加',box=>{let ta=el('textarea');ta.placeholder='体操服、弁当\n数学ノート';box.append(ta);let b=el('button','btn primary','まとめて追加');b.onclick=()=>{addItems(ta.value.split(/[\n、,，]+/).map(x=>x.trim()).filter(Boolean),k);closeSheet()};box.append(b)})};
-$('#copyItems').onclick=()=>addItems(dayOf(keyOf(addDays(parseKey(inKey),-1))).items,inKey);
-readLocal();normalize();writeLocal();
+readLocal();
 applyTheme();
 applyUI();
 renderHome();
