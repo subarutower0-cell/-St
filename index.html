@@ -1673,7 +1673,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       </div>
     </details>
 <details class="acc">
-      <summary>端末どうしの同期</summary><div class="in" id="cloudSetup"><p class="lab">Supabase アカウント同期</p><input type="text" id="cloudUrl" placeholder="https://xxxxx.supabase.co"><input type="text" id="cloudKey" placeholder="公開キー sb_publishable_…"><input type="email" id="cloudEmail" placeholder="メールアドレス"><input type="password" id="cloudPass" placeholder="パスワード"><div class="acts"><button class="btn sm" id="cloudLogin">ログイン</button><button class="btn sm" id="cloudSignup">新規登録</button><button class="btn sm" id="cloudLogout">ログアウト</button></div><p class="note" id="cloudStatus" aria-live="polite">未接続</p><button class="btn sm" id="cloudSQL">SQLをコピー</button></div>
+      <summary>端末どうしの同期</summary><div class="in" id="cloudSetup"><p class="lab">Supabase アカウント同期</p><input type="text" id="cloudUrl" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://xxxxx.supabase.co"><input type="text" id="cloudKey" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="公開キー sb_publishable_…"><input type="email" id="cloudEmail" placeholder="メールアドレス"><input type="password" id="cloudPass" placeholder="パスワード"><div class="acts"><button class="btn sm" id="cloudLogin">ログイン</button><button class="btn sm" id="cloudSignup">新規登録</button><button class="btn sm" id="cloudLogout">ログアウト</button></div><p class="note" id="cloudStatus" aria-live="polite">未接続</p><button class="btn sm" id="cloudSQL">SQLをコピー</button></div>
       <div class="in">
         <p class="note" id="syncDesc" style="margin:0 0 14px"></p>
         <div class="acts">
@@ -8859,8 +8859,23 @@ function renderHy(mtDep){
 var cloud=null, cloudUser=null, cloudBusy=false, cloudPending=false, cloudRegistered=false;
 var cloudCfg={};try{cloudCfg=JSON.parse(localStorage.getItem('kaeri_cloud_config')||'{}')}catch(e){}
 function cloudStatus(t){$('#cloudStatus').textContent=t;}
-function cloudConfig(){return {url:$('#cloudUrl').value.trim().replace(/\/$/,''),key:$('#cloudKey').value.trim()};}
-function cloudClient(){var c=cloudConfig();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.url)||!c.key||c.key.startsWith('sb_secret_'))throw Error('Supabase URL・公開キーを確認してください');if(c.key.split('.').length===3){try{if(JSON.parse(atob(c.key.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='service_role')throw Error('秘密キーは使用できません')}catch(e){if(e.message==='秘密キーは使用できません')throw e;}}if(!window.supabase)throw Error('Supabaseライブラリの読み込み待ちです');if(!cloud||c.url!==cloudCfg.url||c.key!==cloudCfg.key){cloudUser=null;cloudRegistered=false;cloud=window.supabase.createClient(c.url,c.key);}cloudCfg=c;localStorage.setItem('kaeri_cloud_config',JSON.stringify(c));return cloud;}
+function cloudConfig(){
+  var url=$('#cloudUrl').value.trim().replace(/[\u200B-\u200D\uFEFF]/g,'');
+  var key=$('#cloudKey').value.replace(/[\s\u200B-\u200D\uFEFF]/g,'');
+  if(!url)throw Error('Supabase URLが未入力です');
+  if(!key)throw Error('公開キーが未入力です');
+  if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(url))url='https://'+url;
+  var u;try{u=new URL(url);}catch(e){throw Error('Supabase URLの形式が正しくありません');}
+  if(u.protocol!=='https:'||u.username||u.password||u.port||! /^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname))throw Error('Project URLを入力してください（https://プロジェクトID.supabase.co）。ダッシュボードのURLは使用できません');
+  if(key.startsWith('sb_secret_'))throw Error('秘密キーは使用できません。Publishable keyを入力してください');
+  if(!/^sb_publishable_[A-Za-z0-9_-]+$/.test(key)){
+    var role;try{var parts=key.split('.');if(parts.length!==3)throw Error();var payload=parts[1].replace(/-/g,'+').replace(/_/g,'/');role=JSON.parse(atob(payload+'='.repeat((4-payload.length%4)%4))).role;}catch(e){throw Error('公開キーの形式が正しくありません。Publishable keyまたはanon publicをコピーしてください');}
+    if(role!=='anon')throw Error('anon public以外のJWTキーは使用できません');
+  }
+  $('#cloudUrl').value=u.origin;$('#cloudKey').value=key;
+  return {url:u.origin,key:key};
+}
+function cloudClient(){var c=cloudConfig();if(!window.supabase)throw Error('Supabaseライブラリを読み込めません。インターネット接続を確認してページを再読み込みしてください');if(!cloud||c.url!==cloudCfg.url||c.key!==cloudCfg.key){cloudUser=null;cloudRegistered=false;cloud=window.supabase.createClient(c.url,c.key);}cloudCfg=c;localStorage.setItem('kaeri_cloud_config',JSON.stringify(c));return cloud;}
 function checked(r){if(r.error)throw r.error;return r.data;}
 function cloudState(){var o=JSON.parse(JSON.stringify(S));delete o.stt;delete o.push;return o;}
 async function cloudSync(){if(!cloudUser||cloudBusy)return;cloudBusy=true;try{for(var attempt=0;attempt<4;attempt++){stampChanges();var uid=cloudUser.id;var row=checked(await cloud.from('notes').select('state,rev').eq('user_id',uid).maybeSingle());if(!cloudUser||cloudUser.id!==uid)return; if(row){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!cloudPending)return;var remote=row.state; if(!S.tm||!Object.keys(S.tm).length){if(!confirm('クラウドに記録があります。クラウドの記録を読み込みますか？（キャンセルで同期停止）')){cloudUser=null;return;}var st=S.stt;S=remote;S.stt=st;S.tm=S.tm||{};S.tm.set=S.tm.set||Date.now();syncBase=snapForSync();writeLocal();rerender();}else applyIncoming(JSON.stringify(remote));}var state=cloudState();if(row&&JSON.stringify(row.state)===JSON.stringify(state)){cloudPending=false;break;}var rev=Date.now();var result=row?await cloud.from('notes').update({state:state,rev:Math.max(rev,row.rev+1)}).eq('user_id',uid).eq('rev',row.rev).select('rev'):await cloud.from('notes').insert({user_id:uid,state:state,rev:rev}).select('rev');if(result.error&&result.error.code!=='23505')throw result.error;if(result.data&&result.data.length){cloudPending=false;break;}if(attempt===3)throw Error('同期競合：再試行します');}setSync(true,'同期済み');cloudStatus('ログイン中：'+cloudUser.email+' / '+new Date().toLocaleTimeString());}catch(e){setSync(false,'同期エラー');cloudStatus(e.message||String(e));}finally{cloudBusy=false;}}
@@ -8873,7 +8888,7 @@ describeSync=function(){oldDescribe();if(cloudCfg.url)$('#syncDesc').textContent
 function replaceClick(id,fn){var e=$('#'+id),n=e.cloneNode(true);e.replaceWith(n);n.addEventListener('click',fn);}
 replaceClick('syncPull',()=>cloudUser?cloudSync():pullNow());replaceClick('syncPush',async()=>{if(!cloudUser)return pushAll();cloudPending=true;await cloudSync();try{for(var id of Object.keys(PH))await shotPut(id,PH[id]);toast('写真を送信しました');}catch(e){toast('写真の送信失敗');}});
 $('#cloudUrl').value=cloudCfg.url||'';$('#cloudKey').value=cloudCfg.key||'';
-async function authCloud(signup){try{var c=cloudClient(),email=$('#cloudEmail').value.trim(),password=$('#cloudPass').value;var r=signup?await c.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await c.auth.signInWithPassword({email,password});var d=checked(r);cloudUser=d.session?d.user:null;$('#cloudPass').value='';if(cloudUser){await cloudSync();await checkWeb();}else cloudStatus('確認メールを開いてからログインしてください');}catch(e){cloudStatus(e.message);}}
+async function authCloud(signup){try{var c=cloudClient(),email=$('#cloudEmail').value.trim(),password=$('#cloudPass').value;var r=signup?await c.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}}):await c.auth.signInWithPassword({email,password});var d=checked(r);cloudUser=d.session?d.user:null;$('#cloudPass').value='';if(cloudUser){await cloudSync();await checkWeb();}else cloudStatus('確認メールを開いてからログインしてください');}catch(e){var m=e.message||String(e);cloudStatus(/failed to fetch|networkerror|load failed/i.test(m)?'Supabaseに接続できません。Project URL・ネット接続・プロジェクトの稼働状態を確認してください':/invalid api key|invalid apikey/i.test(m)?'公開キーがProject URLのプロジェクトと一致していません':m);}}
 $('#cloudLogin').onclick=()=>authCloud(false);$('#cloudSignup').onclick=()=>authCloud(true);$('#cloudLogout').onclick=async()=>{if(cloud){await cloud.auth.signOut();cloudUser=null;cloudRegistered=false;setSync(false,'未接続');cloudStatus('ログアウトしました。端末の記録は残ります');}};
 $('#cloudSQL').onclick=async()=>{try{var r=await fetch('supabase/setup.sql');if(!r.ok)throw Error();await navigator.clipboard.writeText(await r.text());toast('SQLをコピーしました');}catch(e){toast('ZIP内の supabase/setup.sql を開いてください');}};
 var cats={items:'持ち物',periods:'時間割',changes:'時間割変更',todos:'課題・提出物',event:'行事',memo:'連絡事項',dis:'下校時刻'};
