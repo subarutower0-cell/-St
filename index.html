@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#EEF1F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#F8F9FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#05070C" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="終学活ノート">
@@ -1041,21 +1041,49 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
 .keys{display:flex; flex-wrap:wrap; gap:7px; margin-top:13px}
 .keys span{font-size:calc(12.5px * var(--fs)); color:var(--label2); border-radius:999px; padding:4px 11px;
   background:var(--glass3); box-shadow:inset 0 0 0 1px var(--sep)}
-@media(min-width:760px){.app{max-width:1120px}.nav{max-width:720px}#v-home.on .hcols,#v-set.on .hcols{gap:18px}} #cloudSetup input,#vapidKey{margin:5px 0}#cloudSetup input[type=email],#cloudSetup input[type=password]{width:100%;padding:12px;border:1px solid var(--sep);border-radius:14px;background:var(--glass3);color:var(--label)} #notifyTypes label{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--sep)} .acts{flex-wrap:wrap}</style>
-<meta name="theme-color" content="#1E2B4A">
+@media(min-width:760px){.app{max-width:1120px}.nav{max-width:720px}#v-home.on .hcols,#v-set.on .hcols{gap:18px}} #cloudSetup input,#vapidKey{margin:5px 0}#cloudSetup input[type=email],#cloudSetup input[type=password]{width:100%;padding:12px;border:1px solid var(--sep);border-radius:14px;background:var(--glass3);color:var(--label)} #notifyTypes label{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--sep)} .acts{flex-wrap:wrap}
+/* glass interface */
+:root{--r:25px;--rc:16px} body{background-image:linear-gradient(115deg,rgba(71,140,255,.08),transparent 45%,rgba(115,83,255,.09));}
+.mast{height:84px!important;mask-image:none!important;-webkit-mask-image:none!important;padding:8px 12px;margin:0 -4px;border-bottom:1px solid var(--rim2);background:var(--glass);border-radius:0 0 22px 22px;backdrop-filter:blur(24px) saturate(180%)}
+.neoBrand{display:flex;align-items:center;gap:12px}.neoLogo{width:57px;height:57px;flex:none;filter:drop-shadow(0 0 12px #67aaff80)}.neoLogo svg{width:100%;height:100%}.neoBrand h1{font-size:clamp(18px,3.2vw,29px);font-weight:850;letter-spacing:.04em;color:var(--label);line-height:1.2}.neoKicker,.neoSub{font-size:9px;letter-spacing:.13em;font-weight:750;color:var(--label2)}.neoSub{font-size:8px;margin-top:4px}.neoHero{position:relative;overflow:hidden;margin:18px 0;padding:25px;border-radius:30px;background:radial-gradient(ellipse at 90% 0%,#6556b999,transparent 55%),linear-gradient(125deg,#10213e,#152c4a 55%,#24234e);color:#f1f7ff;border:1px solid #a8d9ff66;box-shadow:0 14px 40px #112c6440,inset 0 1px 0 #ffffff55}.neoHero:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 65px,#b9ddff0b 66px 67px);}.neoHero>*{position:relative}.neoHeroTop{display:flex;justify-content:space-between;gap:10px;color:#a9eaff;font-size:11px;font-weight:700;letter-spacing:.1em}.neoHero h2{font-size:clamp(24px,4vw,40px);margin:20px 0 4px;letter-spacing:.04em}.neoHero p{color:#c8dbf2;margin:8px 0 22px}.neoQuick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.neoQuick button{display:flex;flex-direction:column;text-align:left;gap:7px;padding:15px;border:1px solid #b2dfff55;border-radius:19px;background:linear-gradient(140deg,#ffffff24,#ffffff08);color:#fff;min-width:0;box-shadow:inset 0 1px 0 #ffffff33}.neoQuick button:hover{background:#ffffff30}.neoQuick small{font-size:9px;color:#a7e9ff;letter-spacing:.08em}.neoQuick strong{font-size:clamp(13px,2vw,19px)}.neoQuick span{font-size:11px;color:#c2d8ef}.neoScience{display:inline-block;font-size:11px;font-weight:800;color:#075b60;background:#a0f6e8;border-radius:9px;padding:3px 7px;white-space:nowrap;margin-left:6px;vertical-align:middle}.sect,.acc{border:1px solid var(--rim2);box-shadow:0 8px 26px #183a7410,inset 0 1px 0 var(--rim)}.lab{letter-spacing:.05em;font-weight:800}.nav{border:1px solid var(--rim);box-shadow:0 12px 36px #16346733}.nav button[aria-current=page]{background:var(--accent-soft);border-radius:16px}.neoSTPanel{padding:22px;margin:12px 0;border-radius:24px;background:var(--glass);border:1px solid var(--rim);box-shadow:var(--shadow-hi)}.neoSTPanel h2{margin:10px 0}.neoSTPanel[hidden]{display:none}.neoSubjectList{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:12px 0}.neoSubjectList label{display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;background:var(--glass2);border:1px solid var(--sep);font-size:14px}.neoSubjectList input{width:auto;flex:none}.neoItemGroup{width:100%;font-size:11px;font-weight:800;color:var(--label2);margin:12px 0 2px;letter-spacing:.08em}.neoItemGroup[hidden],#inItems button[hidden]{display:none!important}@media(max-width:540px){.mast{height:72px!important}.neoLogo{width:44px;height:44px}.neoKicker{font-size:8px}.neoSub{display:none}.neoHero{padding:18px}.neoQuick{grid-template-columns:1fr}.neoQuick button{display:grid;grid-template-columns:1fr auto;gap:4px 8px}.neoQuick small{grid-column:1/-1}.neoQuick span{align-self:center}.sync{max-width:29%}}@media print{.neoHero,.neoSTPanel{display:none!important}}
+</style>
+<meta name="theme-color" content="#F8F9FB">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="終学活">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
-</head>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>.nxHud,.nxTools{margin:12px 0;padding:18px;border:1px solid #6ab7ff66;border-radius:24px;background:linear-gradient(125deg,#142b4cdd,#183b50bb);color:#e7faff;box-shadow:0 12px 36px #0003;backdrop-filter:blur(20px)}.nxholo{background:linear-gradient(125deg,#152c52,#23546a,#392c65)}.nxhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.nxhead h2{font-size:20px;margin:8px 0}.nxhead small,#nxStatus{letter-spacing:1px;font-size:11px;color:#9deaff}#nxRing{width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#142b4c 57%,transparent 59%),conic-gradient(#5cf0e2 var(--p),#ffffff22 0);font-weight:bold}.nxIsland{position:sticky;top:0;z-index:5;margin:8px auto;padding:9px 18px;border-radius:40px;background:#101827;color:#aef5ff;text-align:center;width:fit-content}.nxTools{background:transparent;color:inherit}.nxTools button,#nxActions button{margin:4px}.nxline{display:block;margin:9px 0;overflow-wrap:anywhere}.nxline input{margin-right:10px}.nxout{white-space:pre-wrap;overflow-wrap:anywhere}#nxUrgent{color:#ffb9a5;font-weight:bold}#nxHud[hidden],#nxRing[hidden],#nxIsland[hidden],#nxStatus[hidden]{display:none!important}@keyframes nxboot{from{opacity:0;filter:brightness(2);transform:scale(.98)}to{opacity:1;filter:none;transform:none}}.nxboot{animation:nxboot .7s ease-out}@media(prefers-reduced-motion:reduce){.nxboot{animation:none}}</style>
+<style id="refined-design">
+:root{--r:19px;--rc:12px;--tint1l:#aabbd1;--tint2l:#c4c9d5;--tint3l:#b7ccc8;--tint4l:#ded8cc;--tint1d:#263a50;--tint2d:#343945;--tint3d:#243d3b;--tint4d:#34312e}
+body{background-image:none;letter-spacing:-.015em}.aurora span{animation:none!important;opacity:.19!important}.aurora span:nth-child(4){opacity:.08!important}
+.mast{background:var(--glass2);border-radius:0 0 16px 16px;border-bottom:1px solid var(--sep);backdrop-filter:blur(22px) saturate(120%)}
+.neoLogo{filter:none;width:54px;height:54px}.neoBrand h1{font-weight:700;letter-spacing:-.035em}.neoKicker,.neoSub{letter-spacing:.035em;font-weight:500;font-size:10px}.neoSub{margin-top:2px}
+.neoHero{background:var(--glass2);color:var(--label);border:1px solid var(--rim);border-radius:20px;box-shadow:var(--shadow);padding:24px;margin:14px 0}.neoHero:before{display:none}.neoHeroTop{color:var(--label2);font-size:12px;letter-spacing:0;font-weight:500}.neoHero h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;font-weight:700;margin:12px 0 4px}.neoHero p{color:var(--label2);margin:5px 0 18px}.neoQuick button{background:var(--glass3);border:1px solid var(--sep);border-radius:13px;color:var(--label);box-shadow:none;padding:14px;gap:4px}.neoQuick button:hover{background:var(--accent-soft)}.neoQuick small,.neoQuick span{color:var(--label2);letter-spacing:0;font-size:11px}.neoQuick strong{font-weight:650;font-size:15px}.neoScience{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent);font-weight:600;border-radius:6px}.sect,.acc,.nav{box-shadow:var(--shadow);border:1px solid var(--sep)}.lab{letter-spacing:0;font-weight:650}
+.nxHud,.nxTools{background:var(--glass2);color:var(--label);border:1px solid var(--rim);border-radius:19px;box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(120%);padding:18px}.nxholo{background:linear-gradient(125deg,var(--glass2),var(--glass3))}.nxhead small,#nxStatus{color:var(--label2);letter-spacing:0;font-size:12px}.nxhead h2{font-size:23px;font-weight:650;letter-spacing:-.03em}.nxHud p{font-size:14px;margin:8px 0;color:var(--label2)}.nxHud p:empty{display:none}#nxUrgent{color:var(--red);font-weight:650}#nxRing{background:radial-gradient(circle,var(--bg) 57%,transparent 59%),conic-gradient(var(--accent) var(--p),var(--sep) 0);font-size:15px;color:var(--label);font-weight:650}.nxIsland{background:var(--glass2);color:var(--label);border:1px solid var(--sep);box-shadow:var(--shadow);backdrop-filter:blur(20px);font-size:13px;max-width:100%}.nxTools>button{font-weight:600}#nxActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-top:12px}#nxActions button{margin:0;min-height:42px;text-align:left;background:var(--glass3);border:1px solid var(--sep);box-shadow:none;border-radius:10px;padding:9px 12px;font-size:13px;color:var(--label)}#nxActions button:hover{background:var(--accent-soft)}.nxboot{animation:nxRefinedBoot .35s ease-out}@keyframes nxRefinedBoot{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:540px){.neoLogo{width:44px;height:44px}.neoHero{padding:16px}.nxHud,.nxTools{padding:14px}#nxActions{grid-template-columns:repeat(2,minmax(0,1fr))}.neoQuick button{padding:12px}}@media(prefers-reduced-motion:reduce){.nxboot{animation:none!important}.nxHud{transform:none!important}}
+</style><style id="white-edition">
+:root{--accent-l:#526b88;--tint1l:#e4e9ef;--tint2l:#f0f2f5;--tint3l:#dce4eb;--tint4l:#ffffff}
+:root[data-theme="light"]{--bg:#f8f9fb;--gr:255,255,255;--label:#253244;--label2:#526174;--label3:#687587;--rim:#fff;--sep:#dce2e9;--shadow:0 2px 4px #25324408,0 8px 24px #2532440b}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f8f9fb;--label:#253244;--label2:#526174;--label3:#687587;--sep:#dce2e9;--shadow:0 2px 4px #25324408,0 8px 24px #2532440b}}
+.neoHeroTop span:first-child{font-family:var(--disp);font-weight:700;letter-spacing:.12em;font-size:12px}.neoLogo{width:60px;height:60px}.neoHero,.nxHud,.nxTools{border-color:var(--sep);box-shadow:var(--shadow)}.neoQuick button,#nxActions button{background:var(--glass2)}.mast{backdrop-filter:blur(28px) saturate(125%)}
+@media(max-width:540px){.neoLogo{width:48px;height:48px}}
+</style>
+<style id="layout-optimized">
+.app{width:100%;box-sizing:border-box}.mast{gap:10px}.neoBrand>div:last-child{min-width:0}.neoBrand h1{font-size:clamp(17px,2.5vw,26px)}.neoLogo{flex-shrink:0}.nxOverview{display:grid;gap:12px;margin:12px 0 18px;align-items:stretch}.nxOverview>.neoHero,.nxOverview>.nxHud{margin:0;min-width:0}.neoHeroTop{align-items:center;flex-wrap:wrap}.neoHero h2{margin:10px 0 4px}.neoHero p{margin-bottom:14px}.neoQuick{gap:8px}.neoQuick button{min-height:76px;overflow-wrap:anywhere}.neoQuick strong{line-height:1.4}.nxHud{display:flex;flex-direction:column;justify-content:center}.nxhead>div:first-child{min-width:0}.nxhead h2{overflow-wrap:anywhere}.nxIsland{position:relative;top:auto;margin:10px auto 0;max-width:100%;overflow-wrap:anywhere}.nxToolsTitle{font-size:19px;margin:0 0 10px;font-weight:650}.nxTools{margin:20px 0 12px}#nxActions{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}#nxActions button{min-height:46px;overflow-wrap:anywhere}.nxline{display:flex;align-items:center;gap:8px;min-height:36px}.nxline input{flex:none;margin:0}.hcols.split>.hcol{min-width:0}.nav button{min-width:0;min-height:44px}.sheet{overscroll-behavior:contain}.neoSubjectList{grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+@media(min-width:681px){.app{max-width:1120px;padding-inline:24px}.nxOverview{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.nxOverview:has(>.nxHud[hidden]){grid-template-columns:1fr}.neoQuick{grid-template-columns:repeat(3,minmax(0,1fr))}.neoQuick button{padding:10px}.neoQuick strong{font-size:14px}.nxHud{padding:16px}.nxhead h2{font-size:20px}#nxRing{width:58px;height:58px}.nxTools{padding:20px}}
+@media(min-width:1000px){body{padding-left:224px}.nav{width:188px;max-width:none;left:18px;top:calc(20px + env(safe-area-inset-top));bottom:auto;transform:none;max-height:calc(100dvh - 40px);overflow:auto}.app{max-width:1320px;padding-inline:28px}.nxOverview{gap:18px}.neoHero{padding:24px}.neoQuick button{padding:14px}}
+@media(max-width:680px){.app{padding-inline:12px}.nxOverview{gap:10px}.neoHero{padding:16px}.neoQuick{grid-template-columns:repeat(3,minmax(0,1fr))}.neoQuick button{display:flex;flex-direction:column;align-items:flex-start;padding:10px 8px;min-height:82px}.neoQuick strong{font-size:13px}.neoQuick span{align-self:auto;font-size:10px}.neoQuick small{font-size:10px}.nxHud{padding:14px}.nav{width:calc(100% - 16px);padding:6px 3px}.nav button{font-size:10px}.sync{max-width:26%}}
+@media(max-width:360px){.neoQuick{grid-template-columns:1fr}.neoQuick button{min-height:44px}.neoLogo{width:40px;height:40px}.sync{max-width:22%}}
+@media print{.nxOverview,.nxTools,.nxIsland{display:none!important}}
+</style></head>
 <body>
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
 <div class="app">
   <header class="mast">
-    <div class="brand"><h1>終学活ノート</h1></div>
+    <div class="brand neoBrand"><div class="neoLogo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="neoG" x2="1" y2="1"><stop stop-color="#dce7f3"/><stop offset="1" stop-color="#a7b9ce"/></linearGradient></defs><path d="M32 3 58 18v28L32 61 6 46V18Z" fill="#263b53" stroke="url(#neoG)" stroke-width="2"/><path d="M17 19h14l5 5h12v24H17Z" fill="none" stroke="url(#neoG)" stroke-width="3" stroke-linejoin="round"/><path d="m23 35 6 6 13-13" fill="none" stroke="#f4f7fb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="neoKicker">星城中学校 / 3年A組</div><h1>終学活ノート</h1><div class="neoSub">NEXUS</div></div></div>
     <span class="sync" id="sync"><i></i><span id="syncT">この端末のみ</span></span>
     <button class="fsb" id="fsBtn" type="button" title="全画面" aria-label="全画面にする" style="display:none">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-in" d="M9 3.6H5.4A1.8 1.8 0 0 0 3.6 5.4V9M15 3.6h3.6A1.8 1.8 0 0 1 20.4 5.4V9M9 20.4H5.4A1.8 1.8 0 0 1 3.6 18.6V15M15 20.4h3.6a1.8 1.8 0 0 0 1.8-1.8V15"/><path class="fs-out" d="M3.6 8.4h3.6A1.2 1.2 0 0 0 8.4 7.2V3.6M20.4 8.4h-3.6a1.2 1.2 0 0 1-1.2-1.2V3.6M3.6 15.6h3.6a1.2 1.2 0 0 1 1.2 1.2v3.6M20.4 15.6h-3.6a1.2 1.2 0 0 0-1.2 1.2v3.6" style="display:none"/></svg>
@@ -1063,8 +1091,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
   </header>
 
   <!-- ===== 今日・明日 ===== -->
-  <section class="view on" id="v-home">
-    <div class="segs" id="segs">
+  <section class="view on" id="v-home"><div id="nxIsland" class="nxIsland"></div><div class="nxOverview"><div class="neoHero"><div class="neoHeroTop"><span>COMMAND CENTER</span><span id="neoClock"></span></div><h2>今日の準備</h2><p>星城中学校 3年A組 <span class="neoScience">⚗ 理科係</span></p><div class="neoQuick"><button id="neoST"><small>朝のST</small><strong>朝の出席確認</strong><span id="neoSTState">今日の出欠を開く →</span></button><button id="neoPack"><small>登校準備</small><strong>持ち物チェック</strong><span id="neoPackState">今日の準備 →</span></button><button id="neoDuty"><small>当番</small><strong>旗当番・日直</strong><span>当番表を開く →</span></button></div></div><div id="nxHud" class="nxHud"><div class="nxhead"><div><small>今日の授業</small><h2 id="nxLive"></h2></div><div id="nxRing"></div></div><div id="nxStatus"></div><p id="nxDutyText"></p><p id="nxUrgent"></p><p id="nxWeather"></p></div></div><div class="segs" id="segs">
       <button data-off="0" aria-pressed="false">今日</button>
       <button data-off="1" aria-pressed="true">明日</button>
       <button data-off="2" aria-pressed="false">あさって</button>
@@ -1232,7 +1259,8 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
       <button class="btn" style="flex:1" id="hRec">授業を録音する</button>
       <button class="btn" style="flex:1" id="hCal">カレンダーへ送る</button>
     </div>
-  </section>
+  <div class="nxTools"><h2 class="nxToolsTitle">機能一覧</h2><button class="btn" id="nxSettings">機能設定</button><button class="btn" id="nxCommand">機能を検索</button><div id="nxActions"></div></div>
+</section>
 
   <!-- ===== 記録 ===== -->
   <section class="view" id="v-in">
@@ -1283,7 +1311,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
     <div class="sect">
       <p class="lab">持ち物</p>
       <div id="inSug" style="display:none; margin:-2px 0 12px"></div>
-      <div class="chips" id="inItems"></div><div class="acts" style="margin-top:12px"><button class="btn sm" id="bulkItems">＋ 一括追加</button><button class="btn sm" id="copyItems">前日の持ち物を追加</button></div>
+      <input id="neoItemSearch" type="search" placeholder="持ち物を検索（例：理科、ノート）" aria-label="持ち物を検索" style="margin-bottom:12px"><div class="chips" id="inItems"></div><div class="acts" style="margin-top:12px"><button class="btn sm" id="bulkItems">＋ 一括追加</button><button class="btn sm" id="copyItems">前日の持ち物を追加</button></div>
       <p class="note" style="margin-top:10px">ここにないものは「その他を追加」から入れられます。入れたものは次から候補に並びます。</p>
     </div>
 
@@ -1859,7 +1887,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
     </div>
 
     <!-- 出欠 -->
-    <div id="pgAtt">
+    <div id="pgAtt"><div class="neoSTPanel" id="neoSTPanel" hidden><div class="neoKicker">MORNING ST / ATTENDANCE</div><h2>朝のST 出席確認</h2><p id="neoSTInfo"></p><button class="btn primary" id="neoSTFinish">出席確認を完了する</button></div>
       <div class="sect">
         <p class="lab">この日<span class="r muted" id="pgDay"></span></p>
         <input type="date" id="pgDate">
@@ -1908,7 +1936,7 @@ canvas.wave{display:block; width:100%; height:44px; margin-top:6px}
         <input type="date" id="dutyStart">
         <p class="lab" style="margin-top:22px">当番の種類</p>
         <ul class="rost" id="dutyList"></ul>
-        <button class="btn sm" id="dutyAdd" style="margin-top:14px">種類を足す</button>
+        <button class="btn sm" id="dutyAdd" hidden style="display:none">種類を足す</button>
       </div>
     </div>
 
@@ -2031,7 +2059,7 @@ function defaults(){
     amWk: AMWK_DEF(), subItems: SUBITEM_DEF(), tpl: TPL_STD(), show: SHOW_DEF(),
     grade: 3, study: {}, cls: CLS_DEF(),
     todos:[], ui:{ga:56, blur:26, aurora:100, tint:"aurora", accent:"blue", fs:100},
-    days:{}, notif:{night:"21:00", morning:"07:00", last:""}, theme:"auto"
+    days:{}, notif:{night:"21:00", morning:"07:00", last:""}, theme:"light"
   };
   var demo = {
     mon:["国語","数学","理科","保健体育","社会","音楽"],
@@ -3477,13 +3505,14 @@ function openRate(){ seatOpen("rate"); }
 function DUTY_DEF(){
   return { start: "", items: [
     {id:"d1", n:"日直",     per:1, mode:"day"},
-    {id:"d2", n:"給食当番", per:4, mode:"week"},
-    {id:"d3", n:"掃除当番", per:6, mode:"week"}
+    {id:"flag", n:"旗当番", per:1, mode:"day"}
   ]};
 }
 function duty(){
   if(!S.duty) S.duty = DUTY_DEF();
   if(!S.duty.items) S.duty.items = DUTY_DEF().items;
+  if(S.duty.items.some(x=>x.n!=="日直"&&x.n!=="旗当番")){S.duty.archived=(S.duty.archived||[]).concat(S.duty.items.filter(x=>x.n!=="日直"&&x.n!=="旗当番"));S.duty.items=S.duty.items.filter(x=>x.n==="日直"||x.n==="旗当番");}
+  DUTY_DEF().items.forEach(x=>{if(!S.duty.items.some(y=>y.n===x.n))S.duty.items.push(x);});
   if(!S.duty.start) S.duty.start = keyOf(mondayOf(new Date()));
   return S.duty;
 }
@@ -3873,13 +3902,13 @@ function renderPgAtt(k, dt){
   var bt2 = $("#pgBtns"); bt2.innerHTML = "";
   var allIn = el("button","btn sm","全員出席にする"); allIn.type = "button";
   allIn.addEventListener("click", function(){
-    var r = rec(k); r.att = {}; r.attOn = 1; save(); renderSeatPg(); renderHome();
+    var r = rec(k); r.att = {}; r.attOn = 1; delete r.neoSTDone; save(); renderSeatPg(); renderHome();
   });
   bt2.appendChild(allIn);
   if(attTook(k)){
     var clr = el("button","btn sm bare","この日の出欠を消す"); clr.type = "button";
     clr.addEventListener("click", function(){
-      var r = rec(k); delete r.att; delete r.attOn; save(); renderSeatPg(); renderHome();
+      var r = rec(k); delete r.att; delete r.attOn; delete r.neoSTDone; save(); renderSeatPg(); renderHome();
     });
     bt2.appendChild(clr);
   }
@@ -3908,7 +3937,7 @@ function renderPgDuty(k, dt){
   if(!cls().roster.length){
     now.appendChild(el("p","note","「名簿と席」で名簿を入れると使えるようになります。"));
   }else if(!it.length){
-    now.appendChild(el("p","note","下の「種類を足す」で、日直や掃除当番を作ってください。"));
+    now.appendChild(el("p","note","日直と旗当番の設定を確認してください。"));
   }else{
     it.forEach(function(x){
       var list = dutyOn(x, k), p = el("p","dutyrow"), ov = dutyOv(x, k);
@@ -3974,7 +4003,7 @@ function renderPgDuty(k, dt){
         save(); renderSeatPg(); renderHome();
       });
     });
-    li.appendChild(up); li.appendChild(ed); li.appendChild(rm);
+    li.appendChild(up); li.appendChild(ed);
     dl.appendChild(li);
   });
 }
@@ -4058,7 +4087,7 @@ function dutyEdit(x){
     }
 
     var nm = document.createElement("input"); nm.type = "text";
-    nm.placeholder = "日直、掃除当番 など"; nm.value = x ? x.n : "";
+    nm.placeholder = "日直、旗当番"; nm.value = x ? x.n : ""; nm.readOnly = true;
     bx.appendChild(el("p","lab","名前")); bx.appendChild(nm);
 
     bx.appendChild(el("p","lab","何人ずつ"));
@@ -8878,7 +8907,7 @@ function cloudConfig(){
 function cloudClient(){var c=cloudConfig();if(!window.supabase)throw Error('Supabaseライブラリを読み込めません。インターネット接続を確認してページを再読み込みしてください');if(!cloud||c.url!==cloudCfg.url||c.key!==cloudCfg.key){cloudUser=null;cloudRegistered=false;cloud=window.supabase.createClient(c.url,c.key);}cloudCfg=c;localStorage.setItem('kaeri_cloud_config',JSON.stringify(c));return cloud;}
 function checked(r){if(r.error)throw r.error;return r.data;}
 function cloudState(){var o=JSON.parse(JSON.stringify(S));delete o.stt;delete o.push;return o;}
-async function cloudSync(){if(!cloudUser||cloudBusy)return;cloudBusy=true;try{for(var attempt=0;attempt<4;attempt++){stampChanges();var uid=cloudUser.id;var row=checked(await cloud.from('notes').select('state,rev').eq('user_id',uid).maybeSingle());if(!cloudUser||cloudUser.id!==uid)return; if(row){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!cloudPending)return;var remote=row.state; if(!S.tm||!Object.keys(S.tm).length){if(!confirm('クラウドに記録があります。クラウドの記録を読み込みますか？（キャンセルで同期停止）')){cloudUser=null;return;}var st=S.stt;S=remote;S.stt=st;S.tm=S.tm||{};S.tm.set=S.tm.set||Date.now();syncBase=snapForSync();writeLocal();rerender();}else applyIncoming(JSON.stringify(remote));}var state=cloudState();if(row&&JSON.stringify(row.state)===JSON.stringify(state)){cloudPending=false;break;}var rev=Date.now();var result=row?await cloud.from('notes').update({state:state,rev:Math.max(rev,row.rev+1)}).eq('user_id',uid).eq('rev',row.rev).select('rev'):await cloud.from('notes').insert({user_id:uid,state:state,rev:rev}).select('rev');if(result.error&&result.error.code!=='23505')throw result.error;if(result.data&&result.data.length){cloudPending=false;break;}if(attempt===3)throw Error('同期競合：再試行します');}setSync(true,'同期済み');cloudStatus('ログイン中：'+cloudUser.email+' / '+new Date().toLocaleTimeString());}catch(e){setSync(false,'同期エラー');cloudStatus(e.message||String(e));}finally{cloudBusy=false;}}
+async function cloudSync(){if(!cloudUser||cloudBusy)return;cloudBusy=true;try{for(var attempt=0;attempt<4;attempt++){stampChanges();var uid=cloudUser.id;var row=checked(await cloud.from('notes').select('state,rev').eq('user_id',uid).maybeSingle());if(!cloudUser||cloudUser.id!==uid)return; if(row){var a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!cloudPending)return;var remote=row.state; if(!S.tm||!Object.keys(S.tm).length){if(!confirm('クラウドに記録があります。クラウドの記録を読み込みますか？（キャンセルで同期停止）')){cloudUser=null;return;}var st=S.stt;S=remote;S.stt=st;neoMigrate();S.tm=S.tm||{};S.tm.set=S.tm.set||Date.now();syncBase=snapForSync();writeLocal();rerender();}else applyIncoming(JSON.stringify(remote));}var state=cloudState();if(row&&JSON.stringify(row.state)===JSON.stringify(state)){cloudPending=false;break;}var rev=Date.now();var result=row?await cloud.from('notes').update({state:state,rev:Math.max(rev,row.rev+1)}).eq('user_id',uid).eq('rev',row.rev).select('rev'):await cloud.from('notes').insert({user_id:uid,state:state,rev:rev}).select('rev');if(result.error&&result.error.code!=='23505')throw result.error;if(result.data&&result.data.length){cloudPending=false;break;}if(attempt===3)throw Error('同期競合：再試行します');}setSync(true,'同期済み');cloudStatus('ログイン中：'+cloudUser.email+' / '+new Date().toLocaleTimeString());}catch(e){setSync(false,'同期エラー');cloudStatus(e.message||String(e));}finally{cloudBusy=false;}}
 var oldPushState=pushState,oldShotGet=shotGet,oldShotPut=shotPut,oldSyncOn=syncOn,oldDescribe=describeSync;
 pushState=function(){if(cloudUser){cloudPending=true;cloudSync();}else if(!cloudCfg.url){}};
 shotGet=function(id){if(!cloudUser)return oldShotGet(id);return cloud.from('kaeri_photos').select('data').eq('user_id',cloudUser.id).eq('id',id).maybeSingle().then(r=>{var d=checked(r);return d?d.data:'';});};
@@ -8907,8 +8936,58 @@ $('#bulkItems').onclick=()=>openSheet('持ち物を一括追加',bx=>{var t=el('
 var oldInit=initSync;initSync=function(){syncBase=snapForSync();if(!cloudCfg.url){setSync(false,"この端末のみ");return;}loadSb(function(){try{var c=cloudClient();c.auth.getSession().then(r=>{cloudUser=r.data.session?.user||null;if(cloudUser){cloudSync();checkWeb();}});}catch(e){cloudStatus(e.message);}});};
 setInterval(()=>{if(!document.hidden)cloudSync();},15000);window.addEventListener('online',cloudSync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)cloudSync();});
 
+
+/* NEXUS school workflow */
+var neoCatalog={"毎日の基本":["筆箱","シャープペン","消しゴム","赤ペン","蛍光ペン","連絡帳","生徒手帳","タブレット","充電器","イヤホン","水筒","弁当","ハンカチ","ティッシュ","マスク","折りたたみ傘","上履き"],"教科書・ノート":["国語教科書","国語ノート","国語ワーク","数学教科書","数学ノート","数学ワーク","英語教科書","英語ノート","英語ワーク","理科教科書","理科ノート","理科ワーク","社会教科書","社会ノート","社会ワーク","地図帳","資料集","漢字練習帳","英単語帳","授業プリント"],"実技・実験":["体操服","体育館シューズ","ジャージ","タオル","水着","水泳帽","ゴーグル","絵の具セット","スケッチブック","色鉛筆","彫刻刀","習字道具","リコーダー","音楽教科書","楽譜","技術教科書","技術ノート","家庭科教科書","エプロン","三角巾","裁縫セット","定規","三角定規","コンパス","分度器","実験プリント","実験用具（指示時）","保護眼鏡（指示時）","理科係の連絡メモ"],"提出・行事":["課題プリント","提出用ファイル","GKテスト対策教材","テスト直し","保護者確認書","集金袋","行事しおり","雑巾","図書返却本","予備の筆記用具"]};
+var neoSubMap={国語:["国語教科書","国語ノート","国語ワーク","漢字練習帳"],数学:["数学教科書","数学ノート","数学ワーク","定規","コンパス","分度器"],英語:["英語教科書","英語ノート","英語ワーク","英単語帳"],理科:["理科教科書","理科ノート","理科ワーク","実験プリント","実験用具（指示時）","保護眼鏡（指示時）","理科係の連絡メモ"],社会:["社会教科書","社会ノート","社会ワーク","地図帳","資料集"],保健体育:["体操服","体育館シューズ","ジャージ","タオル","水筒","水着","水泳帽","ゴーグル"],音楽:["音楽教科書","リコーダー","楽譜"],美術:["絵の具セット","スケッチブック","色鉛筆","彫刻刀"],技術:["技術教科書","技術ノート","定規"],家庭:["家庭科教科書","エプロン","三角巾","裁縫セット"],書写:["習字道具"],道徳:["授業プリント"],特活:["連絡帳","授業プリント"],英会話:["英語ノート","英語教科書"],器楽:["楽譜","リコーダー"]};
+function neoBase(s){return s==='体育'?'保健体育':/^英語[１２12]$/.test(s)?'英語':s;}
+function neoOptions(s){var m=subItems();return [...new Set([...(m[s]||[]),...(m[neoBase(s)]||[]),...s.split(/[／/]/).flatMap(x=>m[neoBase(x)]||[])])];}
+function neoMigrate(){if(!S.neoCatalogV){Object.values(neoCatalog).flat().forEach(n=>{if(!S.items.some(x=>x.n===n))S.items.push({n,c:0});});var m=subItems();Object.keys(neoSubMap).forEach(k=>{m[k]=[...new Set([...(m[k]||[]),...neoSubMap[k]])];});S.neoCatalogV=1;}['英語1','英語2','体育','英会話／器楽','器楽／英会話','特活'].forEach(n=>{if(!S.subjects.includes(n))S.subjects.push(n);});duty();}
+var neoOldSetPer=setPer;setPer=function(x,v){neoOldSetPer(x,v);if(!v)return;var opts=neoOptions(v);openSheet(v+'｜持ち物確認',bx=>{bx.appendChild(el('p','note','今回必要なものだけ選択してください。既に登録した持ち物はそのまま残ります。'));if(v==='理科')bx.appendChild(el('p','neoScience','⚗ 理科係：先生からの指示・実験準備を確認'));var g=el('div','neoSubjectList'), picked=[];opts.forEach(n=>{var l=el('label'),c=el('input');c.type='checkbox';c.checked=dayOf(inKey).items.includes(n);c.disabled=c.checked;l.appendChild(c);l.appendChild(document.createTextNode(n));g.appendChild(l);picked.push([n,c]);});bx.appendChild(g);var custom=el('input');custom.placeholder='今回だけ必要なもの（任意）';bx.appendChild(custom);var b=el('button','btn primary','確認して追加');b.style.marginTop='12px';b.onclick=()=>{addItems(picked.filter(x=>x[1].checked&&!x[1].disabled).map(x=>x[0]).concat(custom.value.split(/[、,\n]/)));closeSheet();};bx.appendChild(b);var skip=el('button','btn bare','追加せず閉じる');skip.onclick=closeSheet;bx.appendChild(skip);});};
+sugItems=function(k){return [...new Set(dayOf(k).periods.filter(Boolean).flatMap(neoOptions))];};
+function neoMark(root){if(!root)return;root.querySelectorAll('.ps').forEach(x=>{if(x.firstChild&&/(^|\s)理科($|\s)/.test(x.firstChild.textContent.trim())&&!x.querySelector('.neoScience'))x.appendChild(el('span','neoScience','⚗ 理科係'));});}
+function neoFilter(){var q=$('#neoItemSearch').value.trim().toLowerCase();$('#inItems').querySelectorAll('button').forEach(b=>{b.hidden=!!q&&!b.classList.contains('add')&&!b.textContent.toLowerCase().includes(q);});$('#inItems').querySelectorAll('.neoItemGroup').forEach(h=>{var n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('neoItemGroup')){if(!n.hidden)any=true;n=n.nextElementSibling;}h.hidden=!any;});}
+$('#neoItemSearch').addEventListener('input',neoFilter);
+var neoRenderIn=renderIn;renderIn=function(){neoMigrate();neoRenderIn();neoMark($('#inTT'));var box=$('#inItems'),buttons=Array.from(box.querySelectorAll('button')), used=new Set();Object.entries(neoCatalog).forEach(([title,items])=>{var group=buttons.filter(b=>items.includes(b.textContent)&&!used.has(b));if(group.length){box.appendChild(el('div','neoItemGroup',title));group.forEach(b=>{used.add(b);box.appendChild(b);});}});var rest=buttons.filter(b=>!used.has(b));if(rest.length){box.appendChild(el('div','neoItemGroup','その他・自分の持ち物'));rest.forEach(b=>box.appendChild(b));}neoFilter();};
+var neoMorning=false;function neoHomeStatus(){var k=todayK(),d=dayOf(k),ck=(S.chk||{})[k]||{},n=d.items.filter(x=>ck[x]).length;$('#neoClock').textContent=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});$('#neoSTState').textContent=(S.days[k]||{}).neoSTDone?'本日の確認完了 ✓':attTook(k)?'出欠記録あり・確認へ →':'本日の確認へ →';$('#neoPackState').textContent=n+' / '+d.items.length+' 個 準備済み →';}
+var neoRenderHome=renderHome;renderHome=function(){neoMigrate();neoRenderHome();neoMark($('#hTT'));neoHomeStatus();};
+$('#neoST').onclick=()=>{neoMorning=true;seatOpen('att',todayK());};$('#neoDuty').onclick=()=>{neoMorning=false;seatOpen('duty',todayK());};$('#neoPack').onclick=()=>{off=0;go('home');$('#hItems').scrollIntoView({behavior:'smooth',block:'center'});};$('#hItems').addEventListener('click',()=>setTimeout(neoHomeStatus,0));
+var neoSeatOpen=seatOpen;seatOpen=function(t,k){if(t!=='att'||k!==todayK())neoMorning=false;neoSeatOpen(t,k);};
+var neoRenderPg=renderSeatPg;renderSeatPg=function(){neoRenderPg();var show=neoMorning&&pgTab==='att'&&pgK()===todayK();$('#neoSTPanel').hidden=!show;if(show){var t=attDay(pgK());$('#neoSTInfo').textContent=cls().roster.length?'名簿 '+cls().roster.length+' 人 ｜ 欠席 '+t.abs.length+' ｜ 遅刻 '+t.late.length+' ｜ '+((S.days[pgK()]||{}).neoSTDone?'確認完了':'未完了'):'名簿と席タブで名簿を登録してください。';$('#neoSTFinish').disabled=!cls().roster.length;}};
+$('#neoSTFinish').onclick=()=>{if(!cls().roster.length)return;askConfirm('朝のSTを完了','欠席・遅刻などの入力を確認しましたか？ 未変更の生徒は出席として記録します。','完了',()=>{var r=rec(pgK());r.att=r.att||{};r.attOn=1;r.neoSTDone=Date.now();save();renderSeatPg();renderHome();toast('朝のST 出席確認完了');});};
+var neoAttSet=attSet;attSet=function(k,no,v){neoAttSet(k,no,v);delete rec(k).neoSTDone;};
+var neoMerge=mergeState;mergeState=function(o){var changed=neoMerge(o);var before=JSON.stringify(S);neoMigrate();return changed||before!==JSON.stringify(S);};
+setInterval(()=>{if(view==='home')neoHomeStatus();},30000);
+
+/* NEXUS X extensions */
+const nxNames={hud:'HUD',island:'Dynamic Island',boot:'起動演出',tilt:'Glass 3D',holo:'ホログラム',ring:'進捗リング',sound:'効果音',status:'システム状態',duty:'当番カウントダウン',dutyPush:'当番前日通知',forgot:'忘れ物履歴',urgent:'緊急連絡',timeline:'タイムライン',changes:'時間割変更',palette:'コマンド検索',assistant:'AI終学活',print:'AIプリント',smart:'通知最適化',quiz:'AIテスト',gk:'GK分析',priority:'課題優先度',plan:'学習計画',weather:'天気連携',train:'通学支援',predict:'忘れ物予測',science:'理科係',brief:'朝の読み上げ',finish:'終学活モード',diag:'同期診断'};
+function nx(){return S.nexusX||(S.nexusX={flags:{},forgot:[],urgent:[],scores:[],science:{},plans:[]});}
+function nxOn(k){return nx().flags[k]!==false && (k!=='sound'&&k!=='tilt'||nx().flags[k]===true);}
+function nxInit(){let x=nx();if(!x.anchor){duty().items.forEach(t=>{Object.assign(t,{start:'2026-12-15',first:t.n==='日直'?23:7,per:1,ev:1,mode:'day',dows:[1,2,3,4,5],members:[]});});x.anchor=true;} }
+function nxButton(box,label,fn){let b=el('button','btn sm',label);b.type='button';b.onclick=fn;box.appendChild(b);return b;}
+function nxLine(box,t){box.appendChild(el('p','nxline',t));}
+function nxInput(box,ph,type='text'){let i=el('input');i.type=type;i.placeholder=ph;box.appendChild(i);return i;}
+function nxPanel(title,fn){openSheet(''+title,fn);}
+function nxDuty(){let k=todayK(),out=[];for(let t of duty().items){for(let i=0;i<100;i++){let d=keyOf(addDays(parseKey(k),i));if(dutyTurn(t,d).some(p=>p.no===notifMe())){out.push(t.n+'：'+(i===0?'今日':i+'日後')+' ('+d+')');break;}}}return out.join(' ｜ ')||'設定で自分の番号を確認';}
+function nxSchedule(k){let d=dayOf(k);return bellFor(k).map(b=>({...b,label:b.p!=null?(d.periods[+b.p]||b.l):b.l}));}
+function nxLive(){let k=todayK(),a=nxSchedule(k),now=new Date(),m=now.getHours()*60+now.getMinutes()+now.getSeconds()/60,cur=a.find(b=>hm(b.s)<=m&&m<hm(b.e)),next=a.find(b=>hm(b.s)>m),p=a.filter(b=>b.p!=null),done=p.filter(b=>hm(b.e)<=m).length;return {text:isHoliday(k)?'休日':cur?cur.label+' ｜ 残り '+Math.ceil(hm(cur.e)-m)+' 分':next?'次：'+next.label+' '+next.s:'本日の予定終了',next:next?next.label+' '+next.s:'予定なし',pct:isHoliday(k)?0:Math.round(100*done/Math.max(1,p.length))};}
+function nxPredict(k){let d=dayOf(k),freq={};nx().forgot.forEach(v=>freq[v.item]=(freq[v.item]||0)+1);return [...new Set([...Object.keys(freq).sort((a,b)=>freq[b]-freq[a]),...d.periods.flatMap(neoOptions)])].filter(x=>!d.items.includes(x)).slice(0,12);}
+function nxAdd(k,items){let r=rec(k);r.items=[...new Set([...(r.items||[]),...items.filter(Boolean)])];save();renderHome();}
+function nxSpeak(){if(!window.speechSynthesis)return toast('読み上げ非対応');let d=dayOf(todayK()),u=new SpeechSynthesisUtterance('今日の予定。'+d.periods.join('、')+'。'+nxDuty()+'。持ち物、'+d.items.join('、'));u.lang='ja-JP';speechSynthesis.cancel();speechSynthesis.speak(u);}
+async function nxAI(mode,text,image){if(!cloudUser)throw Error('Supabaseにログインしてください');let r=await cloud.functions.invoke('nexus-ai',{body:{mode,text,image}});if(r.error)throw r.error;return r.data;}
+function nxAIBox(box,mode){let t=el('textarea');t.placeholder=mode==='quiz'?'学習範囲・教科':'連絡事項・文字起こし';box.appendChild(t);let image=null;if(mode==='print'){let f=nxInput(box,'','file');f.accept='image/*';f.onchange=()=>{let file=f.files[0];if(!file||file.size>5e6)return toast('画像は5MB以下');let rd=new FileReader();rd.onload=()=>image=rd.result;rd.readAsDataURL(file);};}if(mode==='assistant'){nxButton(box,'音声入力',()=>{let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('音声認識非対応。文字入力を使用');let r=new R();r.lang='ja-JP';r.onresult=e=>t.value+=' '+e.results[0][0].transcript;r.onerror=e=>toast(e.error);r.start();});}let out=el('pre','nxout');let b=nxButton(box,'AI解析',async()=>{b.disabled=true;try{let v=await nxAI(mode,t.value,image);out.textContent=JSON.stringify(v,null,2);if(mode!=='quiz'&&v&&typeof v==='object'){nxButton(box,'確認して明日に追加',()=>{let k=keyOf(addDays(new Date(),1));nxAdd(k,Array.isArray(v.items)?v.items.filter(x=>typeof x==='string'):[]);(Array.isArray(v.tasks)?v.tasks:[]).forEach(x=>{if(x&&typeof x.text==='string')addTodo(x.text,/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'');});if(typeof v.memo==='string'&&v.memo){let r=rec(k);r.memo=[r.memo,v.memo].filter(Boolean).join('\n');save();}toast('登録しました');});}}catch(e){out.textContent=e.message;}finally{b.disabled=false;}});box.appendChild(out);}
+function nxOpen(id){nxPanel(nxNames[id]||id,box=>{let x=nx(),k=todayK(),d=dayOf(k);switch(id){case 'assistant':case 'print':case 'quiz':nxAIBox(box,id);break;case 'duty':nxLine(box,nxDuty());nxButton(box,'当番表',()=>{closeSheet();seatOpen('duty',k);});break;case 'forgot':{let i=nxInput(box,'忘れた持ち物');nxButton(box,'記録',()=>{if(i.value.trim()){x.forgot.push({item:i.value.trim(),date:k});save();closeSheet();nxOpen(id);}});let f={};x.forgot.forEach(v=>f[v.item]=(f[v.item]||0)+1);Object.entries(f).sort((a,b)=>b[1]-a[1]).forEach(([n,c])=>nxLine(box,n+'：'+c+'回'));break;}case 'urgent':{let i=nxInput(box,'重要連絡');nxButton(box,'固定',()=>{if(i.value.trim()){x.urgent.push(i.value.trim());save();renderHome();closeSheet();}});x.urgent.forEach((v,j)=>{nxLine(box,v);nxButton(box,'解除',()=>{x.urgent.splice(j,1);save();renderHome();closeSheet();});});break;}case 'timeline':nxSchedule(k).forEach(b=>nxLine(box,b.s+'–'+b.e+'　'+b.label));break;case 'changes':d.periods.forEach((p,i)=>{let base=baseFor(k).periods[i]||'';if(p!==base)nxLine(box,(i+1)+'限 '+base+' → '+p);});if(d.periods.every((p,i)=>p===(baseFor(k).periods[i]||'')))nxLine(box,'変更なし');break;case 'science':{let a=x.science[k]||(x.science[k]={});['先生の補助','プリント受け取り','クラスへ配布','実験準備の確認'].forEach(n=>{let l=el('label','nxline'),c=el('input');c.type='checkbox';c.checked=!!a[n];c.onchange=()=>{a[n]=c.checked;save();};l.append(c,document.createTextNode(n));box.appendChild(l);});break;}case 'brief':nxSpeak();nxLine(box,'今日の予定を読み上げます');break;case 'predict':{let a=nxPredict(k);nxLine(box,'履歴・時間割による候補（必要なものだけ選択）');a.forEach(n=>nxButton(box,'＋ '+n,()=>{nxAdd(k,[n]);toast('追加しました');}));break;}case 'gk':{let sub=nxInput(box,'教科'),score=nxInput(box,'得点','number'),max=nxInput(box,'満点','number');nxButton(box,'得点を記録',()=>{if(sub.value&&max.value>0&&score.value!==''&&+score.value>=0&&+score.value<=+max.value){x.scores.push({sub:sub.value,score:+score.value,max:+max.value,date:k});save();closeSheet();nxOpen(id);}});let g={};x.scores.forEach(v=>(g[v.sub]||(g[v.sub]=[])).push(v));Object.entries(g).forEach(([n,a])=>{nxLine(box,n+' 平均 '+Math.round(a.reduce((s,v)=>s+v.score/v.max,0)/a.length*100)+'%');a.forEach(v=>nxLine(box,v.date+' '+v.score+'/'+v.max));});break;}case 'priority':S.todos.filter(t=>!t.k).slice().sort((a,b)=>(a.d||'9999').localeCompare(b.d||'9999')).forEach(t=>nxLine(box,(t.d&&t.d<=k?'最優先：':'')+t.x+' '+(t.d||'期限未設定')));break;case 'plan':{let i=nxInput(box,'テスト範囲（読点区切り）'),date=nxInput(box,'','date');nxButton(box,'計画生成',()=>{let n=Math.round((parseKey(date.value)-parseKey(k))/86400000);if(!Number.isFinite(n)||n<1||n>365)return toast('未来の試験日を指定');let a=i.value.split(/[、,]/).filter(Boolean);x.plans=a.map((v,j)=>({date:keyOf(addDays(parseKey(k),Math.floor(j*n/a.length))),text:v}));save();closeSheet();nxOpen(id);});x.plans.forEach(v=>nxLine(box,v.date+' '+v.text));break;}case 'weather':nxLine(box,x.weatherText||'取得中');nxWeather(true).then(()=>{if(box.isConnected)nxLine(box,nx().weatherText||'取得失敗');});break;case 'train':nxLine(box,'東山公園 ⇄ 名古屋 ⇄ 前後');nxLine(box,'リアルタイム遅延は未連携。公式運行情報を確認してください。');[['地下鉄','https://www.kotsu.city.nagoya.jp/'],['名鉄','https://top.meitetsu.co.jp/']].forEach(([n,u])=>{let a=el('a','btn',n+' 運行情報');a.href=u;a.target='_blank';a.rel='noopener';box.appendChild(a);});break;case 'diag':nxLine(box,'通信 '+(navigator.onLine?'オンライン':'オフライン'));nxLine(box,'認証 '+(cloudUser?'ログイン済':'未ログイン'));nxLine(box,'通知 '+(cloudRegistered?'登録済':'未登録'));nxButton(box,'DB・通知を診断',async()=>{try{if(!cloudUser)throw Error('未ログイン');checked(await cloud.from('notes').select('rev').eq('user_id',cloudUser.id).maybeSingle());nxLine(box,'DB読み取り成功');await checkWeb();nxLine(box,$('#webStatus').textContent);}catch(e){nxLine(box,e.message);}});break;case 'finish':{let tomorrow=keyOf(addDays(new Date(),1));nxLine(box,tomorrow+' の時間割：'+dayOf(tomorrow).periods.join(' / '));nxButton(box,'時間割・持ち物を入力',()=>{closeSheet();inKey=tomorrow;go('in');});nxButton(box,'課題を確認',()=>{closeSheet();go('todo');});nxPredict(tomorrow).forEach(n=>nxButton(box,'＋ '+n,()=>{nxAdd(tomorrow,[n]);toast('追加');}));break;}default:nxLine(box,'設定で有効・無効を切り替えられます。');}});}
+async function nxWeather(force=false){let x=nx();if(!nxOn('weather')||!navigator.onLine||(!force&&x.weatherAt&&Date.now()-x.weatherAt<3600000))return;try{let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=35.05&longitude=137.0&daily=precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=2');if(!r.ok)throw Error();let j=await r.json();x.weatherText='今日 '+j.daily.precipitation_probability_max[0]+'% / 明日 '+j.daily.precipitation_probability_max[1]+'% 降水確率';if(j.daily.precipitation_probability_max[1]>=50)x.weatherText+=' ｜ 明日は傘を推奨';x.weatherAt=Date.now();save();nxDraw();}catch(e){x.weatherText='天気取得失敗';}}
+function nxSettings(){nxPanel('機能設定',box=>{Object.entries(nxNames).forEach(([k,n])=>{let l=el('label','nxline'),c=el('input');c.type='checkbox';c.checked=nxOn(k);c.onchange=()=>{nx().flags[k]=c.checked;if(k==='dutyPush')notifS().duty=c.checked;save();nxDraw();if(k==='tilt'&&c.checked&&typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{});};l.append(c,document.createTextNode(n));box.appendChild(l);});let t=nxInput(box,'登校時刻','time');t.value=nx().arrival||'08:40';t.onchange=()=>{nx().arrival=t.value;save();};nxButton(box,'朝通知を登校45分前に設定',()=>{let m=Math.max(0,hm(t.value)-45);notifS().morning=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');save();toast('通知時刻を更新');});});}
+const nxActions=['duty','forgot','urgent','timeline','changes','assistant','print','quiz','gk','priority','plan','weather','train','predict','science','brief','finish','diag'];
+function nxDraw(){let x=nx(),l=nxLive(),b=$('#nxHud');if(!b)return;b.hidden=!nxOn('hud');b.classList.toggle('nxholo',nxOn('holo'));$('#nxLive').textContent=l.text;$('#nxRing').hidden=!nxOn('ring');$('#nxRing').style.setProperty('--p',l.pct+'%');$('#nxRing').textContent=l.pct+'%';$('#nxCommand').hidden=!nxOn('palette');$('#nxIsland').hidden=!nxOn('island');$('#nxIsland').textContent='次の予定：'+l.next;$('#nxStatus').hidden=!nxOn('status');$('#nxStatus').textContent=(navigator.onLine?'オンライン':'オフライン')+' / '+(cloudUser?'同期ログイン済み':'端末内')+' / '+(cloudRegistered?'通知登録済み':'通知未登録');$('#nxDutyText').textContent=nxOn('duty')?nxDuty():'';$('#nxUrgent').textContent=nxOn('urgent')?x.urgent.join(' ｜ '):'';$('#nxWeather').textContent=nxOn('weather')?(x.weatherText||''):'';let a=$('#nxActions');a.replaceChildren();nxActions.filter(nxOn).forEach(k=>nxButton(a,nxNames[k],()=>nxOpen(k)));}
+function nxPalette(){nxPanel('機能検索',box=>{let i=nxInput(box,'機能を検索'),a=el('div');box.appendChild(a);function draw(){a.replaceChildren();nxActions.filter(k=>nxOn(k)&&nxNames[k].includes(i.value)).forEach(k=>nxButton(a,nxNames[k],()=>{closeSheet();nxOpen(k);}));}i.oninput=draw;draw();});}
+let nxOldHome=renderHome;renderHome=function(){nxOldHome();nxDraw();};$('#nxSettings').onclick=nxSettings;$('#nxCommand').onclick=nxPalette;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'&&nxOn('palette')){e.preventDefault();nxPalette();}});window.addEventListener('deviceorientation',e=>{if(nxOn('tilt'))$('#nxHud').style.transform=`perspective(900px) rotateX(${Math.max(-4,Math.min(4,(e.beta||0)/15))}deg) rotateY(${Math.max(-4,Math.min(4,(e.gamma||0)/15))}deg)`;else $('#nxHud').style.transform='';});document.addEventListener('click',e=>{if(!nxOn('sound')||!e.target.closest('button'))return;try{let A=window.AudioContext||window.webkitAudioContext,a=new A(),o=a.createOscillator(),g=a.createGain();o.frequency.value=660;g.gain.value=.025;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.06);o.onended=()=>a.close();}catch{}});setInterval(()=>{if(view==='home')nxDraw();},15000);setInterval(()=>nxWeather(),3600000);
+
 /* ============ boot ============ */
 readLocal();
+nxInit(); if(nxOn("boot"))$("#nxHud").classList.add("nxboot"); setTimeout(()=>nxWeather(),1500);
+neoMigrate();writeLocal();
 if(!S.fullSchoolVersion){for(var w in TT_3A){S.base[w]={periods:TT_3A[w].slice(),dis:(S.base[w]||{}).dis||""};}S.pn=6;S.fullSchoolVersion=1;writeLocal();}
 applyTheme();
 applyUI();

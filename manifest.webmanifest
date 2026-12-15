@@ -1,1 +1,1 @@
-{"name":"終学活ノート","short_name":"終学活","start_url":"./","display":"standalone","background_color":"#EEF1F7","theme_color":"#EEF1F7","icons":[{"src":"icon.png","sizes":"192x192","type":"image/png"}]}
+{"name": "終学活ノート", "short_name": "終学活", "start_url": "./", "display": "standalone", "background_color": "#F8F9FB", "theme_color": "#F8F9FB", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
